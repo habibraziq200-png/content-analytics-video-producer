@@ -6,7 +6,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Content Analytics & Producer Tracker — Azuraya & SADU</title>
+    <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,6 +18,7 @@
             background-color: #0b0f19;
             color: #e2e8f0;
         }
+        /* Custom Scrollbar untuk tabel & modal di Dark Mode */
         ::-webkit-scrollbar {
             width: 8px;
             height: 8px;
@@ -30,9 +33,11 @@
         ::-webkit-scrollbar-thumb:hover {
             background: #475569;
         }
+        /* Sembunyikan elemen khusus editor saat Mode Pelihat (Read-Only) aktif */
         body.view-only-mode .editor-only {
             display: none !important;
         }
+        /* Styling saat Wallpaper Kustom aktif agar teks & grafik tetap kontras */
         body.has-custom-wallpaper {
             background-size: cover;
             background-position: center;
@@ -46,89 +51,53 @@
         body.has-custom-wallpaper .bg-\[\#0b0f19\] {
             background-color: rgba(11, 15, 25, 0.78) !important;
         }
-
-        /* Print / Export PDF Styling */
-        #pdfPrintArea {
-            display: none;
-        }
+        /* Layout khusus cetak / Export PDF */
         @media print {
             body {
                 background: #ffffff !important;
                 color: #0f172a !important;
-                font-family: 'Inter', sans-serif !important;
             }
-            body > header,
-            body > main,
+            header nav,
+            .no-print,
+            .editor-only,
+            #sampleBanner,
+            #toastNotification,
             #formModal,
             #shareViewerModal,
-            #confirmModal,
-            #toastNotification {
+            #confirmModal {
                 display: none !important;
             }
-            #pdfPrintArea {
+            section {
                 display: block !important;
-                padding: 16px;
-                color: #0f172a;
-                background: #ffffff;
+                page-break-inside: avoid;
+                margin-bottom: 20px;
             }
-            .pdf-header {
-                border-bottom: 2px solid #0f172a;
-                padding-bottom: 10px;
-                margin-bottom: 16px;
+            .bg-\[\#151c2c\],
+            .bg-\[\#0b0f19\],
+            .bg-\[\#111726\],
+            .bg-\[\#0f1624\] {
+                background: #ffffff !important;
+                color: #0f172a !important;
+                border-color: #cbd5e1 !important;
+                box-shadow: none !important;
             }
-            .pdf-header h1 {
-                font-size: 18px;
-                font-weight: 800;
-                margin: 0 0 4px 0;
-                color: #0f172a;
-            }
-            .pdf-header p {
-                font-size: 11px;
-                color: #475569;
-                margin: 0;
-            }
-            .pdf-section-title {
-                font-size: 13px;
-                font-weight: 700;
-                margin: 14px 0 6px 0;
-                color: #1e293b;
-                text-transform: uppercase;
-                letter-spacing: 0.04em;
-            }
-            .pdf-report-box {
-                white-space: pre-wrap;
-                font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-                font-size: 10.5px;
-                line-height: 1.45;
-                background: #f8fafc;
-                border: 1px solid #cbd5e1;
-                border-radius: 8px;
-                padding: 12px;
-                color: #0f172a;
-            }
-            table.pdf-table {
-                width: 100%;
-                border-collapse: collapse;
-                font-size: 9.5px;
-                margin-top: 6px;
-            }
-            table.pdf-table th,
-            table.pdf-table td {
-                border: 1px solid #cbd5e1;
-                padding: 5px 6px;
-                text-align: left;
-            }
-            table.pdf-table th {
-                background: #f1f5f9;
-                font-weight: 700;
-                color: #0f172a;
-            }
-            table.pdf-table td.num,
-            table.pdf-table th.num {
-                text-align: right;
+            .text-white,
+            .text-slate-200,
+            .text-slate-300,
+            .text-slate-400,
+            .text-indigo-300,
+            .text-emerald-300,
+            .text-emerald-400,
+            .text-amber-300,
+            .text-rose-300,
+            .text-rose-400,
+            .text-violet-300,
+            .text-sky-300 {
+                color: #0f172a !important;
             }
         }
     </style>
+    <!-- Penyimpanan snapshot data bawaan saat file HTML diunduh untuk hosting -->
     <script id="baked-records-data" type="application/json"></script>
 </head>
 <body class="min-h-screen flex flex-col bg-[#0b0f19] text-slate-200 selection:bg-indigo-500/30 selection:text-indigo-200">
@@ -150,7 +119,7 @@
                             <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Azuraya & SADU</span>
                         </div>
                         <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-slate-400">
-                            <span>SOP Content Strategist & Video Producer</span>
+                            <span>SOP Content Strategist & Video Producer (Daily • Weekly • Monthly)</span>
                             <span class="text-slate-600">&bull;</span>
                             <span id="saveStatusIndicator" class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
                                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
@@ -161,7 +130,8 @@
                 </div>
 
                 <!-- Action Buttons -->
-                <div class="flex flex-wrap items-center gap-2">
+                <div class="flex flex-wrap items-center gap-2 no-print">
+                    <!-- Badge Indikator Mode Pelihat -->
                     <div id="viewOnlyBadge" class="hidden inline-flex items-center gap-2 px-3.5 py-2 bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold rounded-xl">
                         <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
@@ -177,12 +147,12 @@
                         <span>Input Data Konten</span>
                     </button>
 
-                    <button type="button" onclick="openShareViewerModal()" class="editor-only inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                    <button type="button" onclick="openShareViewerModal()" class="editor-only inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer" title="Buat & salin link Mode Pelihat untuk manajer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
                         <span>Share Link (Pelihat)</span>
                     </button>
 
-                    <button type="button" onclick="setViewOnlyMode(true, false)" class="editor-only inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer">
+                    <button type="button" onclick="setViewOnlyMode(true, false)" class="editor-only inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer" title="Lihat pratinjau tampilan manajer">
                         <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                         <span>Pratinjau Pelihat</span>
                     </button>
@@ -192,8 +162,8 @@
                         <span>Export CSV</span>
                     </button>
 
-                    <button type="button" onclick="exportToPDF()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-rose-600/90 hover:bg-rose-500 text-white border border-rose-500/40 text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer">
-                        <svg class="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    <button type="button" onclick="exportToPDF()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-rose-600 hover:bg-rose-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer" title="Cetak atau simpan laporan ke PDF">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                         <span>Export PDF</span>
                     </button>
 
@@ -203,20 +173,20 @@
                         <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="importFromCSV(event)">
                     </label>
 
-                    <label class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer">
+                    <label class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer" title="Pasang foto latar belakang dari perangkatmu">
                         <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
                         <span>Wallpaper</span>
                         <input type="file" id="wallpaperFileInput" accept="image/*" class="hidden" onchange="handleWallpaperUpload(event)">
                     </label>
 
-                    <button type="button" id="resetWallpaperBtn" onclick="resetWallpaper()" class="hidden inline-flex items-center gap-1 px-3 py-2.5 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer">
+                    <button type="button" id="resetWallpaperBtn" onclick="resetWallpaper()" class="hidden inline-flex items-center gap-1 px-3 py-2.5 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer" title="Kembalikan ke Dark Mode polos">
                         <span>Reset BG</span>
                     </button>
                 </div>
             </div>
 
             <!-- Navigation Tab Menu -->
-            <nav class="flex items-center gap-2 mt-4 pt-3 border-t border-slate-800 overflow-x-auto" aria-label="Menu Utama">
+            <nav class="flex items-center gap-2 mt-4 pt-3 border-t border-slate-800 overflow-x-auto no-print" aria-label="Menu Utama">
                 <button type="button" id="tab-btn-database" onclick="switchTab('database')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition whitespace-nowrap cursor-pointer">
                     <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                     <span>Database Konten & Performa</span>
@@ -244,14 +214,14 @@
     <!-- Main Content Container -->
     <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
 
-        <!-- Info Banner -->
+        <!-- Info Banner untuk Sample Data -->
         <div id="sampleBanner" class="editor-only bg-indigo-950/50 border border-indigo-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div class="flex items-start sm:items-center gap-3">
                 <span class="p-2 rounded-xl bg-indigo-500/20 text-indigo-300 shrink-0">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                 </span>
                 <p class="text-xs sm:text-sm text-slate-300">
-                    Tracker ini sudah dilengkapi struktur SOP <strong class="text-white">Production Progress, Content Category/Format/Objective, Content Performance, Best/Low Content, Revision Records & Creative Evaluation</strong>. Klik <strong class="text-white">Input Data Konten</strong> untuk mengisi data aslimu secara bebas.
+                    Saat ini ditampilkan <strong class="text-white">data contoh Azuraya & SADU</strong> agar grafik dan laporan langsung terlihat. Kamu bisa mengeditnya, menambah data baru, atau mengosongkannya untuk mulai dari nol.
                 </p>
             </div>
             <div class="flex items-center gap-2 shrink-0">
@@ -265,33 +235,54 @@
         <!-- TAB 1: DATABASE KONTEN & PERFORMA                         -->
         <!-- ========================================================= -->
         <section id="section-database" class="space-y-5">
-            <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-md space-y-4">
-                <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-                    <div class="md:col-span-5">
-                        <label for="searchInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Cari Konten / Category / Format / Catatan</label>
+            <!-- Filter & Search Card -->
+            <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-md space-y-4 no-print">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
+                    <div class="lg:col-span-3">
+                        <label for="searchInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Cari Konten / Catatan</label>
                         <div class="relative">
                             <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                            <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Ketik judul, category, format, status, atau catatan..." class="w-full pl-10 pr-3.5 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                            <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Ketik judul, hook, catatan..." class="w-full pl-10 pr-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
                         </div>
                     </div>
-                    <div class="md:col-span-2">
+                    <div class="lg:col-span-1">
                         <label for="filterBrand" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Brand</label>
-                        <input type="text" id="filterBrand" list="filterBrandList" oninput="applyFilters()" placeholder="Semua Brand" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
-                        <datalist id="filterBrandList">
+                        <input type="text" id="filterBrand" list="brandFilterSuggestions" oninput="applyFilters()" placeholder="Semua" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                        <datalist id="brandFilterSuggestions">
                             <option value="Azuraya"></option>
                             <option value="SADU"></option>
                         </datalist>
                     </div>
-                    <div class="md:col-span-3">
+                    <div class="lg:col-span-2">
                         <label for="filterPlatform" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Platform</label>
-                        <input type="text" id="filterPlatform" list="filterPlatformList" oninput="applyFilters()" placeholder="Semua Platform" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
-                        <datalist id="filterPlatformList">
+                        <input type="text" id="filterPlatform" list="platformFilterSuggestions" oninput="applyFilters()" placeholder="Semua / ketik..." class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                        <datalist id="platformFilterSuggestions">
                             <option value="TikTok"></option>
                             <option value="Instagram Reels"></option>
                             <option value="YouTube Shorts"></option>
                         </datalist>
                     </div>
-                    <div class="md:col-span-2">
+                    <div class="lg:col-span-2">
+                        <label for="filterPillar" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Pillar</label>
+                        <input type="text" id="filterPillar" list="pillarFilterSuggestions" oninput="applyFilters()" placeholder="Semua Pillar / ketik..." class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                        <datalist id="pillarFilterSuggestions">
+                            <option value="Product Highlight"></option>
+                            <option value="Community & Lifestyle"></option>
+                            <option value="Promo & Campaign"></option>
+                            <option value="Brand Story"></option>
+                            <option value="Creator & UGC"></option>
+                        </datalist>
+                    </div>
+                    <div class="lg:col-span-2">
+                        <label for="filterFunnelStage" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Funnel (TOFU/MOFU/BOFU)</label>
+                        <select id="filterFunnelStage" onchange="applyFilters()" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                            <option value="ALL">Semua Funnel</option>
+                            <option value="TOFU">TOFU</option>
+                            <option value="MOFU">MOFU</option>
+                            <option value="BOFU">BOFU</option>
+                        </select>
+                    </div>
+                    <div class="lg:col-span-2">
                         <label for="filterFunnel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Status Produksi</label>
                         <select id="filterFunnel" onchange="applyFilters()" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                             <option value="ALL">Semua Status</option>
@@ -315,6 +306,7 @@
                 </div>
             </div>
 
+            <!-- Table Container -->
             <div class="bg-[#151c2c] border border-slate-800 rounded-2xl shadow-md overflow-hidden">
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
@@ -323,44 +315,49 @@
                                 <th class="py-3.5 px-4">Tgl Tayang</th>
                                 <th class="py-3.5 px-4">Brand</th>
                                 <th class="py-3.5 px-4 min-w-[210px]">Judul Konten</th>
+                                <th class="py-3.5 px-4">Pillar</th>
+                                <th class="py-3.5 px-4">Funnel</th>
                                 <th class="py-3.5 px-4">Status Produksi</th>
                                 <th class="py-3.5 px-4">Platform & Format</th>
-                                <th class="py-3.5 px-4">Category</th>
+                                <th class="py-3.5 px-4 text-right">Durasi Video</th>
+                                <th class="py-3.5 px-4">Category (BCS)</th>
                                 <th class="py-3.5 px-4">Objective</th>
                                 <th class="py-3.5 px-4 min-w-[160px]">Jenis Hook</th>
                                 <th class="py-3.5 px-4 text-right">Views</th>
-                                <th class="py-3.5 px-4 text-right">Reach</th>
                                 <th class="py-3.5 px-4 text-right">Engagement</th>
-                                <th class="py-3.5 px-4 text-right">Durasi Video</th>
-                                <th class="py-3.5 px-4 text-right">Retention</th>
                                 <th class="py-3.5 px-4 text-right">3s Hook</th>
+                                <th class="py-3.5 px-4 text-right">Full Video (%)</th>
                                 <th class="py-3.5 px-4 text-right">CTA Toko</th>
                                 <th class="py-3.5 px-4 text-center">Revisi</th>
                                 <th class="py-3.5 px-4 min-w-[170px]">Alasan Delay/Pending</th>
                                 <th class="py-3.5 px-4 min-w-[170px]">Catatan / Bebas</th>
                                 <th class="py-3.5 px-4 text-right">ER (%)</th>
-                                <th class="editor-only py-3.5 px-4 text-center sticky right-0 bg-[#0f1624] border-l border-slate-800">Aksi</th>
+                                <th class="editor-only py-3.5 px-4 text-center sticky right-0 bg-[#0f1624] border-l border-slate-800 no-print">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody id="recordsTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm"></tbody>
+                        <tbody id="recordsTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                            <!-- Diisi secara dinamis via JS -->
+                        </tbody>
                     </table>
                 </div>
 
+                <!-- Empty State -->
                 <div id="emptyTableState" class="hidden py-14 px-4 text-center space-y-3">
                     <div class="w-12 h-12 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center mx-auto">
                         <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
                     </div>
                     <h3 class="text-base font-bold text-white">Belum Ada Data Konten</h3>
-                    <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">Klik tombol <strong>Input Data Konten</strong> di bagian atas untuk menambahkan data baru atau impor file CSV.</p>
+                    <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">Klik tombol <strong>Input Data Konten</strong> di bagian atas untuk menambahkan video pertama Azuraya atau SADU, atau impor file CSV kamu.</p>
                 </div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 2: PRODUKSI & REVISI (SOP 1, 2 & 7)                   -->
+        <!-- TAB 2: PRODUKSI & REVISI (SOP DAILY, WEEKLY & MONTHLY)    -->
         <!-- ========================================================= -->
         <section id="section-production" class="hidden space-y-6">
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- 1. Content Production (Monthly - Target vs Realisasi) -->
                 <div class="lg:col-span-5 bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4">
                     <div>
                         <div class="flex items-center gap-2">
@@ -393,6 +390,7 @@
                     </div>
                 </div>
 
+                <!-- 2. Production Progress Scorecard (Daily • Kolaborasi: BCS) -->
                 <div class="lg:col-span-7 bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -404,15 +402,18 @@
                             <p class="text-xs text-slate-400">Status harian: Planning, Shooting, Editing, Revisi, Final, Pending & Delayed.</p>
                         </div>
                         <div class="text-right bg-[#0b0f19] border border-slate-800 px-3 py-2 rounded-xl">
-                            <span class="block text-[10px] uppercase text-slate-400">Avg. Video Duration</span>
-                            <strong id="avgProdDurationLabel" class="text-sm font-bold text-amber-300">0 Detik</strong>
+                            <span class="block text-[10px] uppercase text-slate-400">Avg. Durasi Video</span>
+                            <strong id="avgProdDurationLabel" class="text-sm font-bold text-amber-300">0 dtk</strong>
                         </div>
                     </div>
 
-                    <div id="productionStatusGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
+                    <div id="productionStatusGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
+                        <!-- Diisi otomatis via JS -->
+                    </div>
                 </div>
             </div>
 
+            <!-- 7. Revision Records & Delay/Pending Reasons -->
             <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -420,8 +421,8 @@
                             <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-rose-500/20 text-rose-300 border border-rose-500/30">Collect: Daily</span>
                             <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-slate-800 text-slate-400">Kolaborasi: -</span>
                         </div>
-                        <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">7. Revision Records (Jumlah Revisi & Penyebab Revisi)</h3>
-                        <p class="text-xs text-slate-400">Rekap harian video yang mengalami revisi beserta penyebabnya.</p>
+                        <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">7. Revision Records & Alasan Pending / Delayed</h3>
+                        <p class="text-xs text-slate-400">Rekap harian revisi serta alasan ketika status produksi berada pada Pending atau Delayed.</p>
                     </div>
                     <div class="px-3.5 py-2 rounded-xl bg-[#0b0f19] border border-slate-800 text-xs">
                         Total Revisi Tercatat: <strong id="totalRevisionBadge" class="text-rose-400 text-sm">0x</strong>
@@ -436,13 +437,15 @@
                                 <th class="py-3 px-4">Brand</th>
                                 <th class="py-3 px-4">Judul Konten</th>
                                 <th class="py-3 px-4">Status Saat Ini</th>
+                                <th class="py-3 px-4">Alasan Pending / Delayed</th>
                                 <th class="py-3 px-4 text-center">Jumlah Revisi</th>
                                 <th class="py-3 px-4">Penyebab Revisi</th>
-                                <th class="py-3 px-4">Alasan Delayed / Pending</th>
                                 <th class="py-3 px-4 text-right">Durasi Video</th>
                             </tr>
                         </thead>
-                        <tbody id="revisionTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm"></tbody>
+                        <tbody id="revisionTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm">
+                            <!-- Diisi via JS -->
+                        </tbody>
                     </table>
                 </div>
             </div>
@@ -460,7 +463,7 @@
                     </div>
                     <h2 class="text-base font-bold text-white">4, 5 & 6. Content Performance, Best & Low Performing Content</h2>
                 </div>
-                <div class="flex items-center gap-2">
+                <div class="flex items-center gap-2 no-print">
                     <label for="analyticsBrandFilter" class="text-xs font-semibold text-slate-400">Filter Brand:</label>
                     <select id="analyticsBrandFilter" onchange="renderAnalyticsDashboard()" class="px-3.5 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 focus:outline-none focus:border-indigo-500">
                         <option value="ALL">Semua Brand (Azuraya & SADU)</option>
@@ -470,27 +473,28 @@
                 </div>
             </div>
 
+            <!-- 4 KPI Scorecard Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Views & Reach</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Total Views</span>
                         <span class="p-2 rounded-xl bg-indigo-500/15 text-indigo-400">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
                         </span>
                     </div>
                     <p id="kpiTotalViews" class="text-2xl sm:text-3xl font-extrabold text-white mt-3">0</p>
-                    <p id="kpiTotalReach" class="text-xs text-indigo-300 mt-1">Total Reach: 0 akun</p>
+                    <p id="kpiTotalReach" class="text-xs text-indigo-300 mt-1">0 konten tercatat</p>
                 </div>
 
                 <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Watch Time & Retention</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">3s Hook & Full Video</span>
                         <span class="p-2 rounded-xl bg-emerald-500/15 text-emerald-400">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
                         </span>
                     </div>
                     <p id="kpiAvgHookRate" class="text-2xl sm:text-3xl font-extrabold text-white mt-3">0%</p>
-                    <p id="kpiWatchTimeLabel" class="text-xs text-emerald-400 mt-1">Avg Durasi Video: 0 dtk • Hook: 0%</p>
+                    <p id="kpiWatchTimeLabel" class="text-xs text-emerald-400 mt-1">Avg Full Video Watched: 0%</p>
                 </div>
 
                 <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md">
@@ -516,13 +520,16 @@
                 </div>
             </div>
 
+            <!-- 5 & 6. Best Performing Content vs Low Performing Content -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-[#151c2c] border border-emerald-500/30 rounded-2xl p-5 shadow-md space-y-3">
                     <div>
                         <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-emerald-500/20 text-emerald-300">5. Best Performing Content • Weekly</span>
                         <h3 class="text-base font-bold text-white mt-1">Top 3 Konten Performa Terbaik</h3>
                     </div>
-                    <div id="bestPerformingList" class="space-y-2.5"></div>
+                    <div id="bestPerformingList" class="space-y-2.5">
+                        <!-- Diisi via JS -->
+                    </div>
                 </div>
 
                 <div class="bg-[#151c2c] border border-rose-500/30 rounded-2xl p-5 shadow-md space-y-3">
@@ -530,10 +537,13 @@
                         <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-rose-500/20 text-rose-300">6. Low Performing Content • Weekly</span>
                         <h3 class="text-base font-bold text-white mt-1">Top 3 Konten Performa Terendah (Evaluasi)</h3>
                     </div>
-                    <div id="lowPerformingList" class="space-y-2.5"></div>
+                    <div id="lowPerformingList" class="space-y-2.5">
+                        <!-- Diisi via JS -->
+                    </div>
                 </div>
             </div>
 
+            <!-- Grafik Performa Trend Per Platform Sosmed -->
             <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -544,19 +554,19 @@
                         <p class="text-xs text-slate-400 mt-0.5">Per platform dalam periode ini (Klik legenda platform untuk filter garis)</p>
                     </div>
 
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 no-print">
                         <select id="trendMetricSelect" onchange="renderPlatformTrendChart()" class="px-3.5 py-2 bg-[#1e2638] border border-slate-700 rounded-xl text-xs sm:text-sm font-semibold text-slate-200 focus:outline-none focus:border-indigo-500 cursor-pointer">
                             <option value="er">📈 Engagement Rate (%)</option>
                             <option value="views">👁️ Views</option>
-                            <option value="reach">📡 Reach</option>
-                            <option value="retention">⏱️ Retention (%)</option>
                             <option value="hookRate">⚡ 3s Hook Rate (%)</option>
+                            <option value="fullVideoRate">🎬 Full Video Watched (%)</option>
                             <option value="ctaClicks">🛒 CTA ke Toko</option>
                         </select>
                     </div>
                 </div>
 
-                <div class="flex flex-wrap items-center gap-4 text-xs">
+                <!-- Interactive Legend -->
+                <div class="flex flex-wrap items-center gap-4 text-xs no-print">
                     <button type="button" onclick="togglePlatformSeries('TikTok')" id="legend-TikTok" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-slate-200 font-semibold transition cursor-pointer">
                         <span class="w-3 h-1 rounded-full bg-orange-400"></span>
                         <span>TikTok</span>
@@ -571,6 +581,7 @@
                     </button>
                 </div>
 
+                <!-- Chart Box -->
                 <div class="relative bg-[#111726] border border-slate-800 rounded-2xl p-3 sm:p-4">
                     <div id="trendChartContainer" class="w-full h-72 relative">
                         <svg id="platformTrendSvg" class="w-full h-full overflow-visible"></svg>
@@ -579,21 +590,26 @@
                 </div>
             </div>
 
+            <!-- Grid Bawah: Perbandingan Brand & Ranking Category -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4">
                     <div>
                         <h3 class="text-base font-bold text-white">Perbandingan Brand: Azuraya vs SADU</h3>
                         <p class="text-xs text-slate-400">Distribusi output produksi, jangkauan, dan konversi masing-masing merek.</p>
                     </div>
-                    <div id="brandComparisonContainer" class="space-y-4"></div>
+                    <div id="brandComparisonContainer" class="space-y-4">
+                        <!-- Diisi via JS -->
+                    </div>
                 </div>
 
                 <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4">
                     <div>
-                        <h3 class="text-base font-bold text-white">Performa Content Category & Format Terbaik</h3>
-                        <p class="text-xs text-slate-400">Kategori konten dengan rata-rata Views tertinggi.</p>
+                        <h3 class="text-base font-bold text-white">Performa Content Category & Pillar</h3>
+                        <p class="text-xs text-slate-400">Seluruh kategori konten dan pillar ditampilkan dengan rata-rata Views dan 3s Hook Rate.</p>
                     </div>
-                    <div id="pillarPerformanceContainer" class="space-y-3"></div>
+                    <div id="pillarPerformanceContainer" class="space-y-3">
+                        <!-- Diisi via JS -->
+                    </div>
                 </div>
             </div>
         </section>
@@ -602,6 +618,7 @@
         <!-- TAB 4: CREATIVE EVALUATION, PEMBANDING & LAPORAN MANAJER  -->
         <!-- ========================================================= -->
         <section id="section-report" class="hidden space-y-6">
+            <!-- 8. Creative Evaluation (Monthly • Ruang Isi Sendiri + Rangkuman) -->
             <div class="bg-[#151c2c] border border-indigo-500/30 rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -610,9 +627,9 @@
                             <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase bg-slate-800 text-slate-400">Ruang Isi Mandiri</span>
                         </div>
                         <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">Evaluasi Hook, Visual, Storytelling, Pesan & CTA + Rekomendasi</h3>
-                        <p class="text-xs text-slate-400">Tulis catatan evaluasi kreatif dan rekomendasi pergerakan bulan selanjutnya langsung di kolom berikut.</p>
+                        <p class="text-xs text-slate-400">Tulis catatan evaluasi kreatif dan rekomendasi pergerakan bulan selanjutnya langsung di kolom berikut (otomatis masuk ke Laporan Manajer).</p>
                     </div>
-                    <button type="button" onclick="saveCreativeEvaluation()" class="editor-only px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer shrink-0">
+                    <button type="button" onclick="saveCreativeEvaluation()" class="editor-only no-print px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer shrink-0">
                         Simpan Evaluasi Kreatif
                     </button>
                 </div>
@@ -642,14 +659,15 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Kolom Kiri: Pembanding 2 Konten (Head-to-Head) -->
                 <div class="lg:col-span-6 bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4">
                     <div>
                         <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">A/B Test & Benchmark</span>
                         <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">Bandingkan 2 Konten (Head-to-Head)</h3>
-                        <p class="text-xs text-slate-400">Pilih dua video untuk melihat perbandingan performa secara langsung.</p>
+                        <p class="text-xs text-slate-400">Pilih dua video untuk melihat perbandingan performa teknis dan konversinya secara langsung.</p>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 no-print">
                         <div>
                             <label for="compareSelectA" class="block text-[11px] font-semibold uppercase tracking-wider text-indigo-300 mb-1">Konten A</label>
                             <select id="compareSelectA" onchange="renderHeadToHeadComparison()" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-indigo-500"></select>
@@ -660,32 +678,38 @@
                         </div>
                     </div>
 
-                    <div id="headToHeadResult" class="bg-[#0b0f19] border border-slate-800 rounded-2xl p-4"></div>
+                    <div id="headToHeadResult" class="bg-[#0b0f19] border border-slate-800 rounded-2xl p-4">
+                        <!-- Diisi via JS -->
+                    </div>
                 </div>
 
+                <!-- Kolom Kanan: Generator Laporan Manajer -->
                 <div class="lg:col-span-6 bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4 flex flex-col">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div>
                             <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Siap Kirim</span>
                             <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">Generator Laporan Manajer</h3>
                         </div>
-                        <select id="reportBrandFilter" onchange="generateManagerReport()" class="px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs font-semibold text-slate-200 focus:outline-none focus:border-emerald-500">
+                        <select id="reportBrandFilter" onchange="generateManagerReport()" class="px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs font-semibold text-slate-200 focus:outline-none focus:border-emerald-500 no-print">
                             <option value="ALL">Semua Brand (Azuraya & SADU)</option>
                             <option value="Azuraya">Khusus Azuraya</option>
                             <option value="SADU">Khusus SADU</option>
                         </select>
                     </div>
 
-                    <textarea id="managerReportOutput" rows="14" readonly class="w-full flex-1 p-3.5 bg-[#0b0f19] border border-slate-700 rounded-2xl text-xs font-mono leading-relaxed text-slate-200 focus:outline-none resize-none"></textarea>
+                    <textarea id="managerReportOutput" rows="16" readonly class="w-full flex-1 p-3.5 bg-[#0b0f19] border border-slate-700 rounded-2xl text-xs font-mono leading-relaxed text-slate-200 focus:outline-none resize-none"></textarea>
 
-                    <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
-                        <button type="button" onclick="exportToPDF()" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-rose-600/90 hover:bg-rose-500 text-white text-xs font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                    <div class="flex flex-wrap items-center justify-end gap-2 pt-1 no-print">
+                        <button type="button" onclick="exportToPDF()" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
                             <span>Export PDF</span>
                         </button>
                         <button type="button" onclick="downloadReportTxt()" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold rounded-xl transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
                             <span>Unduh .TXT</span>
                         </button>
                         <button type="button" onclick="copyManagerReport()" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
                             <span>Salin Laporan</span>
                         </button>
                     </div>
@@ -695,18 +719,15 @@
 
     </main>
 
-    <!-- Area Khusus Export PDF / Cetak -->
-    <div id="pdfPrintArea" aria-hidden="true"></div>
-
     <!-- ========================================================= -->
-    <!-- MODAL INPUT / EDIT DATA KONTEN & PRODUKSI                  -->
+    <!-- MODAL INPUT / EDIT DATA KONTEN & PRODUKSI (SOP LENGKAP)   -->
     <!-- ========================================================= -->
     <div id="formModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-[#151c2c] border border-slate-700 rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-4 border-b border-slate-800">
                 <div>
                     <h3 id="formModalTitle" class="text-lg font-bold text-white">Input Data Konten & Produksi (SOP Lengkap)</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">Semua kategori, format, objective, revisi, dan catatan bisa dipilih atau diketik sendiri secara bebas.</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Semua kategori, format, objective, pillar, funnel, dan catatan bisa dipilih atau diketik sendiri secara bebas.</p>
                 </div>
                 <button type="button" onclick="closeFormModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -716,8 +737,9 @@
             <form id="contentForm" onsubmit="handleFormSubmit(event)" class="mt-4 space-y-5">
                 <input type="hidden" id="editRecordId" value="">
 
+                <!-- Bagian 1: Identitas, Pillar, Funnel, Category, Format, Objective & Status Produksi -->
                 <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-400">Bagian 1 — Perencanaan, Category, Format & Status Produksi</h4>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-400">Bagian 1 — Perencanaan, Pillar, Funnel, Category, Format & Status Produksi</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Tanggal Tayang / Plan *</label>
@@ -738,7 +760,7 @@
 
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Status Produksi (Daily) *</label>
-                            <select id="fieldFunnel" required onchange="toggleStatusReasonField()" class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                            <select id="fieldFunnel" onchange="toggleStatusReasonField()" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                                 <option value="Planning">Planning</option>
                                 <option value="Shooting">Shooting</option>
                                 <option value="Editing">Editing</option>
@@ -771,17 +793,38 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-emerald-300 mb-1">Durasi Video (Detik) *</label>
-                            <input type="number" id="fieldDuration" min="0" step="0.5" value="22" required class="w-full px-3 py-2 bg-[#0b0f19] border border-emerald-500/40 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+                            <input type="number" id="fieldDuration" min="0" step="0.1" required class="w-full px-3 py-2 bg-[#0b0f19] border border-emerald-500/40 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
                         </div>
 
-                        <div id="statusReasonWrapper" class="hidden sm:col-span-2 lg:col-span-4 bg-amber-950/30 border border-amber-500/40 rounded-xl p-3">
-                            <label id="statusReasonLabel" for="fieldStatusReason" class="block text-xs font-bold text-amber-300 mb-1">Alasan Delayed / Pending *</label>
-                            <input type="text" id="fieldStatusReason" list="statusReasonSuggestions" placeholder="Tulis alasan konten di-pending atau di-delay (misal: tunggu stok produk, approval manajer, revisi talent)..." class="w-full px-3 py-2 bg-[#0b0f19] border border-amber-500/40 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                        <div id="statusReasonWrapper" class="hidden sm:col-span-2 lg:col-span-4 bg-rose-950/30 border border-rose-500/40 rounded-xl p-3">
+                            <label for="fieldStatusReason" class="block text-xs font-semibold text-rose-300 mb-1">Alasan Status Pending / Delayed (Wajib / Disarankan Diisi)</label>
+                            <input type="text" id="fieldStatusReason" list="statusReasonSuggestions" placeholder="Contoh: Menunggu approval produk/talent, jadwal shooting bergeser, revisi konsep..." class="w-full px-3 py-2 bg-[#0b0f19] border border-rose-500/40 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-rose-400">
                             <datalist id="statusReasonSuggestions">
-                                <option value="Menunggu approval / feedback tim atau manajer"></option>
-                                <option value="Menunggu stok produk / sample tersedia"></option>
-                                <option value="Jadwal shooting mundur / bentrok"></option>
-                                <option value="Kendala teknis / file mentah / editing"></option>
+                                <option value="Menunggu approval brief / konsep dari tim"></option>
+                                <option value="Menunggu ketersediaan stok / produk di toko"></option>
+                                <option value="Jadwal shooting / talent bergeser"></option>
+                                <option value="Antrean editing & rendering"></option>
+                            </datalist>
+                        </div>
+
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-amber-300 mb-1">Pillar Konten (Ketik Sendiri / Pilih) *</label>
+                            <input type="text" id="fieldPillarTag" list="pillarSuggestions" required placeholder="Contoh: Product Highlight, Community & Lifestyle, Promo..." class="w-full px-3 py-2 bg-[#0b0f19] border border-amber-500/40 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-amber-500">
+                            <datalist id="pillarSuggestions">
+                                <option value="Product Highlight"></option>
+                                <option value="Community & Lifestyle"></option>
+                                <option value="Promo & Campaign"></option>
+                                <option value="Brand Story"></option>
+                                <option value="Creator & UGC"></option>
+                            </datalist>
+                        </div>
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Funnel</label>
+                            <input type="text" id="fieldFunnelStage" list="funnelStageSuggestions" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                            <datalist id="funnelStageSuggestions">
+                                <option value="TOFU"></option>
+                                <option value="MOFU"></option>
+                                <option value="BOFU"></option>
                             </datalist>
                         </div>
 
@@ -823,16 +866,13 @@
                     </div>
                 </div>
 
+                <!-- Bagian 2: Metrik Performa (SMS Daily) & Revision Records -->
                 <div class="space-y-3 pt-2 border-t border-slate-800">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Bagian 2 — Content Performance & Revision Records</h4>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Bagian 2 — Content Performance (Daily • SMS) & Revision Records</h4>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Views *</label>
                             <input type="number" id="fieldViews" min="0" value="0" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Reach (Jangkauan) *</label>
-                            <input type="number" id="fieldReach" min="0" value="0" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Like *</label>
@@ -847,16 +887,20 @@
                             <input type="number" id="fieldShares" min="0" value="0" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Repost / Comment *</label>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Repost *</label>
                             <input type="number" id="fieldReposts" min="0" value="0" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Retention Rate (%)</label>
-                            <input type="number" id="fieldRetention" min="0" max="100" step="0.1" value="35" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Comment *</label>
+                            <input type="number" id="fieldComments" min="0" value="0" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">3s Hook Rate (%)</label>
-                            <input type="number" id="fieldHookRate" min="0" max="100" step="0.1" value="30" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+                            <input type="number" id="fieldHookRate" min="0" max="100" step="0.1" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-sky-300 mb-1">Nonton Full Video (%)</label>
+                            <input type="number" id="fieldFullVideoRate" min="0" max="100" step="0.1" value="0" required class="w-full px-3 py-2 bg-[#0b0f19] border border-sky-500/40 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-sky-500">
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">CTA ke Toko</label>
@@ -871,7 +915,7 @@
                             <input type="text" id="fieldRevisionReason" placeholder="Contoh: Revisi teks hook / audio..." class="w-full px-3 py-2 bg-[#0b0f19] border border-rose-500/40 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-rose-500">
                         </div>
                         <div class="col-span-2 sm:col-span-4">
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Catatan Tambahan / Ruang Isi Bebas</label>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Catatan Tambahan / Ruang Isi Bebas (Pembanding / Insight)</label>
                             <input type="text" id="fieldBenchmark" list="benchmarkSuggestions" placeholder="Ketik catatan bebas, pembanding A/B test, atau insight konten..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
                             <datalist id="benchmarkSuggestions">
                                 <option value="A/B Test Hook Visual vs Talking Head"></option>
@@ -895,17 +939,19 @@
         </div>
     </div>
 
-    <!-- Modal Share Link (Mode Pelihat) -->
+    <!-- ========================================================= -->
+    <!-- MODAL SHARE LINK (MODE PELIHAT / READ-ONLY)               -->
+    <!-- ========================================================= -->
     <div id="shareViewerModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-[#151c2c] border border-slate-700 rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
             <div class="flex items-start justify-between gap-3">
                 <div>
                     <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                        Link Permanen • Mode Pelihat (Read-Only)
+                        Link Singkat • Mode Pelihat (Read-Only)
                     </span>
                     <h3 class="text-lg font-bold text-white mt-1.5">Bagikan Link Laporan ke Manajer</h3>
                     <p class="text-xs text-slate-400 mt-1">
-                        Penerima link otomatis masuk ke <strong class="text-slate-200">Mode Pelihat</strong> (<strong id="shareRecordCount" class="text-emerald-300">0 data konten</strong>).
+                        Penerima link otomatis masuk ke <strong class="text-slate-200">Mode Pelihat</strong> dan tidak dapat mengedit atau menghapus <strong id="shareRecordCount" class="text-emerald-300">0 data konten</strong>.
                     </p>
                 </div>
                 <button type="button" onclick="closeShareViewerModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer">
@@ -919,28 +965,36 @@
             </div>
 
             <div class="space-y-2 bg-emerald-950/25 border border-emerald-500/30 rounded-xl p-3.5">
-                <label class="text-xs font-bold text-emerald-300">Link Permanen untuk Manajer:</label>
+                <div class="flex items-center justify-between">
+                    <label class="text-xs font-bold text-emerald-300">1. Link Permanen Singkat (Rekomendasi):</label>
+                    <span class="text-[11px] text-slate-400">Sekali kirim ke manajer</span>
+                </div>
                 <div class="flex flex-col sm:flex-row gap-2">
                     <input type="text" id="shareShortUrlOutput" readonly class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-xs font-mono text-emerald-300 focus:outline-none">
                     <button type="button" onclick="copyShortShareUrl()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition cursor-pointer shrink-0">
-                        <span>Salin Link</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                        <span>Salin Link Singkat</span>
                     </button>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1.5 border-t border-emerald-500/20">
-                    <p class="text-[11px] text-slate-300">Unduh file HTML terbaru untuk ditimpa di GitHub:</p>
+                    <p class="text-[11px] text-slate-300">Unduh file HTML terbaru lalu timpa di GitHub / hosting:</p>
                     <button type="button" onclick="downloadAppHtmlFile()" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-xs font-semibold transition cursor-pointer shrink-0">
-                        <span>Unduh index.html</span>
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span>Unduh index.html (Data Terbaru)</span>
                     </button>
                 </div>
             </div>
 
             <details class="bg-[#0b0f19] border border-slate-800 rounded-xl p-3 text-xs">
-                <summary class="font-semibold text-slate-300 cursor-pointer select-none">Opsi Link Instan Terkompresi</summary>
-                <div class="mt-2.5 flex flex-col sm:flex-row gap-2">
-                    <input type="text" id="shareViewerUrlOutput" readonly class="flex-1 px-3 py-2 rounded-xl bg-[#151c2c] border border-slate-700 text-[11px] font-mono text-indigo-300 focus:outline-none">
-                    <button type="button" onclick="copyShareViewerUrl()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer shrink-0">
-                        Salin Link Instan
-                    </button>
+                <summary class="font-semibold text-slate-300 cursor-pointer select-none">2. Opsi Link Instan Tanpa Upload Ulang (Terkompresi)</summary>
+                <div class="mt-2.5 space-y-2">
+                    <p class="text-[11px] text-slate-400">Gunakan link ini jika ingin mengirim perubahan data secara instan tanpa mengunggah ulang file:</p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="shareViewerUrlOutput" readonly class="flex-1 px-3 py-2 rounded-xl bg-[#151c2c] border border-slate-700 text-[11px] font-mono text-indigo-300 focus:outline-none">
+                        <button type="button" onclick="copyShareViewerUrl()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer shrink-0">
+                            Salin Link Instan
+                        </button>
+                    </div>
                 </div>
             </details>
 
@@ -952,7 +1006,9 @@
         </div>
     </div>
 
-    <!-- Custom Confirmation Modal -->
+    <!-- ========================================================= -->
+    <!-- CUSTOM CONFIRMATION MODAL                                 -->
+    <!-- ========================================================= -->
     <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
         <div class="bg-[#151c2c] border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
             <h3 id="confirmModalTitle" class="text-base font-bold text-white">Konfirmasi Tindakan</h3>
@@ -970,9 +1026,12 @@
         <span id="toastMessage">Berhasil disimpan!</span>
     </div>
 
+    <!-- ========================================================= -->
+    <!-- JAVASCRIPT APPLICATION LOGIC                              -->
+    <!-- ========================================================= -->
     <script>
-        const STORAGE_KEY = 'azuraya_sadu_content_tracker_v4';
-        const META_STORAGE_KEY = 'azuraya_sadu_sop_meta_v1';
+        const STORAGE_KEY = 'azuraya_sadu_content_tracker_v5';
+        const META_STORAGE_KEY = 'azuraya_sadu_sop_meta_v2';
         const WALLPAPER_STORAGE_KEY = 'azuraya_sadu_custom_wallpaper_v1';
         const HOSTED_URL_STORAGE_KEY = 'azuraya_sadu_hosted_base_url_v1';
 
@@ -982,24 +1041,25 @@
                 date: '2026-11-30',
                 brand: 'Azuraya',
                 title: 'Jangan Beli Device Baru Sebelum Cek 2 Hal Ini di Toko',
+                pillarTag: 'Product Highlight',
+                funnelStage: 'MOFU',
                 platform: 'Instagram Reels',
                 format: 'Talking Head + B-Roll',
                 pillar: 'Edukasi',
                 funnel: 'Final',
+                statusReason: '-',
                 objective: 'Leads & Store Conversion',
                 hookType: 'Pernyataan Kontroversial / Bold Statement',
+                videoDuration: 28,
                 views: 18400,
-                reach: 15200,
                 likes: 920,
                 saves: 310,
                 shares: 145,
                 reposts: 28,
-                duration: 19.5,
-                retention: 44.0,
+                comments: 42,
                 hookRate: 41.5,
+                fullVideoRate: 36.0,
                 ctaClicks: 112,
-                videoDuration: 22,
-                statusReason: '-',
                 revisionCount: 1,
                 revisionReason: 'Penyesuaian subtitle hook 3 detik awal',
                 benchmark: 'A/B Test Hook Bold Statement vs Edukasi'
@@ -1009,24 +1069,25 @@
                 date: '2026-11-28',
                 brand: 'SADU',
                 title: 'Promo Paket Makan Siang Hemat Berdua Cuma 40 Ribuan',
+                pillarTag: 'Promo & Campaign',
+                funnelStage: 'BOFU',
                 platform: 'TikTok',
                 format: 'Short Video (9:16)',
                 pillar: 'Promosi',
                 funnel: 'Final',
+                statusReason: '-',
                 objective: 'Leads & Store Conversion',
                 hookType: 'Hasil Akhir / Before-After',
+                videoDuration: 22,
                 views: 24600,
-                reach: 21100,
                 likes: 1340,
                 saves: 420,
                 shares: 290,
                 reposts: 45,
-                duration: 16.2,
-                retention: 48.5,
+                comments: 68,
                 hookRate: 44.2,
+                fullVideoRate: 40.5,
                 ctaClicks: 186,
-                videoDuration: 18,
-                statusReason: '-',
                 revisionCount: 0,
                 revisionReason: '-',
                 benchmark: 'Benchmark Promo Minggu Lalu'
@@ -1036,24 +1097,25 @@
                 date: '2026-11-26',
                 brand: 'Azuraya',
                 title: 'Liquid Manis vs Dingin: Mana yang Paling Awet di Pod?',
+                pillarTag: 'Product Highlight',
+                funnelStage: 'MOFU',
                 platform: 'YouTube Shorts',
                 format: 'Short Video (9:16)',
                 pillar: 'Edukasi',
                 funnel: 'Final',
+                statusReason: '-',
                 objective: 'Traffic & Profile Visit',
                 hookType: 'Pertanyaan Memancing Rasa Ingin Tahu',
+                videoDuration: 34,
                 views: 11200,
-                reach: 9800,
                 likes: 490,
                 saves: 175,
                 shares: 64,
                 reposts: 12,
-                duration: 21.0,
-                retention: 39.2,
+                comments: 25,
                 hookRate: 35.8,
+                fullVideoRate: 31.2,
                 ctaClicks: 54,
-                videoDuration: 25,
-                statusReason: '-',
                 revisionCount: 1,
                 revisionReason: 'Perbaikan color grading & volume voiceover',
                 benchmark: 'Kontrol / Baseline Standar'
@@ -1063,24 +1125,25 @@
                 date: '2026-11-25',
                 brand: 'SADU',
                 title: 'ASMR Smash Burger Juicy dari Grill Langsung ke Box',
+                pillarTag: 'Community & Lifestyle',
+                funnelStage: 'TOFU',
                 platform: 'Instagram Reels',
                 format: 'Cinematic / ASMR B-Roll',
                 pillar: 'Storytelling',
                 funnel: 'Final',
+                statusReason: '-',
                 objective: 'Engagement & Community',
                 hookType: 'Visual / Gerakan Cepat (Pattern Interrupt)',
+                videoDuration: 19,
                 views: 15900,
-                reach: 13400,
                 likes: 1120,
                 saves: 260,
                 shares: 190,
                 reposts: 33,
-                duration: 14.8,
-                retention: 52.0,
+                comments: 51,
                 hookRate: 47.0,
+                fullVideoRate: 44.5,
                 ctaClicks: 79,
-                videoDuration: 15,
-                statusReason: '-',
                 revisionCount: 0,
                 revisionReason: '-',
                 benchmark: 'Eksperimen Speed-Ramp & SFX ASMR'
@@ -1090,24 +1153,25 @@
                 date: '2026-11-23',
                 brand: 'Azuraya',
                 title: 'Coil Baru Pasang 2 Hari Sudah Gosong? Ini Penyebabnya',
+                pillarTag: 'Brand Story',
+                funnelStage: 'TOFU',
                 platform: 'TikTok',
                 format: 'Talking Head + B-Roll',
                 pillar: 'Edukasi',
-                funnel: 'Editing',
+                funnel: 'Delayed',
+                statusReason: 'Menunggu stok unit coil baru dari gudang untuk B-Roll',
                 objective: 'Brand Awareness & Reach',
                 hookType: 'Pain Point / Masalah Utama Audiens',
+                videoDuration: 31,
                 views: 31500,
-                reach: 27900,
                 likes: 1890,
                 saves: 640,
                 shares: 380,
                 reposts: 62,
-                duration: 22.4,
-                retention: 43.1,
+                comments: 94,
                 hookRate: 39.4,
+                fullVideoRate: 34.8,
                 ctaClicks: 95,
-                videoDuration: 28,
-                statusReason: '-',
                 revisionCount: 2,
                 revisionReason: 'Revisi pacing cut tengah & penambahan CTA akhir',
                 benchmark: 'Referensi Konten Kompetitor'
@@ -1117,36 +1181,30 @@
                 date: '2026-11-21',
                 brand: 'SADU',
                 title: 'Behind The Scene Racikan Kopi Susu Gula Aren Favorit Mahasiswa',
+                pillarTag: 'Community & Lifestyle',
+                funnelStage: 'TOFU',
                 platform: 'YouTube Shorts',
                 format: 'Skit / POV Storytelling',
                 pillar: 'Entertainment',
-                funnel: 'Revisi',
+                funnel: 'Pending',
+                statusReason: 'Menunggu konfirmasi jadwal bar di outlet',
                 objective: 'Brand Awareness & Reach',
                 hookType: 'Storytelling / Pengalaman Pribadi',
+                videoDuration: 25,
                 views: 9400,
-                reach: 8100,
                 likes: 430,
                 saves: 115,
                 shares: 48,
                 reposts: 9,
-                duration: 12.5,
-                retention: 29.0,
+                comments: 19,
                 hookRate: 28.5,
+                fullVideoRate: 22.0,
                 ctaClicks: 31,
-                videoDuration: 19,
-                statusReason: '-',
                 revisionCount: 2,
                 revisionReason: 'Hook terlalu lambat, diminta potong 4 detik pertama',
                 benchmark: 'Eksperimen AI Voiceover vs Suara Asli'
             }
         ];
-
-        let records = [];
-        let filteredRecords = [];
-        let activeTab = 'database';
-        let isViewOnlyMode = false;
-        let isSharedLinkLocked = false;
-        let pendingConfirmCallback = null;
 
         let sopMeta = {
             monthlyTarget: 24,
@@ -1156,6 +1214,13 @@
             evalMessage: '',
             evalRecommendation: ''
         };
+
+        let records = [];
+        let filteredRecords = [];
+        let activeTab = 'database';
+        let isViewOnlyMode = false;
+        let isSharedLinkLocked = false;
+        let pendingConfirmCallback = null;
 
         let visiblePlatforms = {
             'TikTok': true,
@@ -1169,6 +1234,9 @@
             'YouTube Shorts': '#38bdf8'
         };
 
+        // =========================================================
+        // 1. STORAGE & HELPERS
+        // =========================================================
         function updateSaveIndicator(text) {
             const el = document.getElementById('saveStatusIndicator');
             if (!el) return;
@@ -1196,7 +1264,7 @@
             try {
                 const rawMeta = window.localStorage.getItem(META_STORAGE_KEY);
                 if (rawMeta) {
-                    sopMeta = Object.assign({}, sopMeta, JSON.parse(rawMeta));
+                    sopMeta = { ...sopMeta, ...JSON.parse(rawMeta) };
                 }
                 const raw = window.localStorage.getItem(STORAGE_KEY);
                 if (raw) {
@@ -1261,7 +1329,7 @@
         function calculateER(rec) {
             const views = Number(rec.views) || 0;
             if (views <= 0) return 0;
-            const interactions = (Number(rec.likes) || 0) + (Number(rec.saves) || 0) + (Number(rec.shares) || 0) + (Number(rec.reposts) || 0);
+            const interactions = (Number(rec.likes) || 0) + (Number(rec.saves) || 0) + (Number(rec.shares) || 0) + (Number(rec.reposts) || 0) + (Number(rec.comments) || 0);
             return (interactions / views) * 100;
         }
 
@@ -1293,6 +1361,9 @@
             }, 3500);
         }
 
+        // =========================================================
+        // 2. TAB NAVIGATION, VIEW-ONLY MODE & EXPORT PDF
+        // =========================================================
         function switchTab(tabName) {
             activeTab = tabName;
             const tabs = ['database', 'production', 'analytics', 'report'];
@@ -1345,18 +1416,35 @@
             populateCreativeEvaluationFields();
         }
 
+        function exportToPDF() {
+            populateCompareSelects();
+            renderHeadToHeadComparison();
+            generateManagerReport();
+            showToast('Membuka dialog Export / Print PDF...');
+            setTimeout(() => {
+                window.print();
+            }, 150);
+        }
+
+        // =========================================================
+        // 3. DATABASE FILTERING & TABLE RENDERING
+        // =========================================================
         function applyFilters() {
             const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
             const brand = (document.getElementById('filterBrand')?.value || '').toLowerCase().trim();
             const platform = (document.getElementById('filterPlatform')?.value || '').toLowerCase().trim();
+            const pillarFilter = (document.getElementById('filterPillar')?.value || '').toLowerCase().trim();
             const funnel = document.getElementById('filterFunnel')?.value || 'ALL';
+            const funnelStage = document.getElementById('filterFunnelStage')?.value || 'ALL';
 
             filteredRecords = records.filter((rec) => {
                 if (brand && !String(rec.brand || '').toLowerCase().includes(brand)) return false;
                 if (platform && !String(rec.platform || '').toLowerCase().includes(platform)) return false;
+                if (pillarFilter && !String(rec.pillarTag || rec.pillar || '').toLowerCase().includes(pillarFilter)) return false;
                 if (funnel !== 'ALL' && rec.funnel !== funnel) return false;
+                if (funnelStage !== 'ALL' && !String(rec.funnelStage || '').toUpperCase().includes(funnelStage)) return false;
                 if (q) {
-                    const haystack = [rec.title, rec.hookType, rec.pillar, rec.format, rec.objective, rec.funnel, rec.statusReason, rec.benchmark, rec.brand, rec.platform].join(' ').toLowerCase();
+                    const haystack = [rec.title, rec.pillarTag, rec.funnelStage, rec.hookType, rec.pillar, rec.format, rec.objective, rec.funnel, rec.statusReason, rec.benchmark, rec.brand, rec.platform].join(' ').toLowerCase();
                     if (!haystack.includes(q)) return false;
                 }
                 return true;
@@ -1378,11 +1466,15 @@
             const s = document.getElementById('searchInput');
             const b = document.getElementById('filterBrand');
             const p = document.getElementById('filterPlatform');
+            const pil = document.getElementById('filterPillar');
             const f = document.getElementById('filterFunnel');
+            const fs = document.getElementById('filterFunnelStage');
             if (s) s.value = '';
             if (b) b.value = '';
             if (p) p.value = '';
+            if (pil) pil.value = '';
             if (f) f.value = 'ALL';
+            if (fs) fs.value = 'ALL';
             applyFilters();
         }
 
@@ -1400,7 +1492,7 @@
 
             tbody.innerHTML = filteredRecords.map((rec) => {
                 const er = calculateER(rec).toFixed(2);
-                const totalEng = (Number(rec.likes) || 0) + (Number(rec.saves) || 0) + (Number(rec.shares) || 0) + (Number(rec.reposts) || 0);
+                const totalEng = (Number(rec.likes) || 0) + (Number(rec.saves) || 0) + (Number(rec.shares) || 0) + (Number(rec.reposts) || 0) + (Number(rec.comments) || 0);
                 const brandBadge = rec.brand === 'Azuraya'
                     ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
                     : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
@@ -1416,6 +1508,16 @@
                 const stBadge = statusColors[rec.funnel] || 'bg-slate-800 text-slate-300 border-slate-700';
                 const hookColor = Number(rec.hookRate) >= 30 ? 'text-emerald-400 font-bold' : 'text-amber-300 font-semibold';
                 const revCount = Number(rec.revisionCount) || 0;
+                const pillarTagText = rec.pillarTag || rec.pillar || 'General';
+                const stageText = rec.funnelStage || 'TOFU';
+                const stageUpper = stageText.toUpperCase();
+                const stageBadge = stageUpper.includes('BOFU')
+                    ? 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30'
+                    : stageUpper.includes('MOFU')
+                        ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
+                        : 'bg-violet-500/15 text-violet-300 border-violet-500/30';
+                const vidSec = Number(rec.videoDuration ?? rec.duration ?? 0);
+                const fullRate = Number(rec.fullVideoRate ?? 0);
 
                 return `
                     <tr class="hover:bg-slate-800/40 transition whitespace-nowrap">
@@ -1425,29 +1527,34 @@
                         </td>
                         <td class="py-3 px-4 font-semibold text-white whitespace-normal max-w-[240px]">${escapeHtml(rec.title)}</td>
                         <td class="py-3 px-4">
+                            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${escapeHtml(pillarTagText)}</span>
+                        </td>
+                        <td class="py-3 px-4">
+                            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full border ${stageBadge}">${escapeHtml(stageText)}</span>
+                        </td>
+                        <td class="py-3 px-4">
                             <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full border ${stBadge}">${escapeHtml(rec.funnel)}</span>
                         </td>
                         <td class="py-3 px-4 text-xs text-slate-300">
                             <div class="font-semibold text-white">${escapeHtml(rec.platform)}</div>
                             <div class="text-[11px] text-slate-400">${escapeHtml(rec.format || 'Short Video')}</div>
                         </td>
+                        <td class="py-3 px-4 text-right font-semibold text-emerald-300">${vidSec} dtk</td>
                         <td class="py-3 px-4 text-xs font-semibold text-indigo-300">${escapeHtml(rec.pillar)}</td>
                         <td class="py-3 px-4 text-xs text-slate-300">${escapeHtml(rec.objective)}</td>
                         <td class="py-3 px-4 text-xs text-slate-300 whitespace-normal max-w-[190px]">${escapeHtml(rec.hookType)}</td>
                         <td class="py-3 px-4 text-right font-semibold text-white">${formatNumber(rec.views)}</td>
-                        <td class="py-3 px-4 text-right text-slate-300">${formatNumber(rec.reach || rec.views)}</td>
-                        <td class="py-3 px-4 text-right text-slate-300">${formatNumber(totalEng)}</td>
-                        <td class="py-3 px-4 text-right font-semibold text-emerald-300">${Number(rec.videoDuration ?? rec.duration ?? 0)} dtk</td>
-                        <td class="py-3 px-4 text-right text-sky-300 font-semibold">${Number(rec.retention || 0).toFixed(1)}%</td>
+                        <td class="py-3 px-4 text-right text-slate-300" title="Like: ${rec.likes}, Save: ${rec.saves}, Share: ${rec.shares}, Repost: ${rec.reposts}, Comment: ${rec.comments || 0}">${formatNumber(totalEng)}</td>
                         <td class="py-3 px-4 text-right ${hookColor}">${Number(rec.hookRate).toFixed(1)}%</td>
+                        <td class="py-3 px-4 text-right text-sky-300 font-semibold">${fullRate.toFixed(1)}%</td>
                         <td class="py-3 px-4 text-right font-semibold text-violet-300">${formatNumber(rec.ctaClicks)}</td>
                         <td class="py-3 px-4 text-center">
                             <span class="px-2 py-0.5 rounded-md text-xs font-bold ${revCount > 0 ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-800 text-slate-400'}">${revCount}x</span>
                         </td>
-                        <td class="py-3 px-4 text-xs whitespace-normal max-w-[190px] ${(rec.funnel === 'Delayed' || rec.funnel === 'Pending') ? 'text-amber-300 font-semibold' : 'text-slate-500'}">${escapeHtml(rec.statusReason && rec.statusReason !== '-' ? rec.statusReason : '-')}</td>
+                        <td class="py-3 px-4 text-xs text-rose-300 whitespace-normal max-w-[200px]">${escapeHtml(rec.statusReason || '-')}</td>
                         <td class="py-3 px-4 text-xs text-slate-400 whitespace-normal max-w-[200px]">${escapeHtml(rec.benchmark || '-')}</td>
                         <td class="py-3 px-4 text-right font-semibold text-emerald-300">${er}%</td>
-                        <td class="editor-only py-3 px-4 text-center sticky right-0 bg-[#151c2c] border-l border-slate-800">
+                        <td class="editor-only py-3 px-4 text-center sticky right-0 bg-[#151c2c] border-l border-slate-800 no-print">
                             <div class="inline-flex items-center gap-1.5">
                                 <button type="button" onclick="openFormModal('${escapeHtml(rec.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-indigo-600 text-slate-200 hover:text-white text-xs font-semibold transition cursor-pointer">Edit</button>
                                 <button type="button" onclick="confirmDeleteRecord('${escapeHtml(rec.id)}')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-slate-300 hover:text-white text-xs font-semibold transition cursor-pointer">Hapus</button>
@@ -1458,27 +1565,15 @@
             }).join('');
         }
 
+        // =========================================================
+        // 4. CRUD FORM & CONFIRMATION MODAL
+        // =========================================================
         function toggleStatusReasonField() {
-            const funnelVal = document.getElementById('fieldFunnel')?.value;
+            const statusVal = document.getElementById('fieldFunnel')?.value || '';
             const wrapper = document.getElementById('statusReasonWrapper');
-            const labelEl = document.getElementById('statusReasonLabel');
-            const inputEl = document.getElementById('fieldStatusReason');
-            if (!wrapper || !inputEl) return;
-
-            const needsReason = funnelVal === 'Delayed' || funnelVal === 'Pending';
+            if (!wrapper) return;
+            const needsReason = statusVal === 'Delayed' || statusVal === 'Pending';
             wrapper.classList.toggle('hidden', !needsReason);
-            inputEl.required = needsReason;
-
-            if (labelEl) {
-                labelEl.textContent = funnelVal === 'Delayed'
-                    ? 'Alasan Delayed (Keterlambatan) *'
-                    : funnelVal === 'Pending'
-                        ? 'Alasan Pending (Tertunda) *'
-                        : 'Alasan Delayed / Pending';
-            }
-            if (!needsReason) {
-                inputEl.value = '';
-            }
         }
 
         function openFormModal(recordId) {
@@ -1499,32 +1594,40 @@
                     document.getElementById('fieldDate').value = target.date;
                     document.getElementById('fieldBrand').value = target.brand;
                     document.getElementById('fieldTitle').value = target.title;
+                    document.getElementById('fieldPillarTag').value = target.pillarTag || target.pillar || '';
+                    document.getElementById('fieldFunnelStage').value = target.funnelStage || 'TOFU';
                     document.getElementById('fieldPlatform').value = target.platform;
                     document.getElementById('fieldFormat').value = target.format || 'Short Video (9:16)';
                     document.getElementById('fieldPillar').value = target.pillar;
                     document.getElementById('fieldFunnel').value = target.funnel;
+                    document.getElementById('fieldStatusReason').value = target.statusReason && target.statusReason !== '-' ? target.statusReason : '';
                     document.getElementById('fieldObjective').value = target.objective;
                     document.getElementById('fieldHookType').value = target.hookType;
-                    document.getElementById('fieldDuration').value = target.videoDuration ?? target.duration ?? 22;
-                    document.getElementById('fieldStatusReason').value = (target.statusReason && target.statusReason !== '-') ? target.statusReason : '';
+                    document.getElementById('fieldDuration').value = target.videoDuration ?? target.duration ?? '';
                     document.getElementById('fieldViews').value = target.views;
-                    document.getElementById('fieldReach').value = target.reach ?? target.views;
                     document.getElementById('fieldLikes').value = target.likes;
                     document.getElementById('fieldSaves').value = target.saves;
                     document.getElementById('fieldShares').value = target.shares;
                     document.getElementById('fieldReposts').value = target.reposts;
-                    document.getElementById('fieldRetention').value = target.retention ?? 35;
+                    document.getElementById('fieldComments').value = target.comments ?? 0;
                     document.getElementById('fieldHookRate').value = target.hookRate;
+                    document.getElementById('fieldFullVideoRate').value = target.fullVideoRate ?? 0;
                     document.getElementById('fieldCtaClicks').value = target.ctaClicks;
                     document.getElementById('fieldRevisionCount').value = target.revisionCount ?? 0;
-                    document.getElementById('fieldRevisionReason').value = target.revisionReason || '';
+                    document.getElementById('fieldRevisionReason').value = target.revisionReason && target.revisionReason !== '-' ? target.revisionReason : '';
                     document.getElementById('fieldBenchmark').value = target.benchmark || '';
                 }
             } else {
                 if (titleEl) titleEl.textContent = 'Input Data Konten & Produksi (SOP Lengkap)';
                 const today = new Date().toISOString().split('T')[0];
                 document.getElementById('fieldDate').value = today;
-                document.getElementById('fieldDuration').value = 22;
+                document.getElementById('fieldPillarTag').value = '';
+                document.getElementById('fieldFunnelStage').value = 'TOFU';
+                document.getElementById('fieldDuration').value = '';
+                document.getElementById('fieldHookRate').value = '';
+                document.getElementById('fieldFullVideoRate').value = '0';
+                document.getElementById('fieldComments').value = '0';
+                document.getElementById('fieldStatusReason').value = '';
             }
 
             toggleStatusReasonField();
@@ -1541,31 +1644,34 @@
             if (isViewOnlyMode) return;
 
             const editId = document.getElementById('editRecordId').value;
-            const funnelValue = document.getElementById('fieldFunnel').value;
-            const rawReason = document.getElementById('fieldStatusReason')?.value.trim() || '';
-            const videoSec = Number(document.getElementById('fieldDuration').value) || 0;
+            const statusVal = document.getElementById('fieldFunnel').value;
+            const reasonRaw = document.getElementById('fieldStatusReason')?.value.trim() || '';
+            const vidSec = Number(document.getElementById('fieldDuration').value) || 0;
+
             const payload = {
                 id: editId || 'rec-' + Date.now(),
                 date: document.getElementById('fieldDate').value,
                 brand: document.getElementById('fieldBrand').value.trim() || 'Azuraya',
                 title: document.getElementById('fieldTitle').value.trim(),
+                pillarTag: document.getElementById('fieldPillarTag')?.value.trim() || document.getElementById('fieldPillar').value.trim() || 'General',
+                funnelStage: document.getElementById('fieldFunnelStage')?.value.trim() || 'TOFU',
                 platform: document.getElementById('fieldPlatform').value.trim() || 'TikTok',
                 format: document.getElementById('fieldFormat').value.trim() || 'Short Video (9:16)',
                 pillar: document.getElementById('fieldPillar').value.trim() || 'Edukasi',
-                funnel: funnelValue,
+                funnel: statusVal,
+                statusReason: (statusVal === 'Delayed' || statusVal === 'Pending') ? (reasonRaw || '-') : '-',
                 objective: document.getElementById('fieldObjective').value.trim() || 'Brand Awareness & Reach',
                 hookType: document.getElementById('fieldHookType').value.trim() || '-',
-                videoDuration: videoSec,
-                statusReason: (funnelValue === 'Delayed' || funnelValue === 'Pending') ? (rawReason || '-') : '-',
+                videoDuration: vidSec,
+                duration: vidSec,
                 views: Number(document.getElementById('fieldViews').value) || 0,
-                reach: Number(document.getElementById('fieldReach').value) || 0,
                 likes: Number(document.getElementById('fieldLikes').value) || 0,
                 saves: Number(document.getElementById('fieldSaves').value) || 0,
                 shares: Number(document.getElementById('fieldShares').value) || 0,
                 reposts: Number(document.getElementById('fieldReposts').value) || 0,
-                duration: videoSec,
-                retention: Number(document.getElementById('fieldRetention').value) || 0,
+                comments: Number(document.getElementById('fieldComments').value) || 0,
                 hookRate: Number(document.getElementById('fieldHookRate').value) || 0,
+                fullVideoRate: Number(document.getElementById('fieldFullVideoRate').value) || 0,
                 ctaClicks: Number(document.getElementById('fieldCtaClicks').value) || 0,
                 revisionCount: Number(document.getElementById('fieldRevisionCount').value) || 0,
                 revisionReason: document.getElementById('fieldRevisionReason').value.trim() || '-',
@@ -1662,6 +1768,9 @@
             showToast('Data contoh Azuraya & SADU dimuat ulang.');
         }
 
+        // =========================================================
+        // 5. PRODUKSI & REVISION RECORDS TAB (SOP 1, 2 & 7)
+        // =========================================================
         function renderProductionTab() {
             populateCreativeEvaluationFields();
             const target = Number(sopMeta.monthlyTarget) || 24;
@@ -1676,11 +1785,11 @@
             if (pctEl) pctEl.textContent = pct.toFixed(1) + '%';
             if (barEl) barEl.style.width = pct + '%';
 
-            const avgDur = records.length > 0
-                ? records.reduce((s, r) => s + (Number(r.videoDuration ?? r.duration) || 0), 0) / records.length
+            const avgVidSec = records.length > 0
+                ? records.reduce((s, r) => s + (Number(r.videoDuration ?? r.duration ?? 0) || 0), 0) / records.length
                 : 0;
             const durEl = document.getElementById('avgProdDurationLabel');
-            if (durEl) durEl.textContent = avgDur.toFixed(1) + ' Detik / Video';
+            if (durEl) durEl.textContent = avgVidSec.toFixed(1) + ' dtk / Video';
 
             const statuses = [
                 { key: 'Planning', color: 'text-slate-300 border-slate-700' },
@@ -1713,26 +1822,28 @@
                 const sorted = [...records].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
                 revTbody.innerHTML = sorted.map((r) => {
                     const rev = Number(r.revisionCount) || 0;
-                    const vidSec = Number(r.videoDuration ?? r.duration ?? 0);
-                    const hasDelayPending = r.funnel === 'Delayed' || r.funnel === 'Pending';
+                    const vidLen = Number(r.videoDuration ?? r.duration ?? 0);
                     return `
                         <tr class="hover:bg-slate-800/40">
                             <td class="py-3 px-4 font-mono text-xs text-slate-300">${escapeHtml(r.date)}</td>
                             <td class="py-3 px-4 font-semibold text-white">${escapeHtml(r.brand)}</td>
                             <td class="py-3 px-4 text-slate-200">${escapeHtml(r.title)}</td>
-                            <td class="py-3 px-4 text-xs font-semibold ${hasDelayPending ? 'text-amber-300' : 'text-indigo-300'}">${escapeHtml(r.funnel)}</td>
+                            <td class="py-3 px-4 text-xs text-indigo-300">${escapeHtml(r.funnel)}</td>
+                            <td class="py-3 px-4 text-xs text-rose-300">${escapeHtml(r.statusReason || '-')}</td>
                             <td class="py-3 px-4 text-center">
                                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${rev > 0 ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/15 text-emerald-300'}">${rev}x</span>
                             </td>
                             <td class="py-3 px-4 text-xs text-slate-300">${escapeHtml(r.revisionReason || '-')}</td>
-                            <td class="py-3 px-4 text-xs ${hasDelayPending ? 'text-amber-300 font-semibold' : 'text-slate-500'}">${escapeHtml(hasDelayPending ? (r.statusReason || '-') : '-')}</td>
-                            <td class="py-3 px-4 text-right text-xs font-semibold text-emerald-300">${vidSec} dtk</td>
+                            <td class="py-3 px-4 text-right text-xs text-emerald-300 font-semibold">${vidLen} dtk</td>
                         </tr>
                     `;
                 }).join('');
             }
         }
 
+        // =========================================================
+        // 6. ANALYTICS DASHBOARD, BEST & LOW PERFORMING CONTENT
+        // =========================================================
         function getAnalyticsFilteredData() {
             const brandFilter = document.getElementById('analyticsBrandFilter')?.value || 'ALL';
             if (brandFilter === 'ALL') return [...records];
@@ -1743,29 +1854,25 @@
             const data = getAnalyticsFilteredData();
             const totalVideos = data.length;
             const totalViews = data.reduce((acc, r) => acc + (Number(r.views) || 0), 0);
-            const totalReach = data.reduce((acc, r) => acc + (Number(r.reach) || Number(r.views) || 0), 0);
-            const totalInteractions = data.reduce((acc, r) => acc + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0), 0);
+            const totalInteractions = data.reduce((acc, r) => acc + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0) + (Number(r.comments) || 0), 0);
             const totalCta = data.reduce((acc, r) => acc + (Number(r.ctaClicks) || 0), 0);
             const avgHook = totalVideos > 0
                 ? data.reduce((acc, r) => acc + (Number(r.hookRate) || 0), 0) / totalVideos
                 : 0;
-            const avgWatch = totalVideos > 0
-                ? data.reduce((acc, r) => acc + (Number(r.videoDuration ?? r.duration) || 0), 0) / totalVideos
-                : 0;
-            const avgRetention = totalVideos > 0
-                ? data.reduce((acc, r) => acc + (Number(r.retention) || 0), 0) / totalVideos
+            const avgFullVideo = totalVideos > 0
+                ? data.reduce((acc, r) => acc + (Number(r.fullVideoRate) || 0), 0) / totalVideos
                 : 0;
             const avgER = totalViews > 0 ? (totalInteractions / totalViews) * 100 : 0;
             const avgCTR = totalViews > 0 ? (totalCta / totalViews) * 100 : 0;
 
             document.getElementById('kpiTotalViews').textContent = formatNumber(totalViews);
             const reachEl = document.getElementById('kpiTotalReach');
-            if (reachEl) reachEl.textContent = 'Total Reach: ' + formatNumber(totalReach) + ' (' + totalVideos + ' konten)';
+            if (reachEl) reachEl.textContent = totalVideos + ' konten tercatat';
 
-            document.getElementById('kpiAvgHookRate').textContent = avgRetention.toFixed(1) + '%';
+            document.getElementById('kpiAvgHookRate').textContent = avgHook.toFixed(1) + '%';
             const watchEl = document.getElementById('kpiWatchTimeLabel');
             if (watchEl) {
-                watchEl.textContent = 'Avg Durasi Video: ' + avgWatch.toFixed(1) + ' dtk • 3s Hook: ' + avgHook.toFixed(1) + '%';
+                watchEl.textContent = 'Avg Full Video Watched: ' + avgFullVideo.toFixed(1) + '%';
             }
 
             document.getElementById('kpiAvgER').textContent = avgER.toFixed(2) + '%';
@@ -1798,7 +1905,7 @@
                 <div class="bg-[#0b0f19] border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <p class="text-xs font-bold text-white truncate">#${i + 1} [${escapeHtml(r.brand)}] ${escapeHtml(r.title)}</p>
-                        <p class="text-[11px] text-slate-400">${escapeHtml(r.platform)} &bull; ${escapeHtml(r.pillar)} &bull; Hook ${Number(r.hookRate).toFixed(1)}%</p>
+                        <p class="text-[11px] text-slate-400">${escapeHtml(r.platform)} &bull; ${escapeHtml(r.pillarTag || r.pillar)} (${escapeHtml(r.funnelStage || 'TOFU')}) &bull; Hook ${Number(r.hookRate).toFixed(1)}%</p>
                     </div>
                     <div class="text-right shrink-0">
                         <span class="text-xs font-extrabold text-emerald-400 block">${formatNumber(r.views)} views</span>
@@ -1811,7 +1918,7 @@
                 <div class="bg-[#0b0f19] border border-slate-800 rounded-xl p-3 flex items-center justify-between gap-2">
                     <div class="min-w-0">
                         <p class="text-xs font-bold text-white truncate">#${i + 1} [${escapeHtml(r.brand)}] ${escapeHtml(r.title)}</p>
-                        <p class="text-[11px] text-slate-400">${escapeHtml(r.platform)} &bull; ${escapeHtml(r.pillar)} &bull; Hook ${Number(r.hookRate).toFixed(1)}%</p>
+                        <p class="text-[11px] text-slate-400">${escapeHtml(r.platform)} &bull; ${escapeHtml(r.pillarTag || r.pillar)} (${escapeHtml(r.funnelStage || 'TOFU')}) &bull; Hook ${Number(r.hookRate).toFixed(1)}%</p>
                     </div>
                     <div class="text-right shrink-0">
                         <span class="text-xs font-extrabold text-rose-400 block">${formatNumber(r.views)} views</span>
@@ -1866,15 +1973,10 @@
                         if (v > maxVal) maxVal = v;
                         return v;
                     }
-                    if (metric === 'reach') {
-                        const rc = items.reduce((s, r) => s + (Number(r.reach) || Number(r.views) || 0), 0);
-                        if (rc > maxVal) maxVal = rc;
-                        return rc;
-                    }
-                    if (metric === 'retention') {
-                        const rt = items.reduce((s, r) => s + (Number(r.retention) || 0), 0) / items.length;
-                        if (rt > maxVal) maxVal = rt;
-                        return rt;
+                    if (metric === 'fullVideoRate') {
+                        const fv = items.reduce((s, r) => s + (Number(r.fullVideoRate) || 0), 0) / items.length;
+                        if (fv > maxVal) maxVal = fv;
+                        return fv;
                     }
                     if (metric === 'ctaClicks') {
                         const c = items.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
@@ -1887,7 +1989,7 @@
                         return h;
                     }
                     const views = items.reduce((s, r) => s + (Number(r.views) || 0), 0);
-                    const inter = items.reduce((s, r) => s + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0), 0);
+                    const inter = items.reduce((s, r) => s + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0) + (Number(r.comments) || 0), 0);
                     const er = views > 0 ? (inter / views) * 100 : 0;
                     if (er > maxVal) maxVal = er;
                     return er;
@@ -1903,7 +2005,7 @@
                 const ratio = i / ticks;
                 const y = padTop + chartH - ratio * chartH;
                 const val = yMax * ratio;
-                const label = (metric === 'er' || metric === 'hookRate' || metric === 'retention')
+                const label = (metric === 'er' || metric === 'hookRate' || metric === 'fullVideoRate')
                     ? val.toFixed(1) + '%'
                     : formatNumber(Math.round(val));
 
@@ -1938,7 +2040,7 @@
                 }
 
                 points.forEach((p) => {
-                    const formattedVal = (metric === 'er' || metric === 'hookRate' || metric === 'retention')
+                    const formattedVal = (metric === 'er' || metric === 'hookRate' || metric === 'fullVideoRate')
                         ? p.val.toFixed(2) + '%'
                         : formatNumber(Math.round(p.val));
                     svgContent += `
@@ -1994,14 +2096,16 @@
                 const cta = items.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
                 const avgHook = items.length > 0 ? items.reduce((s, r) => s + (Number(r.hookRate) || 0), 0) / items.length : 0;
                 const sharePct = totalAllViews > 0 ? (views / totalAllViews) * 100 : 0;
-                const barColor = b === 'Azuraya' ? 'bg-sky-500' : 'bg-amber-500';
-                const badgeColor = b === 'Azuraya' ? 'text-sky-300 bg-sky-500/15 border-sky-500/30' : 'text-amber-300 bg-amber-500/15 border-amber-500/30';
+                const barColor = b === 'Azuraya' ? 'bg-sky-500' : (b === 'SADU' ? 'bg-amber-500' : 'bg-indigo-500');
+                const badgeColor = b === 'Azuraya'
+                    ? 'text-sky-300 bg-sky-500/15 border-sky-500/30'
+                    : (b === 'SADU' ? 'text-amber-300 bg-amber-500/15 border-amber-500/30' : 'text-indigo-300 bg-indigo-500/15 border-indigo-500/30');
 
                 return `
                     <div class="bg-[#0b0f19] border border-slate-800 rounded-xl p-4 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="px-2.5 py-0.5 text-xs font-bold rounded-full border ${badgeColor}">${escapeHtml(b)}</span>
-                            <span class="text-xs text-slate-400">${items.length} Konten (${sharePct.toFixed(1)}% pangsa views)</span>
+                            <span class="text-xs text-slate-400">${items.length} Video (${sharePct.toFixed(1)}% pangsa views)</span>
                         </div>
                         <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
                             <div class="h-full ${barColor} rounded-full" style="width: ${sharePct}%"></div>
@@ -2030,23 +2134,26 @@
             if (!container) return;
 
             if (data.length === 0) {
-                container.innerHTML = '<p class="text-xs text-slate-500">Belum ada data category untuk dianalisis.</p>';
+                container.innerHTML = '<p class="text-xs text-slate-500">Belum ada data kategori untuk dianalisis.</p>';
                 return;
             }
 
             const map = {};
             data.forEach((r) => {
-                const key = (r.pillar || 'Umum') + (r.format ? ' • ' + r.format : '');
-                if (!map[key]) map[key] = { count: 0, views: 0, hookSum: 0, cta: 0 };
+                const catName = r.pillar || 'General';
+                const pillarTag = r.pillarTag ? ` • Pillar: ${r.pillarTag}` : '';
+                const key = catName + pillarTag;
+                if (!map[key]) map[key] = { label: catName, sub: r.pillarTag || '-', count: 0, views: 0, hookSum: 0, cta: 0 };
                 map[key].count += 1;
                 map[key].views += Number(r.views) || 0;
                 map[key].hookSum += Number(r.hookRate) || 0;
                 map[key].cta += Number(r.ctaClicks) || 0;
             });
 
-            const sorted = Object.entries(map)
-                .map(([pillar, stat]) => ({
-                    pillar,
+            const sorted = Object.values(map)
+                .map((stat) => ({
+                    label: stat.label,
+                    sub: stat.sub,
                     count: stat.count,
                     avgViews: stat.views / stat.count,
                     avgHook: stat.hookSum / stat.count,
@@ -2059,8 +2166,8 @@
                     <div class="flex items-center gap-3 min-w-0">
                         <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-bold flex items-center justify-center shrink-0">#${index + 1}</span>
                         <div class="truncate">
-                            <p class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHtml(item.pillar)}</p>
-                            <p class="text-[11px] text-slate-400">${item.count} konten &bull; ${formatNumber(item.cta)} CTA toko</p>
+                            <p class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHtml(item.label)}</p>
+                            <p class="text-[11px] text-slate-400">Pillar: ${escapeHtml(item.sub)} &bull; ${item.count} video &bull; ${formatNumber(item.cta)} CTA toko</p>
                         </div>
                     </div>
                     <div class="text-right shrink-0">
@@ -2071,6 +2178,9 @@
             `).join('');
         }
 
+        // =========================================================
+        // 7. HEAD-TO-HEAD COMPARISON & MANAGER REPORT GENERATOR
+        // =========================================================
         function populateCompareSelects() {
             const selA = document.getElementById('compareSelectA');
             const selB = document.getElementById('compareSelectB');
@@ -2110,9 +2220,9 @@
 
             const metrics = [
                 { label: 'Views', valA: Number(a.views) || 0, valB: Number(b.views) || 0, fmt: (v) => formatNumber(v) },
-                { label: 'Reach', valA: Number(a.reach) || 0, valB: Number(b.reach) || 0, fmt: (v) => formatNumber(v) },
                 { label: '3s Hook Rate', valA: Number(a.hookRate) || 0, valB: Number(b.hookRate) || 0, fmt: (v) => v.toFixed(1) + '%' },
                 { label: 'Engagement Rate', valA: calculateER(a), valB: calculateER(b), fmt: (v) => v.toFixed(2) + '%' },
+                { label: 'Save + Share', valA: (Number(a.saves) || 0) + (Number(a.shares) || 0), valB: (Number(b.saves) || 0) + (Number(b.shares) || 0), fmt: (v) => formatNumber(v) },
                 { label: 'CTA ke Toko', valA: Number(a.ctaClicks) || 0, valB: Number(b.ctaClicks) || 0, fmt: (v) => formatNumber(v) }
             ];
 
@@ -2134,26 +2244,37 @@
                             </div>
                         `;
                     }).join('')}
+                    <div class="pt-2 border-t border-slate-800 grid grid-cols-2 gap-3 text-[11px] text-slate-400">
+                        <div><strong class="text-slate-300">Pillar / Funnel A:</strong> ${escapeHtml(a.pillarTag || a.pillar)} (${escapeHtml(a.funnelStage || 'TOFU')})</div>
+                        <div class="text-right"><strong class="text-slate-300">Pillar / Funnel B:</strong> ${escapeHtml(b.pillarTag || b.pillar)} (${escapeHtml(b.funnelStage || 'TOFU')})</div>
+                    </div>
                 </div>
             `;
         }
 
-        function buildManagerReportText(brandFilter) {
+        function generateManagerReport() {
+            const output = document.getElementById('managerReportOutput');
+            const brandFilter = document.getElementById('reportBrandFilter')?.value || 'ALL';
+            if (!output) return;
+
             const data = brandFilter === 'ALL'
                 ? [...records]
                 : records.filter((r) => r.brand === brandFilter);
 
             if (data.length === 0) {
-                return 'Belum ada data konten untuk dibuatkan laporan.';
+                output.value = 'Belum ada data konten untuk dibuatkan laporan.';
+                return;
             }
 
-            const totalViews = data.reduce((s, r) => s + (Number(r.views) || 0), 0);
-            const totalReach = data.reduce((s, r) => s + (Number(r.reach) || Number(r.views) || 0), 0);
-            const totalCta = data.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
+            const finalCount = data.filter((r) => r.funnel === 'Final').length;
+            const targetCount = Number(sopMeta.monthlyTarget) || 24;
             const totalRev = data.reduce((s, r) => s + (Number(r.revisionCount) || 0), 0);
             const delayedOrPending = data.filter((r) => r.funnel === 'Delayed' || r.funnel === 'Pending');
+            const totalViews = data.reduce((s, r) => s + (Number(r.views) || 0), 0);
+            const totalCta = data.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
             const avgHook = data.reduce((s, r) => s + (Number(r.hookRate) || 0), 0) / data.length;
-            const totalInter = data.reduce((s, r) => s + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0), 0);
+            const avgFull = data.reduce((s, r) => s + (Number(r.fullVideoRate) || 0), 0) / data.length;
+            const totalInter = data.reduce((s, r) => s + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0) + (Number(r.comments) || 0), 0);
             const avgER = totalViews > 0 ? (totalInter / totalViews) * 100 : 0;
 
             const sortedByViews = [...data].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
@@ -2161,121 +2282,39 @@
             const lowContent = sortedByViews[sortedByViews.length - 1];
 
             const labelBrand = brandFilter === 'ALL' ? 'AZURAYA & SADU' : brandFilter.toUpperCase();
+            const reasonsText = delayedOrPending.length > 0
+                ? delayedOrPending.map((d) => `  - [${d.funnel}] ${d.title}: ${d.statusReason || '-'}`).join('\n')
+                : '  - Tidak ada konten Pending / Delayed';
 
-            const lines = [
+            const reportText = [
                 `LAPORAN CONTENT STRATEGIST & VIDEO PRODUCER — ${labelBrand}`,
                 `============================================================`,
-                `1. PRODUKSI & REVISI`,
-                `• Target Bulanan : ${sopMeta.monthlyTarget || 24} Konten | Final: ${data.filter((r) => r.funnel === 'Final').length} Konten`,
-                `• Total Revisi   : ${totalRev}x`,
-                `• Delayed/Pending: ${delayedOrPending.length} Konten`
-            ];
-
-            delayedOrPending.forEach((item) => {
-                lines.push(`  - [${item.funnel}] ${item.title}: ${item.statusReason || '-'}`);
-            });
-
-            lines.push(
+                `1. PRODUKSI & REVISI (Monthly Target / Daily BCS & Revisi)`,
+                `• Target vs Realisasi Final : ${finalCount} / ${targetCount} Konten`,
+                `• Total Revisi Tercatat     : ${totalRev}x revisi`,
+                `• Catatan Pending / Delayed :`,
+                reasonsText,
                 ``,
-                `2. CONTENT PERFORMANCE`,
-                `• Total Views & Reach : ${formatNumber(totalViews)} views | ${formatNumber(totalReach)} reach`,
-                `• Engagement Rate     : ${avgER.toFixed(2)}% (${formatNumber(totalInter)} interaksi)`,
-                `• Avg. 3s Hook Rate   : ${avgHook.toFixed(1)}%`,
-                `• Total Klik CTA Toko : ${formatNumber(totalCta)} klik`,
+                `2. CONTENT PERFORMANCE (Daily • SMS)`,
+                `• Total Konten Dicatat      : ${data.length} Video`,
+                `• Total Views               : ${formatNumber(totalViews)} views`,
+                `• Avg. 3s Hook & Full Video : ${avgHook.toFixed(1)}% hook | ${avgFull.toFixed(1)}% full video`,
+                `• Engagement Rate           : ${avgER.toFixed(2)}% (${formatNumber(totalInter)} interaksi)`,
+                `• Total Klik CTA Toko       : ${formatNumber(totalCta)} klik`,
                 ``,
-                `3. BEST & LOW PERFORMING CONTENT`,
-                `• Best Content : "${topContent.title}" (${formatNumber(topContent.views)} views)`,
-                `• Low Content  : "${lowContent.title}" (${formatNumber(lowContent.views)} views)`,
+                `3. BEST & LOW PERFORMING CONTENT (Weekly)`,
+                `• Best  : "${topContent.title}" [${topContent.pillarTag || topContent.pillar} | ${topContent.funnelStage || 'TOFU'}] -> ${formatNumber(topContent.views)} views`,
+                `• Low   : "${lowContent.title}" [${lowContent.pillarTag || topContent.pillar} | ${lowContent.funnelStage || 'TOFU'}] -> ${formatNumber(lowContent.views)} views`,
                 ``,
-                `4. CREATIVE EVALUATION & REKOMENDASI`
-            );
+                `4. CREATIVE EVALUATION & REKOMENDASI (Monthly)`,
+                `• Hook          : ${sopMeta.evalHook || '-'}`,
+                `• Visual        : ${sopMeta.evalVisual || '-'}`,
+                `• Storytelling  : ${sopMeta.evalStory || '-'}`,
+                `• Pesan & CTA   : ${sopMeta.evalMessage || '-'}`,
+                `• Rekomendasi   : ${sopMeta.evalRecommendation || '-'}`
+            ].join('\n');
 
-            if (sopMeta.evalHook) lines.push(`• Hook        : ${sopMeta.evalHook}`);
-            if (sopMeta.evalVisual) lines.push(`• Visual      : ${sopMeta.evalVisual}`);
-            if (sopMeta.evalStory) lines.push(`• Storytelling: ${sopMeta.evalStory}`);
-            if (sopMeta.evalMessage) lines.push(`• Pesan & CTA : ${sopMeta.evalMessage}`);
-            if (sopMeta.evalRecommendation) lines.push(`• Action Plan : ${sopMeta.evalRecommendation}`);
-
-            return lines.join('\n');
-        }
-
-        function generateManagerReport() {
-            const output = document.getElementById('managerReportOutput');
-            const brandFilter = document.getElementById('reportBrandFilter')?.value || 'ALL';
-            if (!output) return;
-            output.value = buildManagerReportText(brandFilter);
-        }
-
-        function exportToPDF() {
-            const printArea = document.getElementById('pdfPrintArea');
-            if (!printArea) return;
-
-            const brandFilter = document.getElementById('reportBrandFilter')?.value || 'ALL';
-            const reportText = buildManagerReportText(brandFilter);
-            const rowsToPrint = filteredRecords.length > 0 ? filteredRecords : records;
-            const nowStr = new Date().toLocaleString('id-ID');
-
-            const tableRowsHtml = rowsToPrint.map((r) => {
-                const er = calculateER(r).toFixed(2);
-                const vidSec = Number(r.videoDuration ?? r.duration ?? 0);
-                const reasonText = (r.funnel === 'Delayed' || r.funnel === 'Pending') ? (r.statusReason || '-') : '-';
-                return `
-                    <tr>
-                        <td>${escapeHtml(r.date)}</td>
-                        <td>${escapeHtml(r.brand)}</td>
-                        <td>${escapeHtml(r.title)}</td>
-                        <td>${escapeHtml(r.platform)}</td>
-                        <td>${escapeHtml(r.pillar)}</td>
-                        <td>${escapeHtml(r.funnel)}</td>
-                        <td class="num">${vidSec} dtk</td>
-                        <td class="num">${formatNumber(r.views)}</td>
-                        <td class="num">${formatNumber(r.reach || r.views)}</td>
-                        <td class="num">${Number(r.hookRate || 0).toFixed(1)}%</td>
-                        <td class="num">${er}%</td>
-                        <td class="num">${formatNumber(r.ctaClicks)}</td>
-                        <td>${escapeHtml(reasonText)}</td>
-                    </tr>
-                `;
-            }).join('');
-
-            printArea.innerHTML = `
-                <div class="pdf-header">
-                    <h1>Content Analytics & Producer Tracker — Azuraya & SADU</h1>
-                    <p>Dicetak pada: ${escapeHtml(nowStr)} &bull; Total Konten Tercatat: ${rowsToPrint.length} item</p>
-                </div>
-
-                <div class="pdf-section-title">Ringkasan Laporan Manajer</div>
-                <div class="pdf-report-box">${escapeHtml(reportText)}</div>
-
-                <div class="pdf-section-title">Database Konten & Performa (${rowsToPrint.length} Konten)</div>
-                <table class="pdf-table">
-                    <thead>
-                        <tr>
-                            <th>Tanggal</th>
-                            <th>Brand</th>
-                            <th>Judul Konten</th>
-                            <th>Platform</th>
-                            <th>Category</th>
-                            <th>Status</th>
-                            <th class="num">Durasi Video</th>
-                            <th class="num">Views</th>
-                            <th class="num">Reach</th>
-                            <th class="num">3s Hook</th>
-                            <th class="num">ER</th>
-                            <th class="num">CTA Toko</th>
-                            <th>Alasan Delay/Pending</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-                        ${tableRowsHtml || '<tr><td colspan="13">Belum ada data konten.</td></tr>'}
-                    </tbody>
-                </table>
-            `;
-
-            showToast('Menyiapkan tampilan Export PDF...');
-            setTimeout(() => {
-                window.print();
-            }, 120);
+            output.value = reportText;
         }
 
         function copyManagerReport() {
@@ -2306,12 +2345,15 @@
             showToast('File laporan .TXT berhasil diunduh!');
         }
 
+        // =========================================================
+        // 8. EXPORT & IMPORT CSV
+        // =========================================================
         function exportToCSV() {
             const headers = [
-                'Tanggal Tayang', 'Brand', 'Judul', 'Status Produksi', 'Platform', 'Format',
-                'Category', 'Objective', 'Jenis Hook', 'Durasi Video (dtk)',
-                'Views', 'Reach', 'Like', 'Save', 'Share', 'Repost',
-                'Retention (%)', '3s Hook Rate (%)', 'CTA ke Toko',
+                'Tanggal Tayang', 'Brand', 'Judul', 'Pillar', 'Funnel (TOFU/MOFU/BOFU)', 'Status Produksi', 'Platform', 'Format',
+                'Durasi Video (dtk)', 'Category', 'Objective', 'Jenis Hook',
+                'Views', 'Like', 'Save', 'Share', 'Repost', 'Comment',
+                '3s Hook Rate (%)', 'Full Video Watched (%)', 'CTA ke Toko',
                 'Jumlah Revisi', 'Penyebab Revisi', 'Alasan Delay/Pending', 'Catatan / Bebas'
             ];
 
@@ -2324,11 +2366,11 @@
             };
 
             const rows = records.map((r) => [
-                r.date, r.brand, r.title, r.funnel, r.platform, r.format || '',
-                r.pillar, r.objective, r.hookType, r.videoDuration ?? r.duration ?? 0,
-                r.views, r.reach ?? r.views, r.likes, r.saves, r.shares, r.reposts,
-                r.retention ?? 0, r.hookRate, r.ctaClicks,
-                r.revisionCount ?? 0, r.revisionReason || '', r.statusReason || '-', r.benchmark || ''
+                r.date, r.brand, r.title, r.pillarTag || r.pillar || '', r.funnelStage || 'TOFU', r.funnel, r.platform, r.format || '',
+                r.videoDuration ?? r.duration ?? 0, r.pillar, r.objective, r.hookType,
+                r.views, r.likes, r.saves, r.shares, r.reposts, r.comments ?? 0,
+                r.hookRate, r.fullVideoRate ?? 0, r.ctaClicks,
+                r.revisionCount ?? 0, r.revisionReason || '-', r.statusReason || '-', r.benchmark || ''
             ].map(escapeCsv).join(','));
 
             const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
@@ -2387,33 +2429,35 @@
                     for (let i = 1; i < lines.length; i++) {
                         const cols = parseCsvLine(lines[i]);
                         if (cols.length < 9) continue;
+                        const vidLen = Number(cols[8]) || 0;
                         imported.push({
                             id: 'rec-imp-' + Date.now() + '-' + i,
                             date: cols[0] || '',
                             brand: cols[1] || 'Azuraya',
                             title: cols[2] || 'Tanpa Judul',
-                            funnel: cols[3] || 'Final',
-                            platform: cols[4] || 'TikTok',
-                            format: cols[5] || 'Short Video (9:16)',
-                            pillar: cols[6] || 'Edukasi',
-                            objective: cols[7] || 'Brand Awareness & Reach',
-                            hookType: cols[8] || '-',
-                            prodDuration: Number(cols[9]) || 0,
-                            videoDuration: Number(cols[9]) || 0,
-                            views: Number(cols[10]) || 0,
-                            reach: Number(cols[11]) || 0,
-                            likes: Number(cols[12]) || 0,
-                            saves: Number(cols[13]) || 0,
-                            shares: Number(cols[14]) || 0,
-                            reposts: Number(cols[15]) || 0,
-                            duration: Number(cols[9]) || 0,
-                            retention: Number(cols[16]) || 0,
-                            hookRate: Number(cols[17]) || 0,
-                            ctaClicks: Number(cols[18]) || 0,
-                            revisionCount: Number(cols[19]) || 0,
-                            revisionReason: cols[20] || '-',
-                            statusReason: cols[21] || '-',
-                            benchmark: cols[22] || ''
+                            pillarTag: cols[3] || cols[9] || 'General',
+                            funnelStage: cols[4] || 'TOFU',
+                            funnel: cols[5] || 'Final',
+                            platform: cols[6] || 'TikTok',
+                            format: cols[7] || 'Short Video (9:16)',
+                            videoDuration: vidLen,
+                            duration: vidLen,
+                            pillar: cols[9] || 'Edukasi',
+                            objective: cols[10] || 'Brand Awareness & Reach',
+                            hookType: cols[11] || '-',
+                            views: Number(cols[12]) || 0,
+                            likes: Number(cols[13]) || 0,
+                            saves: Number(cols[14]) || 0,
+                            shares: Number(cols[15]) || 0,
+                            reposts: Number(cols[16]) || 0,
+                            comments: Number(cols[17]) || 0,
+                            hookRate: Number(cols[18]) || 0,
+                            fullVideoRate: Number(cols[19]) || 0,
+                            ctaClicks: Number(cols[20]) || 0,
+                            revisionCount: Number(cols[21]) || 0,
+                            revisionReason: cols[22] || '-',
+                            statusReason: cols[23] || '-',
+                            benchmark: cols[24] || ''
                         });
                     }
 
@@ -2434,6 +2478,9 @@
             event.target.value = '';
         }
 
+        // =========================================================
+        // 9. SHARE LINK PELIHAT, WALLPAPER & INITIALIZATION
+        // =========================================================
         function encodeDataToUrlParam(dataArray) {
             try {
                 const json = JSON.stringify(dataArray);
@@ -2547,7 +2594,7 @@
             shortInput.setSelectionRange(0, 999999);
             try {
                 document.execCommand('copy');
-                showToast('Link permanen Mode Pelihat berhasil disalin!');
+                showToast('Link singkat Mode Pelihat berhasil disalin!');
             } catch (err) {
                 showToast('Tekan Ctrl+C / Cmd+C untuk menyalin link.', 'error');
             }
@@ -2669,7 +2716,7 @@
                 updateSaveIndicator('Tampilan Pelihat (Data dari Link)');
             } else if (urlReadOnly && bakedData && Array.isArray(bakedData.records)) {
                 records = bakedData.records;
-                if (bakedData.meta) sopMeta = Object.assign({}, sopMeta, bakedData.meta);
+                if (bakedData.meta) sopMeta = { ...sopMeta, ...bakedData.meta };
                 updateSaveIndicator('Tampilan Pelihat (Read-Only)');
             } else {
                 const hasLocal = (() => {
@@ -2683,7 +2730,7 @@
                     loadFromStorage();
                 } else if (bakedData && Array.isArray(bakedData.records)) {
                     records = bakedData.records;
-                    if (bakedData.meta) sopMeta = Object.assign({}, sopMeta, bakedData.meta);
+                    if (bakedData.meta) sopMeta = { ...sopMeta, ...bakedData.meta };
                 } else {
                     loadFromStorage();
                 }
