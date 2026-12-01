@@ -1,16 +1,133 @@
-<!-- ... existing code ... -->
+<!DOCTYPE html>
+<html lang="id" class="dark">
 <head>
     <link rel="icon" type="image/png" href="BXSL3729.PNG">
     <link rel="apple-touch-icon" href="BXSL3729.PNG">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Content Analytics & Producer Tracker — Azuraya & SADU</title>
-<!-- ... existing code ... -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #e2e8f0;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+        body.view-only-mode .editor-only {
+            display: none !important;
+        }
+        body.has-custom-wallpaper {
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            background-repeat: no-repeat;
+        }
+        body.has-custom-wallpaper .bg-\[\#151c2c\] {
+            background-color: rgba(21, 28, 44, 0.85) !important;
+            backdrop-filter: blur(12px);
+        }
+        body.has-custom-wallpaper .bg-\[\#0b0f19\] {
+            background-color: rgba(11, 15, 25, 0.78) !important;
+        }
+    </style>
+    <script id="baked-records-data" type="application/json"></script>
+</head>
+<body class="min-h-screen flex flex-col bg-[#0b0f19] text-slate-200 selection:bg-indigo-500/30 selection:text-indigo-200">
+
+    <!-- Header / Top Bar -->
+    <header class="sticky top-0 z-30 bg-[#0f1624]/95 backdrop-blur-md border-b border-slate-800/90 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                <!-- Brand & Title -->
+                <div class="flex items-start sm:items-center gap-3">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20 shrink-0">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <h1 class="text-lg sm:text-xl font-bold text-white tracking-tight">Content Analytics & Producer Tracker</h1>
+                            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Azuraya & SADU</span>
+                        </div>
                         <div class="flex flex-wrap items-center gap-2 mt-1 text-xs text-slate-400">
-                            <span>SOP Content Strategist & Video Producer (Daily • Weekly • Monthly)</span>
+                            <span>SOP Content Strategist & Video Producer</span>
                             <span class="text-slate-600">&bull;</span>
                             <span id="saveStatusIndicator" class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
-<!-- ... existing code ... -->
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                <span>Tersimpan otomatis</span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <div id="viewOnlyBadge" class="hidden inline-flex items-center gap-2 px-3.5 py-2 bg-emerald-950/90 border border-emerald-500/40 text-emerald-300 text-xs sm:text-sm font-semibold rounded-xl">
+                        <svg class="w-4 h-4 text-emerald-400 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                        </svg>
+                        <span>Mode Pelihat (Read-Only)</span>
+                        <button type="button" id="unlockEditorBtn" onclick="setViewOnlyMode(false)" class="ml-1 px-2.5 py-1 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 rounded-lg text-xs transition cursor-pointer">
+                            Mode Edit
+                        </button>
+                    </div>
+
+                    <button type="button" onclick="openFormModal()" class="editor-only inline-flex items-center gap-2 px-4 py-2.5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+                        <span>Input Data Konten</span>
+                    </button>
+
+                    <button type="button" onclick="openShareViewerModal()" class="editor-only inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path></svg>
+                        <span>Share Link (Pelihat)</span>
+                    </button>
+
+                    <button type="button" onclick="setViewOnlyMode(true, false)" class="editor-only inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path></svg>
+                        <span>Pratinjau Pelihat</span>
+                    </button>
+
+                    <button type="button" onclick="exportToCSV()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                        <span>Export CSV</span>
+                    </button>
+
+                    <label class="editor-only inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer">
+                        <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                        <span>Import CSV</span>
+                        <input type="file" id="csvFileInput" accept=".csv" class="hidden" onchange="importFromCSV(event)">
+                    </label>
+
+                    <label class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer">
+                        <svg class="w-4 h-4 text-indigo-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        <span>Wallpaper</span>
+                        <input type="file" id="wallpaperFileInput" accept="image/*" class="hidden" onchange="handleWallpaperUpload(event)">
+                    </label>
+
+                    <button type="button" id="resetWallpaperBtn" onclick="resetWallpaper()" class="hidden inline-flex items-center gap-1 px-3 py-2.5 bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs sm:text-sm font-semibold rounded-xl transition cursor-pointer">
+                        <span>Reset BG</span>
+                    </button>
+                </div>
+            </div>
+
             <!-- Navigation Tab Menu -->
             <nav class="flex items-center gap-2 mt-4 pt-3 border-t border-slate-800 overflow-x-auto" aria-label="Menu Utama">
                 <button type="button" id="tab-btn-database" onclick="switchTab('database')" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-600 text-white shadow-sm transition whitespace-nowrap cursor-pointer">
@@ -36,7 +153,33 @@
             </nav>
         </div>
     </header>
-<!-- ... existing code ... -->
+
+    <!-- Main Content Container -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 space-y-6">
+
+        <!-- Info Banner -->
+        <div id="sampleBanner" class="editor-only bg-indigo-950/50 border border-indigo-500/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-start sm:items-center gap-3">
+                <span class="p-2 rounded-xl bg-indigo-500/20 text-indigo-300 shrink-0">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                </span>
+                <p class="text-xs sm:text-sm text-slate-300">
+                    Tracker ini sudah dilengkapi struktur SOP <strong class="text-white">Production Progress, Content Category/Format/Objective, Content Performance, Best/Low Content, Revision Records & Creative Evaluation</strong>. Klik <strong class="text-white">Input Data Konten</strong> untuk mengisi data aslimu secara bebas.
+                </p>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button type="button" onclick="confirmClearAllData()" class="px-3 py-1.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-xs font-semibold transition cursor-pointer">
+                    Kosongkan Data
+                </button>
+            </div>
+        </div>
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: DATABASE KONTEN & PERFORMA                         -->
+        <!-- ========================================================= -->
+        <section id="section-database" class="space-y-5">
+            <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-md space-y-4">
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
                     <div class="md:col-span-5">
                         <label for="searchInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Cari Konten / Category / Format / Catatan</label>
                         <div class="relative">
@@ -44,7 +187,23 @@
                             <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Ketik judul, category, format, status, atau catatan..." class="w-full pl-10 pr-3.5 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
                         </div>
                     </div>
-<!-- ... existing code ... -->
+                    <div class="md:col-span-2">
+                        <label for="filterBrand" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Brand</label>
+                        <input type="text" id="filterBrand" list="filterBrandList" oninput="applyFilters()" placeholder="Semua Brand" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                        <datalist id="filterBrandList">
+                            <option value="Azuraya">
+                            <option value="SADU">
+                        </datalist>
+                    </div>
+                    <div class="md:col-span-3">
+                        <label for="filterPlatform" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Platform</label>
+                        <input type="text" id="filterPlatform" list="filterPlatformList" oninput="applyFilters()" placeholder="Semua Platform" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                        <datalist id="filterPlatformList">
+                            <option value="TikTok">
+                            <option value="Instagram Reels">
+                            <option value="YouTube Shorts">
+                        </datalist>
+                    </div>
                     <div class="md:col-span-2">
                         <label for="filterFunnel" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Status Produksi</label>
                         <select id="filterFunnel" onchange="applyFilters()" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
@@ -59,7 +218,19 @@
                         </select>
                     </div>
                 </div>
-<!-- ... existing code ... -->
+
+                <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
+                    <span id="filteredCountLabel" class="text-slate-400">Menampilkan <strong class="text-white">0</strong> dari <strong class="text-white">0</strong> konten</span>
+                    <div class="flex items-center gap-3">
+                        <button type="button" onclick="resetFilters()" class="text-indigo-400 hover:text-indigo-300 font-semibold transition cursor-pointer">Reset Filter</button>
+                        <button type="button" onclick="restoreSampleData()" class="editor-only text-slate-400 hover:text-slate-200 font-semibold transition cursor-pointer">Muat Ulang Contoh</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-[#151c2c] border border-slate-800 rounded-2xl shadow-md overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-[#0f1624] border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
                                 <th class="py-3.5 px-4">Tgl Tayang</th>
@@ -67,7 +238,7 @@
                                 <th class="py-3.5 px-4 min-w-[210px]">Judul Konten</th>
                                 <th class="py-3.5 px-4">Status Produksi</th>
                                 <th class="py-3.5 px-4">Platform & Format</th>
-                                <th class="py-3.5 px-4">Category (BCS)</th>
+                                <th class="py-3.5 px-4">Category</th>
                                 <th class="py-3.5 px-4">Objective</th>
                                 <th class="py-3.5 px-4 min-w-[160px]">Jenis Hook</th>
                                 <th class="py-3.5 px-4 text-right">Views</th>
@@ -78,34 +249,38 @@
                                 <th class="py-3.5 px-4 text-right">3s Hook</th>
                                 <th class="py-3.5 px-4 text-right">CTA Toko</th>
                                 <th class="py-3.5 px-4 text-center">Revisi</th>
-                                <th class="py-3.5 px-4 min-w-[170px]">Catatan / Custom</th>
+                                <th class="py-3.5 px-4 min-w-[170px]">Catatan / Bebas</th>
                                 <th class="py-3.5 px-4 text-right">ER (%)</th>
                                 <th class="editor-only py-3.5 px-4 text-center sticky right-0 bg-[#0f1624] border-l border-slate-800">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody id="recordsTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm">
-<!-- ... existing code ... -->
+                        <tbody id="recordsTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm"></tbody>
+                    </table>
+                </div>
+
+                <div id="emptyTableState" class="hidden py-14 px-4 text-center space-y-3">
+                    <div class="w-12 h-12 rounded-2xl bg-slate-800 text-slate-400 flex items-center justify-center mx-auto">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 13h6m-3-3v6m5 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    </div>
+                    <h3 class="text-base font-bold text-white">Belum Ada Data Konten</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 max-w-md mx-auto">Klik tombol <strong>Input Data Konten</strong> di bagian atas untuk menambahkan data baru atau impor file CSV.</p>
                 </div>
             </div>
         </section>
 
         <!-- ========================================================= -->
-        <!-- TAB 2: PRODUKSI & REVISI (SOP DAILY, WEEKLY & MONTHLY)    -->
+        <!-- TAB 2: PRODUKSI & REVISI (SOP 1, 2 & 7)                   -->
         <!-- ========================================================= -->
         <section id="section-production" class="hidden space-y-6">
-            <!-- Header & Monthly Target vs Realisasi -->
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-                <!-- 1. Content Production (Monthly - Target vs Realisasi) -->
                 <div class="lg:col-span-5 bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4">
-                    <div class="flex items-start justify-between gap-2">
-                        <div>
-                            <div class="flex items-center gap-2">
-                                <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Collect: Monthly</span>
-                                <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-slate-800 text-slate-400">Kolaborasi: -</span>
-                            </div>
-                            <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">1. Content Production (Target vs Realisasi)</h3>
-                            <p class="text-xs text-slate-400">Jumlah konten yang direncanakan vs yang selesai diproduksi.</p>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">Collect: Monthly</span>
+                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-slate-800 text-slate-400">Kolaborasi: -</span>
                         </div>
+                        <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">1. Content Production (Target vs Realisasi)</h3>
+                        <p class="text-xs text-slate-400">Jumlah konten yang direncanakan vs yang selesai diproduksi.</p>
                     </div>
 
                     <div class="grid grid-cols-2 gap-3">
@@ -130,7 +305,6 @@
                     </div>
                 </div>
 
-                <!-- 2. Production Progress Scorecard (Daily • Kolaborasi: BCS) -->
                 <div class="lg:col-span-7 bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
@@ -147,13 +321,10 @@
                         </div>
                     </div>
 
-                    <div id="productionStatusGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5">
-                        <!-- Diisi otomatis via JS -->
-                    </div>
+                    <div id="productionStatusGrid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2.5"></div>
                 </div>
             </div>
 
-            <!-- 7. Revision Records (Daily • Kolaborasi: -) -->
             <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -162,7 +333,7 @@
                             <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-slate-800 text-slate-400">Kolaborasi: -</span>
                         </div>
                         <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">7. Revision Records (Jumlah Revisi & Penyebab Revisi)</h3>
-                        <p class="text-xs text-slate-400">Rekap harian video yang mengalami revisi beserta akar penyebabnya untuk evaluasi kualitas produksi.</p>
+                        <p class="text-xs text-slate-400">Rekap harian video yang mengalami revisi beserta penyebabnya.</p>
                     </div>
                     <div class="px-3.5 py-2 rounded-xl bg-[#0b0f19] border border-slate-800 text-xs">
                         Total Revisi Tercatat: <strong id="totalRevisionBadge" class="text-rose-400 text-sm">0x</strong>
@@ -182,9 +353,7 @@
                                 <th class="py-3 px-4 text-right">Durasi Produksi</th>
                             </tr>
                         </thead>
-                        <tbody id="revisionTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm">
-                            <!-- Diisi via JS -->
-                        </tbody>
+                        <tbody id="revisionTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm"></tbody>
                     </table>
                 </div>
             </div>
@@ -194,7 +363,6 @@
         <!-- TAB 3: ANALYTICS, BEST & LOW PERFORMING CONTENT           -->
         <!-- ========================================================= -->
         <section id="section-analytics" class="hidden space-y-6">
-            <!-- Filter Bar Khusus Analytics -->
             <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -213,7 +381,6 @@
                 </div>
             </div>
 
-            <!-- 4 KPI Scorecard Cards (Views, Reach, Engagement, Watch Time & Retention) -->
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md">
                     <div class="flex items-center justify-between">
@@ -234,7 +401,7 @@
                         </span>
                     </div>
                     <p id="kpiAvgHookRate" class="text-2xl sm:text-3xl font-extrabold text-white mt-3">0%</p>
-                    <p id="kpiWatchTimeLabel" class="text-xs text-emerald-400 mt-1">Avg Watch Time: 0 dtk • Hook: 0%</p>
+                    <p id="kpiWatchTimeLabel" class="text-xs text-emerald-400 mt-1">Watch Time: 0 dtk • Hook: 0%</p>
                 </div>
 
                 <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md">
@@ -260,34 +427,24 @@
                 </div>
             </div>
 
-            <!-- 5 & 6. Best Performing Content vs Low Performing Content (Weekly) -->
             <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div class="bg-[#151c2c] border border-emerald-500/30 rounded-2xl p-5 shadow-md space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-emerald-500/20 text-emerald-300">5. Best Performing Content • Weekly</span>
-                            <h3 class="text-base font-bold text-white mt-1">Top 3 Konten Performa Terbaik</h3>
-                        </div>
+                    <div>
+                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-emerald-500/20 text-emerald-300">5. Best Performing Content • Weekly</span>
+                        <h3 class="text-base font-bold text-white mt-1">Top 3 Konten Performa Terbaik</h3>
                     </div>
-                    <div id="bestPerformingList" class="space-y-2.5">
-                        <!-- Diisi via JS -->
-                    </div>
+                    <div id="bestPerformingList" class="space-y-2.5"></div>
                 </div>
 
                 <div class="bg-[#151c2c] border border-rose-500/30 rounded-2xl p-5 shadow-md space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-rose-500/20 text-rose-300">6. Low Performing Content • Weekly</span>
-                            <h3 class="text-base font-bold text-white mt-1">Top 3 Konten Performa Terendah (Evaluasi)</h3>
-                        </div>
+                    <div>
+                        <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-rose-500/20 text-rose-300">6. Low Performing Content • Weekly</span>
+                        <h3 class="text-base font-bold text-white mt-1">Top 3 Konten Performa Terendah (Evaluasi)</h3>
                     </div>
-                    <div id="lowPerformingList" class="space-y-2.5">
-                        <!-- Diisi via JS -->
-                    </div>
+                    <div id="lowPerformingList" class="space-y-2.5"></div>
                 </div>
             </div>
 
-            <!-- Grafik Performa Trend Per Platform Sosmed -->
             <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -309,20 +466,53 @@
                         </select>
                     </div>
                 </div>
-<!-- ... existing code ... -->
-                <!-- Ranking Content Pillar & Jenis Hook -->
+
+                <div class="flex flex-wrap items-center gap-4 text-xs">
+                    <button type="button" onclick="togglePlatformSeries('TikTok')" id="legend-TikTok" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-slate-200 font-semibold transition cursor-pointer">
+                        <span class="w-3 h-1 rounded-full bg-orange-400"></span>
+                        <span>TikTok</span>
+                    </button>
+                    <button type="button" onclick="togglePlatformSeries('Instagram Reels')" id="legend-Instagram Reels" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-slate-200 font-semibold transition cursor-pointer">
+                        <span class="w-3 h-1 rounded-full bg-pink-500"></span>
+                        <span>Instagram Reels</span>
+                    </button>
+                    <button type="button" onclick="togglePlatformSeries('YouTube Shorts')" id="legend-YouTube Shorts" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-slate-200 font-semibold transition cursor-pointer">
+                        <span class="w-3 h-1 rounded-full bg-sky-400"></span>
+                        <span>YouTube Shorts</span>
+                    </button>
+                </div>
+
+                <div class="relative bg-[#111726] border border-slate-800 rounded-2xl p-3 sm:p-4">
+                    <div id="trendChartContainer" class="w-full h-72 relative">
+                        <svg id="platformTrendSvg" class="w-full h-full overflow-visible"></svg>
+                        <div id="chartTooltip" class="hidden pointer-events-none absolute z-20 bg-slate-950/95 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 shadow-xl whitespace-nowrap"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4">
+                    <div>
+                        <h3 class="text-base font-bold text-white">Perbandingan Brand: Azuraya vs SADU</h3>
+                        <p class="text-xs text-slate-400">Distribusi output produksi, jangkauan, dan konversi masing-masing merek.</p>
+                    </div>
+                    <div id="brandComparisonContainer" class="space-y-4"></div>
+                </div>
+
                 <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4">
                     <div>
                         <h3 class="text-base font-bold text-white">Performa Content Category & Format Terbaik</h3>
-                        <p class="text-xs text-slate-400">Kategori konten (Storytelling, Edukasi, Promosi, Entertainment, dll) dengan rata-rata Views tertinggi.</p>
+                        <p class="text-xs text-slate-400">Kategori konten dengan rata-rata Views tertinggi.</p>
                     </div>
-                    <div id="pillarPerformanceContainer" class="space-y-3">
-<!-- ... existing code ... -->
+                    <div id="pillarPerformanceContainer" class="space-y-3"></div>
+                </div>
+            </div>
+        </section>
+
         <!-- ========================================================= -->
         <!-- TAB 4: CREATIVE EVALUATION, PEMBANDING & LAPORAN MANAJER  -->
         <!-- ========================================================= -->
         <section id="section-report" class="hidden space-y-6">
-            <!-- 8. Creative Evaluation (Monthly • Ruang Isi Sendiri + Rangkuman) -->
             <div class="bg-[#151c2c] border border-indigo-500/30 rounded-2xl p-5 sm:p-6 shadow-md space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                     <div>
@@ -331,7 +521,7 @@
                             <span class="px-2 py-0.5 rounded-lg text-[10px] font-bold uppercase bg-slate-800 text-slate-400">Ruang Isi Mandiri</span>
                         </div>
                         <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">Evaluasi Hook, Visual, Storytelling, Pesan & CTA + Rekomendasi</h3>
-                        <p class="text-xs text-slate-400">Tulis catatan evaluasi kreatif dan rekomendasi pergerakan bulan selanjutnya langsung di kolom berikut (otomatis masuk ke Laporan Manajer).</p>
+                        <p class="text-xs text-slate-400">Tulis catatan evaluasi kreatif dan rekomendasi pergerakan bulan selanjutnya langsung di kolom berikut.</p>
                     </div>
                     <button type="button" onclick="saveCreativeEvaluation()" class="editor-only px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer shrink-0">
                         Simpan Evaluasi Kreatif
@@ -363,16 +553,65 @@
             </div>
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-<!-- ... existing code ... -->
+                <div class="lg:col-span-6 bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">A/B Test & Benchmark</span>
+                        <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">Bandingkan 2 Konten (Head-to-Head)</h3>
+                        <p class="text-xs text-slate-400">Pilih dua video untuk melihat perbandingan performa secara langsung.</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="compareSelectA" class="block text-[11px] font-semibold uppercase tracking-wider text-indigo-300 mb-1">Konten A</label>
+                            <select id="compareSelectA" onchange="renderHeadToHeadComparison()" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-indigo-500"></select>
+                        </div>
+                        <div>
+                            <label for="compareSelectB" class="block text-[11px] font-semibold uppercase tracking-wider text-emerald-300 mb-1">Konten B</label>
+                            <select id="compareSelectB" onchange="renderHeadToHeadComparison()" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs text-slate-200 focus:outline-none focus:border-emerald-500"></select>
+                        </div>
+                    </div>
+
+                    <div id="headToHeadResult" class="bg-[#0b0f19] border border-slate-800 rounded-2xl p-4"></div>
+                </div>
+
+                <div class="lg:col-span-6 bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md space-y-4 flex flex-col">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Siap Kirim</span>
+                            <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">Generator Laporan Manajer</h3>
+                        </div>
+                        <select id="reportBrandFilter" onchange="generateManagerReport()" class="px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs font-semibold text-slate-200 focus:outline-none focus:border-emerald-500">
+                            <option value="ALL">Semua Brand (Azuraya & SADU)</option>
+                            <option value="Azuraya">Khusus Azuraya</option>
+                            <option value="SADU">Khusus SADU</option>
+                        </select>
+                    </div>
+
+                    <textarea id="managerReportOutput" rows="14" readonly class="w-full flex-1 p-3.5 bg-[#0b0f19] border border-slate-700 rounded-2xl text-xs font-mono leading-relaxed text-slate-200 focus:outline-none resize-none"></textarea>
+
+                    <div class="flex flex-wrap items-center justify-end gap-2 pt-1">
+                        <button type="button" onclick="downloadReportTxt()" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold rounded-xl transition cursor-pointer">
+                            <span>Unduh .TXT</span>
+                        </button>
+                        <button type="button" onclick="copyManagerReport()" class="inline-flex items-center gap-1.5 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold rounded-xl shadow-sm transition cursor-pointer">
+                            <span>Salin Laporan</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
     <!-- ========================================================= -->
-    <!-- MODAL INPUT / EDIT DATA KONTEN & PRODUKSI (SOP LENGKAP)   -->
+    <!-- MODAL INPUT / EDIT DATA KONTEN & PRODUKSI                  -->
     <!-- ========================================================= -->
     <div id="formModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
         <div class="bg-[#151c2c] border border-slate-700 rounded-2xl max-w-4xl w-full p-5 sm:p-6 shadow-2xl my-auto max-h-[92vh] overflow-y-auto">
             <div class="flex items-center justify-between pb-4 border-b border-slate-800">
                 <div>
                     <h3 id="formModalTitle" class="text-lg font-bold text-white">Input Data Konten & Produksi (SOP Lengkap)</h3>
-                    <p class="text-xs text-slate-400 mt-0.5">Semua kategori, format, objective, dan catatan bisa dipilih atau diketik sendiri secara bebas.</p>
+                    <p class="text-xs text-slate-400 mt-0.5">Semua kategori, format, objective, revisi, dan catatan bisa dipilih atau diketik sendiri secara bebas.</p>
                 </div>
                 <button type="button" onclick="closeFormModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
@@ -382,16 +621,15 @@
             <form id="contentForm" onsubmit="handleFormSubmit(event)" class="mt-4 space-y-5">
                 <input type="hidden" id="editRecordId" value="">
 
-                <!-- Bagian 1: Identitas, Category, Format, Objective & Status Produksi -->
                 <div class="space-y-3">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-400">Bagian 1 — Perencanaan, Category, Format & Status Produksi (Daily/Weekly • BCS)</h4>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-400">Bagian 1 — Perencanaan, Category, Format & Status Produksi</h4>
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Tanggal Tayang / Plan *</label>
                             <input type="date" id="fieldDate" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Brand (Pilih / Ketik Sendiri) *</label>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Brand (Ketik Sendiri / Pilih) *</label>
                             <input type="text" id="fieldBrand" list="brandSuggestions" required placeholder="Azuraya / SADU / lainnya..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                             <datalist id="brandSuggestions">
                                 <option value="Azuraya">
@@ -426,7 +664,7 @@
                             </datalist>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Format Output (Ketik/Pilih) *</label>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Format Output (Ketik Sendiri) *</label>
                             <input type="text" id="fieldFormat" list="formatSuggestions" required placeholder="Short Video 9:16, Talking Head, ASMR..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                             <datalist id="formatSuggestions">
                                 <option value="Short Video (9:16)">
@@ -479,9 +717,8 @@
                     </div>
                 </div>
 
-                <!-- Bagian 2: Metrik Performa (SMS Daily) & Revision Records -->
                 <div class="space-y-3 pt-2 border-t border-slate-800">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Bagian 2 — Content Performance (Daily • SMS) & Revision Records</h4>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-400">Bagian 2 — Content Performance & Revision Records</h4>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Views *</label>
@@ -532,7 +769,7 @@
                             <input type="text" id="fieldRevisionReason" placeholder="Contoh: Revisi teks hook / audio..." class="w-full px-3 py-2 bg-[#0b0f19] border border-rose-500/40 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-rose-500">
                         </div>
                         <div class="col-span-2 sm:col-span-4">
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Catatan Tambahan / Ruang Isi Bebas (Pembanding / Insight)</label>
+                            <label class="block text-xs font-semibold text-slate-300 mb-1">Catatan Tambahan / Ruang Isi Bebas</label>
                             <input type="text" id="fieldBenchmark" list="benchmarkSuggestions" placeholder="Ketik catatan bebas, pembanding A/B test, atau insight konten..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
                             <datalist id="benchmarkSuggestions">
                                 <option value="A/B Test Hook Visual vs Talking Head">
@@ -543,7 +780,94 @@
                         </div>
                     </div>
                 </div>
-<!-- ... existing code ... -->
+
+                <div class="flex items-center justify-end gap-2 pt-4 border-t border-slate-800">
+                    <button type="button" onclick="closeFormModal()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs sm:text-sm font-semibold transition cursor-pointer">
+                        Batal
+                    </button>
+                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-sm transition cursor-pointer">
+                        Simpan Data Konten
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Share Link (Mode Pelihat) -->
+    <div id="shareViewerModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-[#151c2c] border border-slate-700 rounded-2xl max-w-xl w-full p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+            <div class="flex items-start justify-between gap-3">
+                <div>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-lg text-xs font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                        Link Permanen • Mode Pelihat (Read-Only)
+                    </span>
+                    <h3 class="text-lg font-bold text-white mt-1.5">Bagikan Link Laporan ke Manajer</h3>
+                    <p class="text-xs text-slate-400 mt-1">
+                        Penerima link otomatis masuk ke <strong class="text-slate-200">Mode Pelihat</strong> (<strong id="shareRecordCount" class="text-emerald-300">0 data konten</strong>).
+                    </p>
+                </div>
+                <button type="button" onclick="closeShareViewerModal()" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="bg-[#0b0f19] border border-slate-800 rounded-xl p-3.5 space-y-2">
+                <label for="customHostedBaseUrl" class="block text-xs font-semibold text-slate-300">Alamat Web Hosting Kamu (GitHub Pages / Netlify):</label>
+                <input type="url" id="customHostedBaseUrl" oninput="updateShareViewerUrl()" placeholder="https://habibraziq200-png.github.io/raz-track-try" class="w-full px-3 py-2 bg-[#151c2c] border border-slate-700 rounded-xl text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
+            </div>
+
+            <div class="space-y-2 bg-emerald-950/25 border border-emerald-500/30 rounded-xl p-3.5">
+                <label class="text-xs font-bold text-emerald-300">Link Permanen untuk Manajer:</label>
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="shareShortUrlOutput" readonly class="flex-1 px-3.5 py-2.5 rounded-xl bg-[#0b0f19] border border-slate-700 text-xs font-mono text-emerald-300 focus:outline-none">
+                    <button type="button" onclick="copyShortShareUrl()" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold shadow-sm transition cursor-pointer shrink-0">
+                        <span>Salin Link</span>
+                    </button>
+                </div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-1.5 border-t border-emerald-500/20">
+                    <p class="text-[11px] text-slate-300">Unduh file HTML terbaru untuk ditimpa di GitHub:</p>
+                    <button type="button" onclick="downloadAppHtmlFile()" class="inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 text-xs font-semibold transition cursor-pointer shrink-0">
+                        <span>Unduh index.html</span>
+                    </button>
+                </div>
+            </div>
+
+            <details class="bg-[#0b0f19] border border-slate-800 rounded-xl p-3 text-xs">
+                <summary class="font-semibold text-slate-300 cursor-pointer select-none">Opsi Link Instan Terkompresi</summary>
+                <div class="mt-2.5 flex flex-col sm:flex-row gap-2">
+                    <input type="text" id="shareViewerUrlOutput" readonly class="flex-1 px-3 py-2 rounded-xl bg-[#151c2c] border border-slate-700 text-[11px] font-mono text-indigo-300 focus:outline-none">
+                    <button type="button" onclick="copyShareViewerUrl()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold transition cursor-pointer shrink-0">
+                        Salin Link Instan
+                    </button>
+                </div>
+            </details>
+
+            <div class="flex items-center justify-end pt-1">
+                <button type="button" onclick="closeShareViewerModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition cursor-pointer">
+                    Tutup
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Confirmation Modal -->
+    <div id="confirmModal" class="hidden fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-[#151c2c] border border-slate-700 rounded-2xl max-w-md w-full p-5 shadow-2xl space-y-4">
+            <h3 id="confirmModalTitle" class="text-base font-bold text-white">Konfirmasi Tindakan</h3>
+            <p id="confirmModalDesc" class="text-xs sm:text-sm text-slate-300">Apakah kamu yakin ingin melanjutkan?</p>
+            <div class="flex items-center justify-end gap-2 pt-2">
+                <button type="button" onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold transition cursor-pointer">Batal</button>
+                <button type="button" id="confirmModalActionBtn" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-semibold transition cursor-pointer">Ya, Hapus</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 max-w-sm bg-slate-900 border border-slate-700 text-slate-100 px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm">
+        <span id="toastDot" class="w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0"></span>
+        <span id="toastMessage">Berhasil disimpan!</span>
+    </div>
+
     <script>
         const STORAGE_KEY = 'azuraya_sadu_content_tracker_v4';
         const META_STORAGE_KEY = 'azuraya_sadu_sop_meta_v1';
@@ -709,6 +1033,13 @@
             }
         ];
 
+        let records = [];
+        let filteredRecords = [];
+        let activeTab = 'database';
+        let isViewOnlyMode = false;
+        let isSharedLinkLocked = false;
+        let pendingConfirmCallback = null;
+
         let sopMeta = {
             monthlyTarget: 24,
             evalHook: '',
@@ -717,7 +1048,28 @@
             evalMessage: '',
             evalRecommendation: ''
         };
-<!-- ... existing code ... -->
+
+        let visiblePlatforms = {
+            'TikTok': true,
+            'Instagram Reels': true,
+            'YouTube Shorts': true
+        };
+
+        const PLATFORM_COLORS = {
+            'TikTok': '#fb923c',
+            'Instagram Reels': '#ec4899',
+            'YouTube Shorts': '#38bdf8'
+        };
+
+        function updateSaveIndicator(text) {
+            const el = document.getElementById('saveStatusIndicator');
+            if (!el) return;
+            const spans = el.querySelectorAll('span');
+            if (spans.length >= 2) {
+                spans[1].textContent = text;
+            }
+        }
+
         function saveToStorage() {
             if (isSharedLinkLocked) return;
             try {
@@ -736,7 +1088,7 @@
             try {
                 const rawMeta = window.localStorage.getItem(META_STORAGE_KEY);
                 if (rawMeta) {
-                    sopMeta = { ...sopMeta, ...JSON.parse(rawMeta) };
+                    sopMeta = Object.assign({}, sopMeta, JSON.parse(rawMeta));
                 }
                 const raw = window.localStorage.getItem(STORAGE_KEY);
                 if (raw) {
@@ -746,9 +1098,7 @@
                         return;
                     }
                 }
-            } catch (e) {
-                // Abaikan jika sandbox memblokir localStorage
-            }
+            } catch (e) {}
             records = JSON.parse(JSON.stringify(SAMPLE_RECORDS));
         }
 
@@ -776,7 +1126,10 @@
 
         function populateCreativeEvaluationFields() {
             const targetEl = document.getElementById('monthlyTargetInput');
-            if (targetEl) targetEl.value = sopMeta.monthlyTarget || 24;
+            if (targetEl) {
+                targetEl.value = sopMeta.monthlyTarget || 24;
+                targetEl.readOnly = isViewOnlyMode;
+            }
             const fields = [
                 ['evalHookInput', sopMeta.evalHook],
                 ['evalVisualInput', sopMeta.evalVisual],
@@ -791,9 +1144,53 @@
                     el.readOnly = isViewOnlyMode;
                 }
             });
-            if (targetEl) targetEl.readOnly = isViewOnlyMode;
         }
-<!-- ... existing code ... -->
+
+        function formatNumber(num) {
+            return Number(num || 0).toLocaleString('id-ID');
+        }
+
+        function calculateER(rec) {
+            const views = Number(rec.views) || 0;
+            if (views <= 0) return 0;
+            const interactions = (Number(rec.likes) || 0) + (Number(rec.saves) || 0) + (Number(rec.shares) || 0) + (Number(rec.reposts) || 0);
+            return (interactions / views) * 100;
+        }
+
+        function calculateCTR(rec) {
+            const views = Number(rec.views) || 0;
+            if (views <= 0) return 0;
+            return ((Number(rec.ctaClicks) || 0) / views) * 100;
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toastNotification');
+            const msgEl = document.getElementById('toastMessage');
+            const dotEl = document.getElementById('toastDot');
+            if (!toast || !msgEl) return;
+
+            msgEl.textContent = message;
+            if (dotEl) {
+                dotEl.className = type === 'error'
+                    ? 'w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0'
+                    : 'w-2.5 h-2.5 rounded-full bg-emerald-400 shrink-0';
+            }
+            toast.classList.remove('hidden');
+            clearTimeout(window.__toastTimer);
+            window.__toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3500);
+        }
+
         function switchTab(tabName) {
             activeTab = tabName;
             const tabs = ['database', 'production', 'analytics', 'report'];
@@ -823,13 +1220,82 @@
                 generateManagerReport();
             }
         }
-<!-- ... existing code ... -->
+
+        function setViewOnlyMode(enabled, lockPermanent) {
+            if (typeof lockPermanent === 'boolean') {
+                isSharedLinkLocked = lockPermanent;
+            }
+            if (isSharedLinkLocked && !enabled) {
+                showToast('Link ini dikunci khusus sebagai Pelihat (Read-Only).', 'error');
+                return;
+            }
+            isViewOnlyMode = Boolean(enabled);
+            document.body.classList.toggle('view-only-mode', isViewOnlyMode);
+
+            const badge = document.getElementById('viewOnlyBadge');
+            const unlockBtn = document.getElementById('unlockEditorBtn');
+            if (badge) badge.classList.toggle('hidden', !isViewOnlyMode);
+            if (unlockBtn) unlockBtn.classList.toggle('hidden', isSharedLinkLocked);
+
             if (isViewOnlyMode && !isSharedLinkLocked) {
                 showToast('Pratinjau Mode Pelihat aktif. Seluruh tombol edit disembunyikan.');
             }
             populateCreativeEvaluationFields();
         }
-<!-- ... existing code ... -->
+
+        function applyFilters() {
+            const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+            const brand = (document.getElementById('filterBrand')?.value || '').toLowerCase().trim();
+            const platform = (document.getElementById('filterPlatform')?.value || '').toLowerCase().trim();
+            const funnel = document.getElementById('filterFunnel')?.value || 'ALL';
+
+            filteredRecords = records.filter((rec) => {
+                if (brand && String(rec.brand || '').toLowerCase() !== brand && !String(rec.brand || '').toLowerCase().includes(brand)) return false;
+                if (platform && String(rec.platform || '').toLowerCase() !== platform && !String(rec.platform || '').toLowerCase().includes(platform)) return false;
+                if (funnel !== 'ALL' && rec.funnel !== funnel) return false;
+                if (q) {
+                    const haystack = [rec.title, rec.hookType, rec.pillar, rec.format, rec.objective, rec.funnel, rec.benchmark, rec.brand, rec.platform].join(' ').toLowerCase();
+                    if (!haystack.includes(q)) return false;
+                }
+                return true;
+            });
+
+            filteredRecords.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+            renderTable();
+            const badgeTotal = document.getElementById('badgeTotalRows');
+            if (badgeTotal) badgeTotal.textContent = records.length;
+
+            const countLabel = document.getElementById('filteredCountLabel');
+            if (countLabel) {
+                countLabel.innerHTML = 'Menampilkan <strong class="text-white">' + filteredRecords.length + '</strong> dari <strong class="text-white">' + records.length + '</strong> konten';
+            }
+        }
+
+        function resetFilters() {
+            const s = document.getElementById('searchInput');
+            const b = document.getElementById('filterBrand');
+            const p = document.getElementById('filterPlatform');
+            const f = document.getElementById('filterFunnel');
+            if (s) s.value = '';
+            if (b) b.value = '';
+            if (p) p.value = '';
+            if (f) f.value = 'ALL';
+            applyFilters();
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('recordsTableBody');
+            const emptyState = document.getElementById('emptyTableState');
+            if (!tbody || !emptyState) return;
+
+            if (filteredRecords.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+            emptyState.classList.add('hidden');
+
             tbody.innerHTML = filteredRecords.map((rec) => {
                 const er = calculateER(rec).toFixed(2);
                 const totalEng = (Number(rec.likes) || 0) + (Number(rec.saves) || 0) + (Number(rec.shares) || 0) + (Number(rec.reposts) || 0);
@@ -868,7 +1334,7 @@
                         <td class="py-3 px-4 text-xs text-slate-300 whitespace-normal max-w-[190px]">${escapeHtml(rec.hookType)}</td>
                         <td class="py-3 px-4 text-right font-semibold text-white">${formatNumber(rec.views)}</td>
                         <td class="py-3 px-4 text-right text-slate-300">${formatNumber(rec.reach || rec.views)}</td>
-                        <td class="py-3 px-4 text-right text-slate-300" title="Like: ${rec.likes}, Save: ${rec.saves}, Share: ${rec.shares}, Repost: ${rec.reposts}">${formatNumber(totalEng)}</td>
+                        <td class="py-3 px-4 text-right text-slate-300">${formatNumber(totalEng)}</td>
                         <td class="py-3 px-4 text-right text-slate-300">${Number(rec.duration || 0).toFixed(1)} dtk</td>
                         <td class="py-3 px-4 text-right text-sky-300 font-semibold">${Number(rec.retention || 0).toFixed(1)}%</td>
                         <td class="py-3 px-4 text-right ${hookColor}">${Number(rec.hookRate).toFixed(1)}%</td>
@@ -888,7 +1354,17 @@
                 `;
             }).join('');
         }
-<!-- ... existing code ... -->
+
+        function openFormModal(recordId) {
+            if (isViewOnlyMode) return;
+            const modal = document.getElementById('formModal');
+            const titleEl = document.getElementById('formModalTitle');
+            const form = document.getElementById('contentForm');
+            if (!modal || !form) return;
+
+            form.reset();
+            document.getElementById('editRecordId').value = '';
+
             if (recordId) {
                 const target = records.find((r) => r.id === recordId);
                 if (target) {
@@ -923,7 +1399,20 @@
                 const today = new Date().toISOString().split('T')[0];
                 document.getElementById('fieldDate').value = today;
             }
-<!-- ... existing code ... -->
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeFormModal() {
+            const modal = document.getElementById('formModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            if (isViewOnlyMode) return;
+
+            const editId = document.getElementById('editRecordId').value;
             const payload = {
                 id: editId || 'rec-' + Date.now(),
                 date: document.getElementById('fieldDate').value,
@@ -971,10 +1460,76 @@
             }
             closeFormModal();
         }
-<!-- ... existing code ... -->
-        // =========================================================
-        // 5. PRODUKSI & REVISION RECORDS TAB (SOP 1, 2 & 7)
-        // =========================================================
+
+        function openConfirmModal(title, desc, onConfirm) {
+            const modal = document.getElementById('confirmModal');
+            const titleEl = document.getElementById('confirmModalTitle');
+            const descEl = document.getElementById('confirmModalDesc');
+            const actionBtn = document.getElementById('confirmModalActionBtn');
+            if (!modal) return;
+
+            if (titleEl) titleEl.textContent = title;
+            if (descEl) descEl.textContent = desc;
+            pendingConfirmCallback = onConfirm;
+
+            if (actionBtn) {
+                actionBtn.onclick = function () {
+                    if (typeof pendingConfirmCallback === 'function') {
+                        pendingConfirmCallback();
+                    }
+                    closeConfirmModal();
+                };
+            }
+            modal.classList.remove('hidden');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirmModal');
+            if (modal) modal.classList.add('hidden');
+            pendingConfirmCallback = null;
+        }
+
+        function confirmDeleteRecord(recordId) {
+            if (isViewOnlyMode) return;
+            const target = records.find((r) => r.id === recordId);
+            const name = target ? target.title : 'konten ini';
+            openConfirmModal(
+                'Hapus Data Konten?',
+                'Data "' + name + '" akan dihapus permanen dari daftar.',
+                () => {
+                    records = records.filter((r) => r.id !== recordId);
+                    saveToStorage();
+                    applyFilters();
+                    if (activeTab === 'analytics') renderAnalyticsDashboard();
+                    showToast('Data konten telah dihapus.');
+                }
+            );
+        }
+
+        function confirmClearAllData() {
+            if (isViewOnlyMode) return;
+            openConfirmModal(
+                'Kosongkan Semua Data?',
+                'Seluruh data contoh/tersimpan akan dikosongkan agar kamu bisa mulai mengisi data baru dari nol.',
+                () => {
+                    records = [];
+                    saveToStorage();
+                    applyFilters();
+                    if (activeTab === 'analytics') renderAnalyticsDashboard();
+                    showToast('Semua data telah dikosongkan.');
+                }
+            );
+        }
+
+        function restoreSampleData() {
+            if (isViewOnlyMode) return;
+            records = JSON.parse(JSON.stringify(SAMPLE_RECORDS));
+            saveToStorage();
+            applyFilters();
+            if (activeTab === 'analytics') renderAnalyticsDashboard();
+            showToast('Data contoh Azuraya & SADU dimuat ulang.');
+        }
+
         function renderProductionTab() {
             populateCreativeEvaluationFields();
             const target = Number(sopMeta.monthlyTarget) || 24;
@@ -1043,9 +1598,6 @@
             }
         }
 
-        // =========================================================
-        // 6. ANALYTICS DASHBOARD, BEST & LOW PERFORMING CONTENT
-        // =========================================================
         function getAnalyticsFilteredData() {
             const brandFilter = document.getElementById('analyticsBrandFilter')?.value || 'ALL';
             if (brandFilter === 'ALL') return [...records];
@@ -1133,7 +1685,47 @@
                 </div>
             `).join('');
         }
-<!-- ... existing code ... -->
+
+        function togglePlatformSeries(platformName) {
+            visiblePlatforms[platformName] = !visiblePlatforms[platformName];
+            const btn = document.getElementById('legend-' + platformName);
+            if (btn) {
+                btn.classList.toggle('opacity-40', !visiblePlatforms[platformName]);
+            }
+            renderPlatformTrendChart();
+        }
+
+        function renderPlatformTrendChart() {
+            const svg = document.getElementById('platformTrendSvg');
+            const container = document.getElementById('trendChartContainer');
+            if (!svg || !container) return;
+
+            const data = getAnalyticsFilteredData();
+            const metric = document.getElementById('trendMetricSelect')?.value || 'er';
+
+            const width = container.clientWidth || 760;
+            const height = container.clientHeight || 288;
+            const padLeft = 54;
+            const padRight = 24;
+            const padTop = 20;
+            const padBottom = 46;
+            const chartW = Math.max(200, width - padLeft - padRight);
+            const chartH = Math.max(120, height - padTop - padBottom);
+
+            const dateSet = Array.from(new Set(data.map((r) => r.date).filter(Boolean))).sort();
+            if (dateSet.length === 0) {
+                svg.innerHTML = `<text x="${width / 2}" y="${height / 2}" text-anchor="middle" fill="#64748b" font-size="13">Belum ada data untuk ditampilkan pada grafik tren.</text>`;
+                return;
+            }
+
+            const platforms = ['TikTok', 'Instagram Reels', 'YouTube Shorts'];
+            const seriesData = {};
+            let maxVal = 0;
+
+            platforms.forEach((plat) => {
+                seriesData[plat] = dateSet.map((d) => {
+                    const items = data.filter((r) => r.date === d && r.platform === plat);
+                    if (items.length === 0) return null;
                     if (metric === 'views') {
                         const v = items.reduce((s, r) => s + (Number(r.views) || 0), 0);
                         if (v > maxVal) maxVal = v;
@@ -1159,7 +1751,6 @@
                         if (h > maxVal) maxVal = h;
                         return h;
                     }
-                    // Default: Engagement Rate (%)
                     const views = items.reduce((s, r) => s + (Number(r.views) || 0), 0);
                     const inter = items.reduce((s, r) => s + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0), 0);
                     const er = views > 0 ? (inter / views) * 100 : 0;
@@ -1172,7 +1763,6 @@
             const yMax = Math.ceil(maxVal * 1.15);
 
             let svgContent = '';
-            // Grid Lines (5 garis horizontal)
             const ticks = 4;
             for (let i = 0; i <= ticks; i++) {
                 const ratio = i / ticks;
@@ -1186,7 +1776,6 @@
                 svgContent += `<text x="${padLeft - 10}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11">${label}</text>`;
             }
 
-            // Sumbu X (Tanggal)
             const xStep = dateSet.length > 1 ? chartW / (dateSet.length - 1) : chartW / 2;
             dateSet.forEach((d, idx) => {
                 const x = dateSet.length > 1 ? padLeft + idx * xStep : padLeft + chartW / 2;
@@ -1195,7 +1784,6 @@
                 svgContent += `<text x="${x}" y="${padTop + chartH + 22}" text-anchor="middle" fill="#94a3b8" font-size="11">${shortLabel}</text>`;
             });
 
-            // Plot Garis & Titik per Platform
             platforms.forEach((plat) => {
                 if (!visiblePlatforms[plat]) return;
                 const color = PLATFORM_COLORS[plat];
@@ -1230,71 +1818,538 @@
             svg.innerHTML = svgContent;
             setupChartTooltip();
         }
-            if (isSharedLinkLocked && !enabled) {
-                showToast('Link ini dikunci khusus sebagai Pelihat (Read-Only).', 'error');
+
+        function setupChartTooltip() {
+            const svg = document.getElementById('platformTrendSvg');
+            const tooltip = document.getElementById('chartTooltip');
+            const container = document.getElementById('trendChartContainer');
+            if (!svg || !tooltip || !container) return;
+
+            svg.querySelectorAll('circle').forEach((circle) => {
+                circle.addEventListener('mouseenter', () => {
+                    const plat = circle.getAttribute('data-platform');
+                    const dt = circle.getAttribute('data-date');
+                    const val = circle.getAttribute('data-val');
+                    tooltip.innerHTML = `<div class="font-bold text-white">${plat}</div><div class="text-slate-400">${dt} &bull; <span class="text-emerald-400 font-semibold">${val}</span></div>`;
+                    tooltip.classList.remove('hidden');
+                });
+                circle.addEventListener('mousemove', (e) => {
+                    const rect = container.getBoundingClientRect();
+                    const left = Math.min(rect.width - 160, Math.max(8, e.clientX - rect.left + 12));
+                    const top = Math.max(8, e.clientY - rect.top - 42);
+                    tooltip.style.left = left + 'px';
+                    tooltip.style.top = top + 'px';
+                });
+                circle.addEventListener('mouseleave', () => {
+                    tooltip.classList.add('hidden');
+                });
+            });
+        }
+
+        function renderBrandComparison() {
+            const container = document.getElementById('brandComparisonContainer');
+            if (!container) return;
+
+            const brands = Array.from(new Set(['Azuraya', 'SADU', ...records.map((r) => r.brand).filter(Boolean)]));
+            const totalAllViews = records.reduce((s, r) => s + (Number(r.views) || 0), 0);
+
+            container.innerHTML = brands.map((b) => {
+                const items = records.filter((r) => r.brand === b);
+                const views = items.reduce((s, r) => s + (Number(r.views) || 0), 0);
+                const cta = items.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
+                const avgHook = items.length > 0 ? items.reduce((s, r) => s + (Number(r.hookRate) || 0), 0) / items.length : 0;
+                const sharePct = totalAllViews > 0 ? (views / totalAllViews) * 100 : 0;
+                const barColor = b === 'Azuraya' ? 'bg-sky-500' : 'bg-amber-500';
+                const badgeColor = b === 'Azuraya' ? 'text-sky-300 bg-sky-500/15 border-sky-500/30' : 'text-amber-300 bg-amber-500/15 border-amber-500/30';
+
+                return `
+                    <div class="bg-[#0b0f19] border border-slate-800 rounded-xl p-4 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full border ${badgeColor}">${escapeHtml(b)}</span>
+                            <span class="text-xs text-slate-400">${items.length} Konten (${sharePct.toFixed(1)}% pangsa views)</span>
+                        </div>
+                        <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+                            <div class="h-full ${barColor} rounded-full" style="width: ${sharePct}%"></div>
+                        </div>
+                        <div class="grid grid-cols-3 gap-2 pt-1 text-xs">
+                            <div>
+                                <span class="text-slate-500 block">Total Views</span>
+                                <strong class="text-white">${formatNumber(views)}</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">Avg. Hook Rate</span>
+                                <strong class="text-emerald-400">${avgHook.toFixed(1)}%</strong>
+                            </div>
+                            <div>
+                                <span class="text-slate-500 block">CTA ke Toko</span>
+                                <strong class="text-violet-300">${formatNumber(cta)}</strong>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function renderPillarPerformance(data) {
+            const container = document.getElementById('pillarPerformanceContainer');
+            if (!container) return;
+
+            if (data.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-500">Belum ada data category untuk dianalisis.</p>';
                 return;
             }
-            isViewOnlyMode = Boolean(enabled);
-            document.body.classList.toggle('view-only-mode', isViewOnlyMode);
 
-            const badge = document.getElementById('viewOnlyBadge');
-            const unlockBtn = document.getElementById('unlockEditorBtn');
-            if (badge) badge.classList.toggle('hidden', !isViewOnlyMode);
-            if (unlockBtn) unlockBtn.classList.toggle('hidden', isSharedLinkLocked);
+            const map = {};
+            data.forEach((r) => {
+                const key = (r.pillar || 'Umum') + (r.format ? ' • ' + r.format : '');
+                if (!map[key]) map[key] = { count: 0, views: 0, hookSum: 0, cta: 0 };
+                map[key].count += 1;
+                map[key].views += Number(r.views) || 0;
+                map[key].hookSum += Number(r.hookRate) || 0;
+                map[key].cta += Number(r.ctaClicks) || 0;
+            });
 
-            if (isViewOnlyMode && !isSharedLinkLocked) {
-                showToast('Pratinjau Mode Pelihat aktif. Seluruh tombol edit disembunyikan.');
-            }
-            populateCreativeEvaluationFields();
+            const sorted = Object.entries(map)
+                .map(([pillar, stat]) => ({
+                    pillar,
+                    count: stat.count,
+                    avgViews: stat.views / stat.count,
+                    avgHook: stat.hookSum / stat.count,
+                    cta: stat.cta
+                }))
+                .sort((a, b) => b.avgViews - a.avgViews);
+
+            container.innerHTML = sorted.map((item, index) => `
+                <div class="bg-[#0b0f19] border border-slate-800 rounded-xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="w-6 h-6 rounded-lg bg-indigo-500/20 text-indigo-300 text-xs font-bold flex items-center justify-center shrink-0">#${index + 1}</span>
+                        <div class="truncate">
+                            <p class="text-xs sm:text-sm font-semibold text-white truncate">${escapeHtml(item.pillar)}</p>
+                            <p class="text-[11px] text-slate-400">${item.count} konten &bull; ${formatNumber(item.cta)} CTA toko</p>
+                        </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                        <p class="text-xs sm:text-sm font-bold text-white">${formatNumber(Math.round(item.avgViews))} <span class="text-[11px] font-normal text-slate-400">avg views</span></p>
+                        <p class="text-[11px] font-semibold text-emerald-400">${item.avgHook.toFixed(1)}% hook rate</p>
+                    </div>
+                </div>
+            `).join('');
         }
-        function openFormModal(recordId) {
-            if (isViewOnlyMode) return;
-            const modal = document.getElementById('formModal');
-            const titleEl = document.getElementById('formModalTitle');
-            const form = document.getElementById('contentForm');
-            if (!modal || !form) return;
 
-            form.reset();
-            document.getElementById('editRecordId').value = '';
+        function populateCompareSelects() {
+            const selA = document.getElementById('compareSelectA');
+            const selB = document.getElementById('compareSelectB');
+            if (!selA || !selB) return;
 
-            if (recordId) {
-                const target = records.find((r) => r.id === recordId);
-                if (target) {
-                    if (titleEl) titleEl.textContent = 'Edit Data Konten & Produksi';
-                    document.getElementById('editRecordId').value = target.id;
-                    document.getElementById('fieldDate').value = target.date;
-                    document.getElementById('fieldBrand').value = target.brand;
-                    document.getElementById('fieldTitle').value = target.title;
-                    document.getElementById('fieldPlatform').value = target.platform;
-                    document.getElementById('fieldFormat').value = target.format || 'Short Video (9:16)';
-                    document.getElementById('fieldPillar').value = target.pillar;
-                    document.getElementById('fieldFunnel').value = target.funnel;
-                    document.getElementById('fieldObjective').value = target.objective;
-                    document.getElementById('fieldHookType').value = target.hookType;
-                    document.getElementById('fieldProdDuration').value = target.prodDuration ?? 1;
-                    document.getElementById('fieldViews').value = target.views;
-                    document.getElementById('fieldReach').value = target.reach ?? target.views;
-                    document.getElementById('fieldLikes').value = target.likes;
-                    document.getElementById('fieldSaves').value = target.saves;
-                    document.getElementById('fieldShares').value = target.shares;
-                    document.getElementById('fieldReposts').value = target.reposts;
-                    document.getElementById('fieldDuration').value = target.duration;
-                    document.getElementById('fieldRetention').value = target.retention ?? 35;
-                    document.getElementById('fieldHookRate').value = target.hookRate;
-                    document.getElementById('fieldCtaClicks').value = target.ctaClicks;
-                    document.getElementById('fieldRevisionCount').value = target.revisionCount ?? 0;
-                    document.getElementById('fieldRevisionReason').value = target.revisionReason || '';
-                    document.getElementById('fieldBenchmark').value = target.benchmark || '';
-                }
-            } else {
-                if (titleEl) titleEl.textContent = 'Input Data Konten & Produksi (SOP Lengkap)';
-                const today = new Date().toISOString().split('T')[0];
-                document.getElementById('fieldDate').value = today;
+            const prevA = selA.value;
+            const prevB = selB.value;
+
+            const optionsHtml = records.map((r) =>
+                `<option value="${escapeHtml(r.id)}">[${escapeHtml(r.brand)}] ${escapeHtml(r.title)} (${escapeHtml(r.platform)})</option>`
+            ).join('');
+
+            selA.innerHTML = optionsHtml;
+            selB.innerHTML = optionsHtml;
+
+            if (records.some((r) => r.id === prevA)) selA.value = prevA;
+            if (records.some((r) => r.id === prevB)) {
+                selB.value = prevB;
+            } else if (records.length > 1) {
+                selB.selectedIndex = 1;
+            }
+        }
+
+        function renderHeadToHeadComparison() {
+            const container = document.getElementById('headToHeadResult');
+            const idA = document.getElementById('compareSelectA')?.value;
+            const idB = document.getElementById('compareSelectB')?.value;
+            if (!container) return;
+
+            const a = records.find((r) => r.id === idA);
+            const b = records.find((r) => r.id === idB);
+
+            if (!a || !b) {
+                container.innerHTML = '<p class="text-xs text-slate-400">Minimal diperlukan 1 data konten untuk membandingkan.</p>';
+                return;
             }
 
+            const metrics = [
+                { label: 'Views', valA: Number(a.views) || 0, valB: Number(b.views) || 0, fmt: (v) => formatNumber(v) },
+                { label: 'Reach', valA: Number(a.reach) || 0, valB: Number(b.reach) || 0, fmt: (v) => formatNumber(v) },
+                { label: '3s Hook Rate', valA: Number(a.hookRate) || 0, valB: Number(b.hookRate) || 0, fmt: (v) => v.toFixed(1) + '%' },
+                { label: 'Engagement Rate', valA: calculateER(a), valB: calculateER(b), fmt: (v) => v.toFixed(2) + '%' },
+                { label: 'CTA ke Toko', valA: Number(a.ctaClicks) || 0, valB: Number(b.ctaClicks) || 0, fmt: (v) => formatNumber(v) }
+            ];
+
+            container.innerHTML = `
+                <div class="space-y-3">
+                    <div class="grid grid-cols-3 gap-2 pb-2 border-b border-slate-800 text-[11px] font-bold uppercase">
+                        <div class="text-indigo-300 truncate">${escapeHtml(a.brand)} • ${escapeHtml(a.platform)}</div>
+                        <div class="text-center text-slate-400">Metrik</div>
+                        <div class="text-right text-emerald-300 truncate">${escapeHtml(b.brand)} • ${escapeHtml(b.platform)}</div>
+                    </div>
+                    ${metrics.map((m) => {
+                        const winA = m.valA > m.valB ? 'text-emerald-400 font-bold' : 'text-slate-200';
+                        const winB = m.valB > m.valA ? 'text-emerald-400 font-bold' : 'text-slate-200';
+                        return `
+                            <div class="grid grid-cols-3 gap-2 text-xs items-center">
+                                <div class="${winA}">${m.fmt(m.valA)}</div>
+                                <div class="text-center text-slate-400">${m.label}</div>
+                                <div class="text-right ${winB}">${m.fmt(m.valB)}</div>
+                            </div>
+                        `;
+                    }).join('')}
+                </div>
+            `;
+        }
+
+        function generateManagerReport() {
+            const output = document.getElementById('managerReportOutput');
+            const brandFilter = document.getElementById('reportBrandFilter')?.value || 'ALL';
+            if (!output) return;
+
+            const data = brandFilter === 'ALL'
+                ? [...records]
+                : records.filter((r) => r.brand === brandFilter);
+
+            if (data.length === 0) {
+                output.value = 'Belum ada data konten untuk dibuatkan laporan.';
+                return;
+            }
+
+            const totalViews = data.reduce((s, r) => s + (Number(r.views) || 0), 0);
+            const totalReach = data.reduce((s, r) => s + (Number(r.reach) || Number(r.views) || 0), 0);
+            const totalCta = data.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
+            const totalRev = data.reduce((s, r) => s + (Number(r.revisionCount) || 0), 0);
+            const avgHook = data.reduce((s, r) => s + (Number(r.hookRate) || 0), 0) / data.length;
+            const totalInter = data.reduce((s, r) => s + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0), 0);
+            const avgER = totalViews > 0 ? (totalInter / totalViews) * 100 : 0;
+
+            const sortedByViews = [...data].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
+            const topContent = sortedByViews[0];
+            const lowContent = sortedByViews[sortedByViews.length - 1];
+
+            const labelBrand = brandFilter === 'ALL' ? 'AZURAYA & SADU' : brandFilter.toUpperCase();
+
+            const lines = [
+                `LAPORAN CONTENT STRATEGIST & VIDEO PRODUCER — ${labelBrand}`,
+                `============================================================`,
+                `1. PRODUKSI & REVISI`,
+                `• Target Bulanan : ${sopMeta.monthlyTarget || 24} Konten | Final: ${data.filter((r) => r.funnel === 'Final').length} Konten`,
+                `• Total Revisi   : ${totalRev}x`,
+                ``,
+                `2. CONTENT PERFORMANCE`,
+                `• Total Views & Reach : ${formatNumber(totalViews)} views | ${formatNumber(totalReach)} reach`,
+                `• Engagement Rate     : ${avgER.toFixed(2)}% (${formatNumber(totalInter)} interaksi)`,
+                `• Avg. 3s Hook Rate   : ${avgHook.toFixed(1)}%`,
+                `• Total Klik CTA Toko : ${formatNumber(totalCta)} klik`,
+                ``,
+                `3. BEST & LOW PERFORMING CONTENT`,
+                `• Best Content : "${topContent.title}" (${formatNumber(topContent.views)} views)`,
+                `• Low Content  : "${lowContent.title}" (${formatNumber(lowContent.views)} views)`,
+                ``,
+                `4. CREATIVE EVALUATION & REKOMENDASI`
+            ];
+
+            if (sopMeta.evalHook) lines.push(`• Hook        : ${sopMeta.evalHook}`);
+            if (sopMeta.evalVisual) lines.push(`• Visual      : ${sopMeta.evalVisual}`);
+            if (sopMeta.evalStory) lines.push(`• Storytelling: ${sopMeta.evalStory}`);
+            if (sopMeta.evalMessage) lines.push(`• Pesan & CTA : ${sopMeta.evalMessage}`);
+            if (sopMeta.evalRecommendation) {
+                lines.push(`• Rekomendasi : ${sopMeta.evalRecommendation}`);
+            } else {
+                lines.push(`• Rekomendasi : Duplikasi pola hook & category terbaik serta perbaiki titik drop-off pada low performing content.`);
+            }
+
+            output.value = lines.join('\n');
+        }
+
+        function copyManagerReport() {
+            const output = document.getElementById('managerReportOutput');
+            if (!output) return;
+            output.select();
+            output.setSelectionRange(0, 999999);
+            try {
+                document.execCommand('copy');
+                showToast('Laporan manajer berhasil disalin ke clipboard!');
+            } catch (err) {
+                showToast('Tekan Ctrl+C / Cmd+C untuk menyalin teks laporan.', 'error');
+            }
+        }
+
+        function downloadReportTxt() {
+            const output = document.getElementById('managerReportOutput');
+            if (!output) return;
+            const blob = new Blob([output.value], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Laporan_Konten_Azuraya_SADU.txt';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File laporan .TXT berhasil diunduh!');
+        }
+
+        function exportToCSV() {
+            const headers = [
+                'Tanggal Tayang', 'Brand', 'Judul', 'Status Produksi', 'Platform', 'Format',
+                'Category', 'Objective', 'Jenis Hook', 'Durasi Produksi (Hari)',
+                'Views', 'Reach', 'Like', 'Save', 'Share', 'Repost',
+                'Watch Time (dtk)', 'Retention (%)', '3s Hook Rate (%)', 'CTA ke Toko',
+                'Jumlah Revisi', 'Penyebab Revisi', 'Catatan / Bebas'
+            ];
+
+            const escapeCsv = (val) => {
+                const s = String(val ?? '');
+                if (s.includes(',') || s.includes('"') || s.includes('\n')) {
+                    return '"' + s.replace(/"/g, '""') + '"';
+                }
+                return s;
+            };
+
+            const rows = records.map((r) => [
+                r.date, r.brand, r.title, r.funnel, r.platform, r.format || '',
+                r.pillar, r.objective, r.hookType, r.prodDuration ?? 0,
+                r.views, r.reach ?? r.views, r.likes, r.saves, r.shares, r.reposts,
+                r.duration, r.retention ?? 0, r.hookRate, r.ctaClicks,
+                r.revisionCount ?? 0, r.revisionReason || '', r.benchmark || ''
+            ].map(escapeCsv).join(','));
+
+            const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'Database_Konten_Azuraya_SADU.csv';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File CSV berhasil diekspor!');
+        }
+
+        function parseCsvLine(line) {
+            const result = [];
+            let current = '';
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const ch = line[i];
+                if (ch === '"') {
+                    if (inQuotes && line[i + 1] === '"') {
+                        current += '"';
+                        i++;
+                    } else {
+                        inQuotes = !inQuotes;
+                    }
+                } else if (ch === ',' && !inQuotes) {
+                    result.push(current);
+                    current = '';
+                } else {
+                    current += ch;
+                }
+            }
+            result.push(current);
+            return result;
+        }
+
+        function importFromCSV(event) {
+            if (isViewOnlyMode) return;
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const text = String(e.target.result || '').replace(/^\uFEFF/, '');
+                    const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+                    if (lines.length < 2) {
+                        showToast('File CSV kosong atau format tidak sesuai.', 'error');
+                        return;
+                    }
+
+                    const imported = [];
+                    for (let i = 1; i < lines.length; i++) {
+                        const cols = parseCsvLine(lines[i]);
+                        if (cols.length < 9) continue;
+                        imported.push({
+                            id: 'rec-imp-' + Date.now() + '-' + i,
+                            date: cols[0] || '',
+                            brand: cols[1] || 'Azuraya',
+                            title: cols[2] || 'Tanpa Judul',
+                            funnel: cols[3] || 'Final',
+                            platform: cols[4] || 'TikTok',
+                            format: cols[5] || 'Short Video (9:16)',
+                            pillar: cols[6] || 'Edukasi',
+                            objective: cols[7] || 'Brand Awareness & Reach',
+                            hookType: cols[8] || '-',
+                            prodDuration: Number(cols[9]) || 0,
+                            views: Number(cols[10]) || 0,
+                            reach: Number(cols[11]) || 0,
+                            likes: Number(cols[12]) || 0,
+                            saves: Number(cols[13]) || 0,
+                            shares: Number(cols[14]) || 0,
+                            reposts: Number(cols[15]) || 0,
+                            duration: Number(cols[16]) || 0,
+                            retention: Number(cols[17]) || 0,
+                            hookRate: Number(cols[18]) || 0,
+                            ctaClicks: Number(cols[19]) || 0,
+                            revisionCount: Number(cols[20]) || 0,
+                            revisionReason: cols[21] || '-',
+                            benchmark: cols[22] || ''
+                        });
+                    }
+
+                    if (imported.length > 0) {
+                        records = imported;
+                        saveToStorage();
+                        applyFilters();
+                        if (activeTab === 'analytics') renderAnalyticsDashboard();
+                        showToast(imported.length + ' baris data berhasil diimpor dari CSV!');
+                    } else {
+                        showToast('Tidak ada baris valid yang ditemukan di CSV.', 'error');
+                    }
+                } catch (err) {
+                    showToast('Gagal membaca file CSV.', 'error');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        function encodeDataToUrlParam(dataArray) {
+            try {
+                const json = JSON.stringify(dataArray);
+                const bytes = new TextEncoder().encode(json);
+                let bin = '';
+                for (let i = 0; i < bytes.length; i++) {
+                    bin += String.fromCharCode(bytes[i]);
+                }
+                return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function decodeDataFromUrlParam(encoded) {
+            try {
+                const cleanEncoded = encoded.split('&')[0].split('#')[0];
+                let b64 = cleanEncoded.replace(/-/g, '+').replace(/_/g, '/');
+                while (b64.length % 4) b64 += '=';
+                const bin = atob(b64);
+                const bytes = new Uint8Array(bin.length);
+                for (let i = 0; i < bin.length; i++) {
+                    bytes[i] = bin.charCodeAt(i);
+                }
+                const json = new TextDecoder().decode(bytes);
+                const parsed = JSON.parse(json);
+                return Array.isArray(parsed) ? parsed : null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function isSandboxPreviewHost() {
+            try {
+                const proto = window.location.protocol;
+                const host = window.location.hostname || '';
+                return (proto !== 'http:' && proto !== 'https:') || host.includes('googleusercontent.com');
+            } catch (e) {
+                return true;
+            }
+        }
+
+        function cleanBaseUrl(rawUrl) {
+            return String(rawUrl || '')
+                .split('?')[0]
+                .split('#')[0]
+                .trim()
+                .replace(/\/+$/, '');
+        }
+
+        function updateShareViewerUrl() {
+            const shortInput = document.getElementById('shareShortUrlOutput');
+            const instantInput = document.getElementById('shareViewerUrlOutput');
+            const customInput = document.getElementById('customHostedBaseUrl');
+
+            let baseUrl = '';
+            const typedVal = cleanBaseUrl(customInput?.value || '');
+
+            if (typedVal) {
+                baseUrl = typedVal;
+                try {
+                    window.localStorage.setItem(HOSTED_URL_STORAGE_KEY, typedVal);
+                } catch (e) {}
+            } else if (!isSandboxPreviewHost()) {
+                baseUrl = cleanBaseUrl(window.location.origin + window.location.pathname);
+                if (customInput) customInput.value = baseUrl;
+            } else {
+                baseUrl = 'https://habibraziq200-png.github.io/raz-track-try';
+                if (customInput) customInput.value = baseUrl;
+            }
+
+            if (shortInput) {
+                shortInput.value = baseUrl + '?view=1';
+            }
+            if (instantInput) {
+                const encodedSnapshot = encodeDataToUrlParam(records);
+                instantInput.value = baseUrl + '?view=1' + (encodedSnapshot ? '#v=' + encodedSnapshot : '');
+            }
+        }
+
+        function openShareViewerModal() {
+            const modal = document.getElementById('shareViewerModal');
+            const countLabel = document.getElementById('shareRecordCount');
+            const customInput = document.getElementById('customHostedBaseUrl');
+            if (!modal) return;
+
+            if (countLabel) {
+                countLabel.textContent = records.length + ' data konten Azuraya & SADU';
+            }
+
+            try {
+                const savedBase = window.localStorage.getItem(HOSTED_URL_STORAGE_KEY);
+                if (savedBase && customInput) {
+                    customInput.value = cleanBaseUrl(savedBase);
+                }
+            } catch (e) {}
+
+            updateShareViewerUrl();
             modal.classList.remove('hidden');
         }
-<!-- ... existing code ... -->
+
+        function closeShareViewerModal() {
+            const modal = document.getElementById('shareViewerModal');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function copyShortShareUrl() {
+            const shortInput = document.getElementById('shareShortUrlOutput');
+            if (!shortInput) return;
+            shortInput.select();
+            shortInput.setSelectionRange(0, 999999);
+            try {
+                document.execCommand('copy');
+                showToast('Link permanen Mode Pelihat berhasil disalin!');
+            } catch (err) {
+                showToast('Tekan Ctrl+C / Cmd+C untuk menyalin link.', 'error');
+            }
+        }
+
+        function copyShareViewerUrl() {
+            const urlInput = document.getElementById('shareViewerUrlOutput');
+            if (!urlInput) return;
+            urlInput.select();
+            urlInput.setSelectionRange(0, 9999999);
+            try {
+                document.execCommand('copy');
+                showToast('Link instan terkompresi berhasil disalin!');
+            } catch (err) {
+                showToast('Silakan tekan Ctrl+C / Cmd+C pada kotak link untuk menyalin.', 'error');
+            }
+        }
+
         function downloadAppHtmlFile() {
             const bakedScript = document.getElementById('baked-records-data');
             if (bakedScript) {
@@ -1302,7 +2357,67 @@
                 const safeJson = JSON.stringify(payload).replace(/<\/script>/gi, '<\\/script>');
                 bakedScript.textContent = safeJson;
             }
-<!-- ... existing code ... -->
+
+            const wasViewOnly = document.body.classList.contains('view-only-mode');
+            document.body.classList.remove('view-only-mode');
+
+            const rawHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+
+            if (wasViewOnly) {
+                document.body.classList.add('view-only-mode');
+            }
+
+            const blob = new Blob([rawHtml], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'index.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast('File index.html dengan data terbaru berhasil diunduh!');
+        }
+
+        function applyWallpaperImage(dataUrl) {
+            if (!dataUrl) return;
+            document.body.classList.add('has-custom-wallpaper');
+            document.body.style.backgroundImage =
+                'linear-gradient(rgba(11, 15, 25, 0.72), rgba(11, 15, 25, 0.84)), url("' + dataUrl + '")';
+            const resetBtn = document.getElementById('resetWallpaperBtn');
+            if (resetBtn) resetBtn.classList.remove('hidden');
+        }
+
+        function handleWallpaperUpload(event) {
+            const file = event.target.files && event.target.files[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                const dataUrl = e.target.result;
+                applyWallpaperImage(dataUrl);
+                try {
+                    window.localStorage.setItem(WALLPAPER_STORAGE_KEY, dataUrl);
+                    showToast('Wallpaper berhasil dipasang & tersimpan!');
+                } catch (err) {
+                    showToast('Wallpaper terpasang untuk sesi ini.');
+                }
+            };
+            reader.readAsDataURL(file);
+            event.target.value = '';
+        }
+
+        function resetWallpaper() {
+            document.body.classList.remove('has-custom-wallpaper');
+            document.body.style.backgroundImage = '';
+            const resetBtn = document.getElementById('resetWallpaperBtn');
+            if (resetBtn) resetBtn.classList.add('hidden');
+            try {
+                window.localStorage.removeItem(WALLPAPER_STORAGE_KEY);
+            } catch (err) {}
+            showToast('Latar belakang dikembalikan ke Dark Mode standar.');
+        }
+
         function loadBakedRecords() {
             try {
                 const el = document.getElementById('baked-records-data');
@@ -1338,7 +2453,7 @@
                 updateSaveIndicator('Tampilan Pelihat (Data dari Link)');
             } else if (urlReadOnly && bakedData && Array.isArray(bakedData.records)) {
                 records = bakedData.records;
-                if (bakedData.meta) sopMeta = { ...sopMeta, ...bakedData.meta };
+                if (bakedData.meta) sopMeta = Object.assign({}, sopMeta, bakedData.meta);
                 updateSaveIndicator('Tampilan Pelihat (Read-Only)');
             } else {
                 const hasLocal = (() => {
@@ -1352,7 +2467,7 @@
                     loadFromStorage();
                 } else if (bakedData && Array.isArray(bakedData.records)) {
                     records = bakedData.records;
-                    if (bakedData.meta) sopMeta = { ...sopMeta, ...bakedData.meta };
+                    if (bakedData.meta) sopMeta = Object.assign({}, sopMeta, bakedData.meta);
                 } else {
                     loadFromStorage();
                 }
@@ -1374,4 +2489,12 @@
                 setViewOnlyMode(true, true);
             }
         });
-<!-- ... existing code ... -->
+
+        window.addEventListener('resize', () => {
+            if (activeTab === 'analytics') {
+                renderPlatformTrendChart();
+            }
+        });
+    </script>
+</body>
+</html>
