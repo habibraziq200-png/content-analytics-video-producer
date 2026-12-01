@@ -278,17 +278,17 @@
                         <label for="filterBrand" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Brand</label>
                         <input type="text" id="filterBrand" list="filterBrandList" oninput="applyFilters()" placeholder="Semua Brand" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
                         <datalist id="filterBrandList">
-                            <option value="Azuraya">
-                            <option value="SADU">
+                            <option value="Azuraya"></option>
+                            <option value="SADU"></option>
                         </datalist>
                     </div>
                     <div class="md:col-span-3">
                         <label for="filterPlatform" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Platform</label>
                         <input type="text" id="filterPlatform" list="filterPlatformList" oninput="applyFilters()" placeholder="Semua Platform" class="w-full px-3 py-2.5 bg-[#0b0f19] border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
                         <datalist id="filterPlatformList">
-                            <option value="TikTok">
-                            <option value="Instagram Reels">
-                            <option value="YouTube Shorts">
+                            <option value="TikTok"></option>
+                            <option value="Instagram Reels"></option>
+                            <option value="YouTube Shorts"></option>
                         </datalist>
                     </div>
                     <div class="md:col-span-2">
@@ -331,11 +331,12 @@
                                 <th class="py-3.5 px-4 text-right">Views</th>
                                 <th class="py-3.5 px-4 text-right">Reach</th>
                                 <th class="py-3.5 px-4 text-right">Engagement</th>
-                                <th class="py-3.5 px-4 text-right">Watch Time</th>
+                                <th class="py-3.5 px-4 text-right">Durasi Video</th>
                                 <th class="py-3.5 px-4 text-right">Retention</th>
                                 <th class="py-3.5 px-4 text-right">3s Hook</th>
                                 <th class="py-3.5 px-4 text-right">CTA Toko</th>
                                 <th class="py-3.5 px-4 text-center">Revisi</th>
+                                <th class="py-3.5 px-4 min-w-[170px]">Alasan Delay/Pending</th>
                                 <th class="py-3.5 px-4 min-w-[170px]">Catatan / Bebas</th>
                                 <th class="py-3.5 px-4 text-right">ER (%)</th>
                                 <th class="editor-only py-3.5 px-4 text-center sticky right-0 bg-[#0f1624] border-l border-slate-800">Aksi</th>
@@ -399,12 +400,12 @@
                                 <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">Collect: Daily</span>
                                 <span class="px-2 py-0.5 text-[10px] font-bold uppercase rounded-md bg-sky-500/20 text-sky-300 border border-sky-500/30">Kolaborasi: BCS</span>
                             </div>
-                            <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">2. Production Progress & Durasi Produksi</h3>
+                            <h3 class="text-base sm:text-lg font-bold text-white mt-1.5">2. Production Progress & Durasi Video</h3>
                             <p class="text-xs text-slate-400">Status harian: Planning, Shooting, Editing, Revisi, Final, Pending & Delayed.</p>
                         </div>
                         <div class="text-right bg-[#0b0f19] border border-slate-800 px-3 py-2 rounded-xl">
-                            <span class="block text-[10px] uppercase text-slate-400">Avg. Production Duration</span>
-                            <strong id="avgProdDurationLabel" class="text-sm font-bold text-amber-300">0 Hari</strong>
+                            <span class="block text-[10px] uppercase text-slate-400">Avg. Video Duration</span>
+                            <strong id="avgProdDurationLabel" class="text-sm font-bold text-amber-300">0 Detik</strong>
                         </div>
                     </div>
 
@@ -437,7 +438,8 @@
                                 <th class="py-3 px-4">Status Saat Ini</th>
                                 <th class="py-3 px-4 text-center">Jumlah Revisi</th>
                                 <th class="py-3 px-4">Penyebab Revisi</th>
-                                <th class="py-3 px-4 text-right">Durasi Produksi</th>
+                                <th class="py-3 px-4">Alasan Delayed / Pending</th>
+                                <th class="py-3 px-4 text-right">Durasi Video</th>
                             </tr>
                         </thead>
                         <tbody id="revisionTableBody" class="divide-y divide-slate-800/80 text-xs sm:text-sm"></tbody>
@@ -488,7 +490,7 @@
                         </span>
                     </div>
                     <p id="kpiAvgHookRate" class="text-2xl sm:text-3xl font-extrabold text-white mt-3">0%</p>
-                    <p id="kpiWatchTimeLabel" class="text-xs text-emerald-400 mt-1">Watch Time: 0 dtk • Hook: 0%</p>
+                    <p id="kpiWatchTimeLabel" class="text-xs text-emerald-400 mt-1">Avg Durasi Video: 0 dtk • Hook: 0%</p>
                 </div>
 
                 <div class="bg-[#151c2c] border border-slate-800 rounded-2xl p-5 shadow-md">
@@ -725,8 +727,8 @@
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Brand (Ketik Sendiri / Pilih) *</label>
                             <input type="text" id="fieldBrand" list="brandSuggestions" required placeholder="Azuraya / SADU / lainnya..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                             <datalist id="brandSuggestions">
-                                <option value="Azuraya">
-                                <option value="SADU">
+                                <option value="Azuraya"></option>
+                                <option value="SADU"></option>
                             </datalist>
                         </div>
                         <div class="sm:col-span-2">
@@ -736,7 +738,7 @@
 
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Status Produksi (Daily) *</label>
-                            <select id="fieldFunnel" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                            <select id="fieldFunnel" required onchange="toggleStatusReasonField()" class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                                 <option value="Planning">Planning</option>
                                 <option value="Shooting">Shooting</option>
                                 <option value="Editing">Editing</option>
@@ -750,61 +752,72 @@
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Platform *</label>
                             <input type="text" id="fieldPlatform" list="platformSuggestions" required placeholder="TikTok / IG Reels / Shorts..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                             <datalist id="platformSuggestions">
-                                <option value="TikTok">
-                                <option value="Instagram Reels">
-                                <option value="YouTube Shorts">
-                                <option value="Instagram Carousel">
+                                <option value="TikTok"></option>
+                                <option value="Instagram Reels"></option>
+                                <option value="YouTube Shorts"></option>
+                                <option value="Instagram Carousel"></option>
                             </datalist>
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Format Output (Ketik Sendiri) *</label>
                             <input type="text" id="fieldFormat" list="formatSuggestions" required placeholder="Short Video 9:16, Talking Head, ASMR..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                             <datalist id="formatSuggestions">
-                                <option value="Short Video (9:16)">
-                                <option value="Talking Head + B-Roll">
-                                <option value="Cinematic / ASMR B-Roll">
-                                <option value="Skit / POV Storytelling">
-                                <option value="Carousel / Photo Dump">
+                                <option value="Short Video (9:16)"></option>
+                                <option value="Talking Head + B-Roll"></option>
+                                <option value="Cinematic / ASMR B-Roll"></option>
+                                <option value="Skit / POV Storytelling"></option>
+                                <option value="Carousel / Photo Dump"></option>
                             </datalist>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Durasi Produksi (Hari)</label>
-                            <input type="number" id="fieldProdDuration" min="0" step="0.5" value="1" class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                            <label class="block text-xs font-semibold text-emerald-300 mb-1">Durasi Video (Detik) *</label>
+                            <input type="number" id="fieldDuration" min="0" step="0.5" value="22" required class="w-full px-3 py-2 bg-[#0b0f19] border border-emerald-500/40 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
+                        </div>
+
+                        <div id="statusReasonWrapper" class="hidden sm:col-span-2 lg:col-span-4 bg-amber-950/30 border border-amber-500/40 rounded-xl p-3">
+                            <label id="statusReasonLabel" for="fieldStatusReason" class="block text-xs font-bold text-amber-300 mb-1">Alasan Delayed / Pending *</label>
+                            <input type="text" id="fieldStatusReason" list="statusReasonSuggestions" placeholder="Tulis alasan konten di-pending atau di-delay (misal: tunggu stok produk, approval manajer, revisi talent)..." class="w-full px-3 py-2 bg-[#0b0f19] border border-amber-500/40 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-400">
+                            <datalist id="statusReasonSuggestions">
+                                <option value="Menunggu approval / feedback tim atau manajer"></option>
+                                <option value="Menunggu stok produk / sample tersedia"></option>
+                                <option value="Jadwal shooting mundur / bentrok"></option>
+                                <option value="Kendala teknis / file mentah / editing"></option>
+                            </datalist>
                         </div>
 
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Content Category (Ketik Sendiri / Pilih) *</label>
                             <input type="text" id="fieldPillar" list="categorySuggestions" required placeholder="Storytelling, Edukasi, Promosi, Entertainment..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                             <datalist id="categorySuggestions">
-                                <option value="Storytelling">
-                                <option value="Edukasi">
-                                <option value="Promosi">
-                                <option value="Entertainment">
-                                <option value="Social Proof & Testimoni">
-                                <option value="Behind The Scene">
+                                <option value="Storytelling"></option>
+                                <option value="Edukasi"></option>
+                                <option value="Promosi"></option>
+                                <option value="Entertainment"></option>
+                                <option value="Social Proof & Testimoni"></option>
+                                <option value="Behind The Scene"></option>
                             </datalist>
                         </div>
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Objective Konten (Ketik Sendiri / Pilih) *</label>
                             <input type="text" id="fieldObjective" list="objectiveSuggestions" required placeholder="Awareness, Engagement, Traffic, Konversi Toko..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                             <datalist id="objectiveSuggestions">
-                                <option value="Brand Awareness & Reach">
-                                <option value="Engagement & Community">
-                                <option value="Traffic & Profile Visit">
-                                <option value="Leads & Store Conversion">
-                                <option value="Product Education">
+                                <option value="Brand Awareness & Reach"></option>
+                                <option value="Engagement & Community"></option>
+                                <option value="Traffic & Profile Visit"></option>
+                                <option value="Leads & Store Conversion"></option>
+                                <option value="Product Education"></option>
                             </datalist>
                         </div>
                         <div class="sm:col-span-2 lg:col-span-4">
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Jenis Hook (Ketik Sendiri / Pilih)</label>
                             <input type="text" id="fieldHookType" list="hookSuggestions" required placeholder="Tulis atau pilih jenis hook 3 detik pertama..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                             <datalist id="hookSuggestions">
-                                <option value="Pain Point / Masalah Utama Audiens">
-                                <option value="Pertanyaan Memancing Rasa Ingin Tahu">
-                                <option value="Pernyataan Kontroversial / Bold Statement">
-                                <option value="Storytelling / Pengalaman Pribadi">
-                                <option value="Visual / Gerakan Cepat (Pattern Interrupt)">
-                                <option value="Hasil Akhir / Before-After">
+                                <option value="Pain Point / Masalah Utama Audiens"></option>
+                                <option value="Pertanyaan Memancing Rasa Ingin Tahu"></option>
+                                <option value="Pernyataan Kontroversial / Bold Statement"></option>
+                                <option value="Storytelling / Pengalaman Pribadi"></option>
+                                <option value="Visual / Gerakan Cepat (Pattern Interrupt)"></option>
+                                <option value="Hasil Akhir / Before-After"></option>
                             </datalist>
                         </div>
                     </div>
@@ -838,10 +851,6 @@
                             <input type="number" id="fieldReposts" min="0" value="0" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Avg. Watch Time (dtk)</label>
-                            <input type="number" id="fieldDuration" min="0" step="0.1" value="15" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
-                        </div>
-                        <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Retention Rate (%)</label>
                             <input type="number" id="fieldRetention" min="0" max="100" step="0.1" value="35" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-emerald-500">
                         </div>
@@ -857,7 +866,7 @@
                             <label class="block text-xs font-semibold text-rose-300 mb-1">Jumlah Revisi (Kali)</label>
                             <input type="number" id="fieldRevisionCount" min="0" value="0" class="w-full px-3 py-2 bg-[#0b0f19] border border-rose-500/40 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-rose-500">
                         </div>
-                        <div>
+                        <div class="sm:col-span-2">
                             <label class="block text-xs font-semibold text-rose-300 mb-1">Penyebab Revisi</label>
                             <input type="text" id="fieldRevisionReason" placeholder="Contoh: Revisi teks hook / audio..." class="w-full px-3 py-2 bg-[#0b0f19] border border-rose-500/40 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-rose-500">
                         </div>
@@ -865,10 +874,10 @@
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Catatan Tambahan / Ruang Isi Bebas</label>
                             <input type="text" id="fieldBenchmark" list="benchmarkSuggestions" placeholder="Ketik catatan bebas, pembanding A/B test, atau insight konten..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
                             <datalist id="benchmarkSuggestions">
-                                <option value="A/B Test Hook Visual vs Talking Head">
-                                <option value="Benchmark Konten Minggu Lalu">
-                                <option value="Eksperimen AI Video Tools vs Konvensional">
-                                <option value="Referensi Konten Kompetitor">
+                                <option value="A/B Test Hook Visual vs Talking Head"></option>
+                                <option value="Benchmark Konten Minggu Lalu"></option>
+                                <option value="Eksperimen AI Video Tools vs Konvensional"></option>
+                                <option value="Referensi Konten Kompetitor"></option>
                             </datalist>
                         </div>
                     </div>
@@ -989,7 +998,8 @@
                 retention: 44.0,
                 hookRate: 41.5,
                 ctaClicks: 112,
-                prodDuration: 2,
+                videoDuration: 22,
+                statusReason: '-',
                 revisionCount: 1,
                 revisionReason: 'Penyesuaian subtitle hook 3 detik awal',
                 benchmark: 'A/B Test Hook Bold Statement vs Edukasi'
@@ -1015,7 +1025,8 @@
                 retention: 48.5,
                 hookRate: 44.2,
                 ctaClicks: 186,
-                prodDuration: 1.5,
+                videoDuration: 18,
+                statusReason: '-',
                 revisionCount: 0,
                 revisionReason: '-',
                 benchmark: 'Benchmark Promo Minggu Lalu'
@@ -1041,7 +1052,8 @@
                 retention: 39.2,
                 hookRate: 35.8,
                 ctaClicks: 54,
-                prodDuration: 2,
+                videoDuration: 25,
+                statusReason: '-',
                 revisionCount: 1,
                 revisionReason: 'Perbaikan color grading & volume voiceover',
                 benchmark: 'Kontrol / Baseline Standar'
@@ -1067,7 +1079,8 @@
                 retention: 52.0,
                 hookRate: 47.0,
                 ctaClicks: 79,
-                prodDuration: 1,
+                videoDuration: 15,
+                statusReason: '-',
                 revisionCount: 0,
                 revisionReason: '-',
                 benchmark: 'Eksperimen Speed-Ramp & SFX ASMR'
@@ -1093,7 +1106,8 @@
                 retention: 43.1,
                 hookRate: 39.4,
                 ctaClicks: 95,
-                prodDuration: 2.5,
+                videoDuration: 28,
+                statusReason: '-',
                 revisionCount: 2,
                 revisionReason: 'Revisi pacing cut tengah & penambahan CTA akhir',
                 benchmark: 'Referensi Konten Kompetitor'
@@ -1119,7 +1133,8 @@
                 retention: 29.0,
                 hookRate: 28.5,
                 ctaClicks: 31,
-                prodDuration: 3,
+                videoDuration: 19,
+                statusReason: '-',
                 revisionCount: 2,
                 revisionReason: 'Hook terlalu lambat, diminta potong 4 detik pertama',
                 benchmark: 'Eksperimen AI Voiceover vs Suara Asli'
@@ -1337,11 +1352,11 @@
             const funnel = document.getElementById('filterFunnel')?.value || 'ALL';
 
             filteredRecords = records.filter((rec) => {
-                if (brand && String(rec.brand || '').toLowerCase() !== brand && !String(rec.brand || '').toLowerCase().includes(brand)) return false;
-                if (platform && String(rec.platform || '').toLowerCase() !== platform && !String(rec.platform || '').toLowerCase().includes(platform)) return false;
+                if (brand && !String(rec.brand || '').toLowerCase().includes(brand)) return false;
+                if (platform && !String(rec.platform || '').toLowerCase().includes(platform)) return false;
                 if (funnel !== 'ALL' && rec.funnel !== funnel) return false;
                 if (q) {
-                    const haystack = [rec.title, rec.hookType, rec.pillar, rec.format, rec.objective, rec.funnel, rec.benchmark, rec.brand, rec.platform].join(' ').toLowerCase();
+                    const haystack = [rec.title, rec.hookType, rec.pillar, rec.format, rec.objective, rec.funnel, rec.statusReason, rec.benchmark, rec.brand, rec.platform].join(' ').toLowerCase();
                     if (!haystack.includes(q)) return false;
                 }
                 return true;
@@ -1422,13 +1437,14 @@
                         <td class="py-3 px-4 text-right font-semibold text-white">${formatNumber(rec.views)}</td>
                         <td class="py-3 px-4 text-right text-slate-300">${formatNumber(rec.reach || rec.views)}</td>
                         <td class="py-3 px-4 text-right text-slate-300">${formatNumber(totalEng)}</td>
-                        <td class="py-3 px-4 text-right text-slate-300">${Number(rec.duration || 0).toFixed(1)} dtk</td>
+                        <td class="py-3 px-4 text-right font-semibold text-emerald-300">${Number(rec.videoDuration ?? rec.duration ?? 0)} dtk</td>
                         <td class="py-3 px-4 text-right text-sky-300 font-semibold">${Number(rec.retention || 0).toFixed(1)}%</td>
                         <td class="py-3 px-4 text-right ${hookColor}">${Number(rec.hookRate).toFixed(1)}%</td>
                         <td class="py-3 px-4 text-right font-semibold text-violet-300">${formatNumber(rec.ctaClicks)}</td>
                         <td class="py-3 px-4 text-center">
                             <span class="px-2 py-0.5 rounded-md text-xs font-bold ${revCount > 0 ? 'bg-rose-500/20 text-rose-300' : 'bg-slate-800 text-slate-400'}">${revCount}x</span>
                         </td>
+                        <td class="py-3 px-4 text-xs whitespace-normal max-w-[190px] ${(rec.funnel === 'Delayed' || rec.funnel === 'Pending') ? 'text-amber-300 font-semibold' : 'text-slate-500'}">${escapeHtml(rec.statusReason && rec.statusReason !== '-' ? rec.statusReason : '-')}</td>
                         <td class="py-3 px-4 text-xs text-slate-400 whitespace-normal max-w-[200px]">${escapeHtml(rec.benchmark || '-')}</td>
                         <td class="py-3 px-4 text-right font-semibold text-emerald-300">${er}%</td>
                         <td class="editor-only py-3 px-4 text-center sticky right-0 bg-[#151c2c] border-l border-slate-800">
@@ -1440,6 +1456,29 @@
                     </tr>
                 `;
             }).join('');
+        }
+
+        function toggleStatusReasonField() {
+            const funnelVal = document.getElementById('fieldFunnel')?.value;
+            const wrapper = document.getElementById('statusReasonWrapper');
+            const labelEl = document.getElementById('statusReasonLabel');
+            const inputEl = document.getElementById('fieldStatusReason');
+            if (!wrapper || !inputEl) return;
+
+            const needsReason = funnelVal === 'Delayed' || funnelVal === 'Pending';
+            wrapper.classList.toggle('hidden', !needsReason);
+            inputEl.required = needsReason;
+
+            if (labelEl) {
+                labelEl.textContent = funnelVal === 'Delayed'
+                    ? 'Alasan Delayed (Keterlambatan) *'
+                    : funnelVal === 'Pending'
+                        ? 'Alasan Pending (Tertunda) *'
+                        : 'Alasan Delayed / Pending';
+            }
+            if (!needsReason) {
+                inputEl.value = '';
+            }
         }
 
         function openFormModal(recordId) {
@@ -1466,14 +1505,14 @@
                     document.getElementById('fieldFunnel').value = target.funnel;
                     document.getElementById('fieldObjective').value = target.objective;
                     document.getElementById('fieldHookType').value = target.hookType;
-                    document.getElementById('fieldProdDuration').value = target.prodDuration ?? 1;
+                    document.getElementById('fieldDuration').value = target.videoDuration ?? target.duration ?? 22;
+                    document.getElementById('fieldStatusReason').value = (target.statusReason && target.statusReason !== '-') ? target.statusReason : '';
                     document.getElementById('fieldViews').value = target.views;
                     document.getElementById('fieldReach').value = target.reach ?? target.views;
                     document.getElementById('fieldLikes').value = target.likes;
                     document.getElementById('fieldSaves').value = target.saves;
                     document.getElementById('fieldShares').value = target.shares;
                     document.getElementById('fieldReposts').value = target.reposts;
-                    document.getElementById('fieldDuration').value = target.duration;
                     document.getElementById('fieldRetention').value = target.retention ?? 35;
                     document.getElementById('fieldHookRate').value = target.hookRate;
                     document.getElementById('fieldCtaClicks').value = target.ctaClicks;
@@ -1485,8 +1524,10 @@
                 if (titleEl) titleEl.textContent = 'Input Data Konten & Produksi (SOP Lengkap)';
                 const today = new Date().toISOString().split('T')[0];
                 document.getElementById('fieldDate').value = today;
+                document.getElementById('fieldDuration').value = 22;
             }
 
+            toggleStatusReasonField();
             modal.classList.remove('hidden');
         }
 
@@ -1500,6 +1541,9 @@
             if (isViewOnlyMode) return;
 
             const editId = document.getElementById('editRecordId').value;
+            const funnelValue = document.getElementById('fieldFunnel').value;
+            const rawReason = document.getElementById('fieldStatusReason')?.value.trim() || '';
+            const videoSec = Number(document.getElementById('fieldDuration').value) || 0;
             const payload = {
                 id: editId || 'rec-' + Date.now(),
                 date: document.getElementById('fieldDate').value,
@@ -1508,17 +1552,18 @@
                 platform: document.getElementById('fieldPlatform').value.trim() || 'TikTok',
                 format: document.getElementById('fieldFormat').value.trim() || 'Short Video (9:16)',
                 pillar: document.getElementById('fieldPillar').value.trim() || 'Edukasi',
-                funnel: document.getElementById('fieldFunnel').value,
+                funnel: funnelValue,
                 objective: document.getElementById('fieldObjective').value.trim() || 'Brand Awareness & Reach',
                 hookType: document.getElementById('fieldHookType').value.trim() || '-',
-                prodDuration: Number(document.getElementById('fieldProdDuration').value) || 0,
+                videoDuration: videoSec,
+                statusReason: (funnelValue === 'Delayed' || funnelValue === 'Pending') ? (rawReason || '-') : '-',
                 views: Number(document.getElementById('fieldViews').value) || 0,
                 reach: Number(document.getElementById('fieldReach').value) || 0,
                 likes: Number(document.getElementById('fieldLikes').value) || 0,
                 saves: Number(document.getElementById('fieldSaves').value) || 0,
                 shares: Number(document.getElementById('fieldShares').value) || 0,
                 reposts: Number(document.getElementById('fieldReposts').value) || 0,
-                duration: Number(document.getElementById('fieldDuration').value) || 0,
+                duration: videoSec,
                 retention: Number(document.getElementById('fieldRetention').value) || 0,
                 hookRate: Number(document.getElementById('fieldHookRate').value) || 0,
                 ctaClicks: Number(document.getElementById('fieldCtaClicks').value) || 0,
@@ -1632,10 +1677,10 @@
             if (barEl) barEl.style.width = pct + '%';
 
             const avgDur = records.length > 0
-                ? records.reduce((s, r) => s + (Number(r.prodDuration) || 0), 0) / records.length
+                ? records.reduce((s, r) => s + (Number(r.videoDuration ?? r.duration) || 0), 0) / records.length
                 : 0;
             const durEl = document.getElementById('avgProdDurationLabel');
-            if (durEl) durEl.textContent = avgDur.toFixed(1) + ' Hari / Konten';
+            if (durEl) durEl.textContent = avgDur.toFixed(1) + ' Detik / Video';
 
             const statuses = [
                 { key: 'Planning', color: 'text-slate-300 border-slate-700' },
@@ -1668,17 +1713,20 @@
                 const sorted = [...records].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
                 revTbody.innerHTML = sorted.map((r) => {
                     const rev = Number(r.revisionCount) || 0;
+                    const vidSec = Number(r.videoDuration ?? r.duration ?? 0);
+                    const hasDelayPending = r.funnel === 'Delayed' || r.funnel === 'Pending';
                     return `
                         <tr class="hover:bg-slate-800/40">
                             <td class="py-3 px-4 font-mono text-xs text-slate-300">${escapeHtml(r.date)}</td>
                             <td class="py-3 px-4 font-semibold text-white">${escapeHtml(r.brand)}</td>
                             <td class="py-3 px-4 text-slate-200">${escapeHtml(r.title)}</td>
-                            <td class="py-3 px-4 text-xs text-indigo-300">${escapeHtml(r.funnel)}</td>
+                            <td class="py-3 px-4 text-xs font-semibold ${hasDelayPending ? 'text-amber-300' : 'text-indigo-300'}">${escapeHtml(r.funnel)}</td>
                             <td class="py-3 px-4 text-center">
                                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${rev > 0 ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/15 text-emerald-300'}">${rev}x</span>
                             </td>
                             <td class="py-3 px-4 text-xs text-slate-300">${escapeHtml(r.revisionReason || '-')}</td>
-                            <td class="py-3 px-4 text-right text-xs text-slate-300">${Number(r.prodDuration || 0)} hari</td>
+                            <td class="py-3 px-4 text-xs ${hasDelayPending ? 'text-amber-300 font-semibold' : 'text-slate-500'}">${escapeHtml(hasDelayPending ? (r.statusReason || '-') : '-')}</td>
+                            <td class="py-3 px-4 text-right text-xs font-semibold text-emerald-300">${vidSec} dtk</td>
                         </tr>
                     `;
                 }).join('');
@@ -1702,7 +1750,7 @@
                 ? data.reduce((acc, r) => acc + (Number(r.hookRate) || 0), 0) / totalVideos
                 : 0;
             const avgWatch = totalVideos > 0
-                ? data.reduce((acc, r) => acc + (Number(r.duration) || 0), 0) / totalVideos
+                ? data.reduce((acc, r) => acc + (Number(r.videoDuration ?? r.duration) || 0), 0) / totalVideos
                 : 0;
             const avgRetention = totalVideos > 0
                 ? data.reduce((acc, r) => acc + (Number(r.retention) || 0), 0) / totalVideos
@@ -1717,7 +1765,7 @@
             document.getElementById('kpiAvgHookRate').textContent = avgRetention.toFixed(1) + '%';
             const watchEl = document.getElementById('kpiWatchTimeLabel');
             if (watchEl) {
-                watchEl.textContent = 'Watch Time: ' + avgWatch.toFixed(1) + ' dtk • 3s Hook: ' + avgHook.toFixed(1) + '%';
+                watchEl.textContent = 'Avg Durasi Video: ' + avgWatch.toFixed(1) + ' dtk • 3s Hook: ' + avgHook.toFixed(1) + '%';
             }
 
             document.getElementById('kpiAvgER').textContent = avgER.toFixed(2) + '%';
@@ -2103,6 +2151,7 @@
             const totalReach = data.reduce((s, r) => s + (Number(r.reach) || Number(r.views) || 0), 0);
             const totalCta = data.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
             const totalRev = data.reduce((s, r) => s + (Number(r.revisionCount) || 0), 0);
+            const delayedOrPending = data.filter((r) => r.funnel === 'Delayed' || r.funnel === 'Pending');
             const avgHook = data.reduce((s, r) => s + (Number(r.hookRate) || 0), 0) / data.length;
             const totalInter = data.reduce((s, r) => s + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0), 0);
             const avgER = totalViews > 0 ? (totalInter / totalViews) * 100 : 0;
@@ -2119,6 +2168,14 @@
                 `1. PRODUKSI & REVISI`,
                 `• Target Bulanan : ${sopMeta.monthlyTarget || 24} Konten | Final: ${data.filter((r) => r.funnel === 'Final').length} Konten`,
                 `• Total Revisi   : ${totalRev}x`,
+                `• Delayed/Pending: ${delayedOrPending.length} Konten`
+            ];
+
+            delayedOrPending.forEach((item) => {
+                lines.push(`  - [${item.funnel}] ${item.title}: ${item.statusReason || '-'}`);
+            });
+
+            lines.push(
                 ``,
                 `2. CONTENT PERFORMANCE`,
                 `• Total Views & Reach : ${formatNumber(totalViews)} views | ${formatNumber(totalReach)} reach`,
@@ -2131,17 +2188,13 @@
                 `• Low Content  : "${lowContent.title}" (${formatNumber(lowContent.views)} views)`,
                 ``,
                 `4. CREATIVE EVALUATION & REKOMENDASI`
-            ];
+            );
 
             if (sopMeta.evalHook) lines.push(`• Hook        : ${sopMeta.evalHook}`);
             if (sopMeta.evalVisual) lines.push(`• Visual      : ${sopMeta.evalVisual}`);
             if (sopMeta.evalStory) lines.push(`• Storytelling: ${sopMeta.evalStory}`);
             if (sopMeta.evalMessage) lines.push(`• Pesan & CTA : ${sopMeta.evalMessage}`);
-            if (sopMeta.evalRecommendation) {
-                lines.push(`• Rekomendasi : ${sopMeta.evalRecommendation}`);
-            } else {
-                lines.push(`• Rekomendasi : Duplikasi pola hook & category terbaik serta perbaiki titik drop-off pada low performing content.`);
-            }
+            if (sopMeta.evalRecommendation) lines.push(`• Action Plan : ${sopMeta.evalRecommendation}`);
 
             return lines.join('\n');
         }
@@ -2164,6 +2217,8 @@
 
             const tableRowsHtml = rowsToPrint.map((r) => {
                 const er = calculateER(r).toFixed(2);
+                const vidSec = Number(r.videoDuration ?? r.duration ?? 0);
+                const reasonText = (r.funnel === 'Delayed' || r.funnel === 'Pending') ? (r.statusReason || '-') : '-';
                 return `
                     <tr>
                         <td>${escapeHtml(r.date)}</td>
@@ -2172,12 +2227,13 @@
                         <td>${escapeHtml(r.platform)}</td>
                         <td>${escapeHtml(r.pillar)}</td>
                         <td>${escapeHtml(r.funnel)}</td>
+                        <td class="num">${vidSec} dtk</td>
                         <td class="num">${formatNumber(r.views)}</td>
                         <td class="num">${formatNumber(r.reach || r.views)}</td>
                         <td class="num">${Number(r.hookRate || 0).toFixed(1)}%</td>
                         <td class="num">${er}%</td>
                         <td class="num">${formatNumber(r.ctaClicks)}</td>
-                        <td class="num">${Number(r.revisionCount || 0)}x</td>
+                        <td>${escapeHtml(reasonText)}</td>
                     </tr>
                 `;
             }).join('');
@@ -2201,16 +2257,17 @@
                             <th>Platform</th>
                             <th>Category</th>
                             <th>Status</th>
+                            <th class="num">Durasi Video</th>
                             <th class="num">Views</th>
                             <th class="num">Reach</th>
                             <th class="num">3s Hook</th>
                             <th class="num">ER</th>
                             <th class="num">CTA Toko</th>
-                            <th class="num">Revisi</th>
+                            <th>Alasan Delay/Pending</th>
                         </tr>
                     </thead>
                     <tbody>
-                        ${tableRowsHtml || '<tr><td colspan="12">Belum ada data konten.</td></tr>'}
+                        ${tableRowsHtml || '<tr><td colspan="13">Belum ada data konten.</td></tr>'}
                     </tbody>
                 </table>
             `;
@@ -2252,10 +2309,10 @@
         function exportToCSV() {
             const headers = [
                 'Tanggal Tayang', 'Brand', 'Judul', 'Status Produksi', 'Platform', 'Format',
-                'Category', 'Objective', 'Jenis Hook', 'Durasi Produksi (Hari)',
+                'Category', 'Objective', 'Jenis Hook', 'Durasi Video (dtk)',
                 'Views', 'Reach', 'Like', 'Save', 'Share', 'Repost',
-                'Watch Time (dtk)', 'Retention (%)', '3s Hook Rate (%)', 'CTA ke Toko',
-                'Jumlah Revisi', 'Penyebab Revisi', 'Catatan / Bebas'
+                'Retention (%)', '3s Hook Rate (%)', 'CTA ke Toko',
+                'Jumlah Revisi', 'Penyebab Revisi', 'Alasan Delay/Pending', 'Catatan / Bebas'
             ];
 
             const escapeCsv = (val) => {
@@ -2268,10 +2325,10 @@
 
             const rows = records.map((r) => [
                 r.date, r.brand, r.title, r.funnel, r.platform, r.format || '',
-                r.pillar, r.objective, r.hookType, r.prodDuration ?? 0,
+                r.pillar, r.objective, r.hookType, r.videoDuration ?? r.duration ?? 0,
                 r.views, r.reach ?? r.views, r.likes, r.saves, r.shares, r.reposts,
-                r.duration, r.retention ?? 0, r.hookRate, r.ctaClicks,
-                r.revisionCount ?? 0, r.revisionReason || '', r.benchmark || ''
+                r.retention ?? 0, r.hookRate, r.ctaClicks,
+                r.revisionCount ?? 0, r.revisionReason || '', r.statusReason || '-', r.benchmark || ''
             ].map(escapeCsv).join(','));
 
             const csvContent = '\uFEFF' + [headers.join(','), ...rows].join('\n');
@@ -2342,18 +2399,20 @@
                             objective: cols[7] || 'Brand Awareness & Reach',
                             hookType: cols[8] || '-',
                             prodDuration: Number(cols[9]) || 0,
+                            videoDuration: Number(cols[9]) || 0,
                             views: Number(cols[10]) || 0,
                             reach: Number(cols[11]) || 0,
                             likes: Number(cols[12]) || 0,
                             saves: Number(cols[13]) || 0,
                             shares: Number(cols[14]) || 0,
                             reposts: Number(cols[15]) || 0,
-                            duration: Number(cols[16]) || 0,
-                            retention: Number(cols[17]) || 0,
-                            hookRate: Number(cols[18]) || 0,
-                            ctaClicks: Number(cols[19]) || 0,
-                            revisionCount: Number(cols[20]) || 0,
-                            revisionReason: cols[21] || '-',
+                            duration: Number(cols[9]) || 0,
+                            retention: Number(cols[16]) || 0,
+                            hookRate: Number(cols[17]) || 0,
+                            ctaClicks: Number(cols[18]) || 0,
+                            revisionCount: Number(cols[19]) || 0,
+                            revisionReason: cols[20] || '-',
+                            statusReason: cols[21] || '-',
                             benchmark: cols[22] || ''
                         });
                     }
