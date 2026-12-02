@@ -429,6 +429,7 @@
                                 <th class="py-3.5 px-4">Tgl Tayang</th>
                                 <th class="py-3.5 px-4">Brand</th>
                                 <th class="py-3.5 px-4 min-w-[220px]">Judul Konten</th>
+                                <th class="py-3.5 px-4 min-w-[180px]">Hasil Plan</th>
                                 <th class="py-3.5 px-4">Pillar</th>
                                 <th class="py-3.5 px-4">Funnel</th>
                                 <th class="py-3.5 px-4">Status Produksi</th>
@@ -849,7 +850,7 @@
                         </div>
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Status Produksi (Daily) *</label>
-                            <select id="fieldFunnel" required class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                            <select id="fieldFunnel" required onchange="handleProductionStatusChange(true)" class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
                                 <option value="Planning">Planning</option>
                                 <option value="Shooting">Shooting</option>
                                 <option value="Editing">Editing</option>
@@ -862,6 +863,21 @@
                         <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">Durasi Video (Detik)</label>
                             <input type="number" id="fieldVideoLength" min="0" placeholder="30" class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                        </div>
+
+                        <!-- Kolom Tetap Hasil Plan (Selalu tampil agar tidak terganggu status Pending/Delayed) -->
+                        <div id="planningNoteWrapper" class="sm:col-span-2 lg:col-span-4 transition-all">
+                            <div class="flex items-center justify-between mb-1">
+                                <label for="fieldPlanningNote" class="block text-xs font-semibold text-sky-300">Hasil Plan / Rencana Produksi (Kolom Tetap)</label>
+                                <span id="planningActiveBadge" class="hidden px-2 py-0.5 rounded text-[10px] font-bold bg-sky-500/20 text-sky-300 border border-sky-500/30">Status: Planning Aktif</span>
+                            </div>
+                            <input type="text" id="fieldPlanningNote" placeholder="Masukkan hasil plan, konsep shoot, kebutuhan talent/lokasi, atau target timeline..." class="w-full px-3 py-2 bg-[#0b0f19] border border-sky-500/40 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                        </div>
+
+                        <!-- Keterangan Otomatis Muncul Saat Status Pending atau Delayed Dipilih -->
+                        <div id="statusNoteWrapper" class="hidden sm:col-span-2 lg:col-span-2 transition-all">
+                            <label id="statusNoteLabel" for="fieldStatusNote" class="block text-xs font-semibold text-amber-300 mb-1">Keterangan Status (Pending / Delayed)</label>
+                            <input type="text" id="fieldStatusNote" placeholder="Tulis alasan kenapa konten ini Pending atau Delayed..." class="w-full px-3 py-2 bg-[#0b0f19] border border-amber-500/50 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-400">
                         </div>
 
                         <div>
@@ -1111,6 +1127,8 @@
                 reposts: 0,
                 hookRate: 31.0,
                 ctaClicks: 0,
+                planningNote: '-',
+                statusNote: '',
                 revisionCount: 0,
                 revisionReason: '-',
                 benchmark: '-'
@@ -1138,6 +1156,8 @@
                 reposts: 0,
                 hookRate: 27.0,
                 ctaClicks: 0,
+                planningNote: '-',
+                statusNote: '',
                 revisionCount: 0,
                 revisionReason: '-',
                 benchmark: '-'
@@ -1165,6 +1185,8 @@
                 reposts: 0,
                 hookRate: 38.0,
                 ctaClicks: 0,
+                planningNote: '-',
+                statusNote: '',
                 revisionCount: 0,
                 revisionReason: '-',
                 benchmark: '-'
@@ -1538,11 +1560,17 @@
                     const er = calculateER(rec).toFixed(2);
                     const totalEng = (Number(rec.likes) || 0) + (Number(rec.saves) || 0) + (Number(rec.shares) || 0) + (Number(rec.reposts) || 0);
                     const revCount = Number(rec.revisionCount) || 0;
+                    const planHtml = rec.planningNote && rec.planningNote !== '-'
+                        ? `<div style="margin-top:2px; color:#0369a1; font-size:6.7pt;"><strong>Hasil Plan:</strong> ${escapeHtml(rec.planningNote)}</div>`
+                        : '';
                     const noteHtml = rec.benchmark && rec.benchmark !== '-'
-                        ? `<div style="margin-top:3px; color:#475569; font-style:italic;">Catatan: ${escapeHtml(rec.benchmark)}</div>`
+                        ? `<div style="margin-top:2px; color:#475569; font-style:italic;">Catatan: ${escapeHtml(rec.benchmark)}</div>`
+                        : '';
+                    const statusNoteHtml = rec.statusNote && rec.statusNote !== '-'
+                        ? `<div style="margin-top:2px; color:#b45309; font-size:6.6pt;">Ket (${escapeHtml(rec.funnel)}): ${escapeHtml(rec.statusNote)}</div>`
                         : '';
                     const revReasonHtml = revCount > 0 && rec.revisionReason && rec.revisionReason !== '-'
-                        ? `<div style="margin-top:2px; color:#be123c; font-size:6.6pt;">Ket: ${escapeHtml(rec.revisionReason)}</div>`
+                        ? `<div style="margin-top:2px; color:#be123c; font-size:6.6pt;">Revisi: ${escapeHtml(rec.revisionReason)}</div>`
                         : '';
 
                     return `
@@ -1554,6 +1582,7 @@
                             <td>
                                 <div style="font-weight:700; color:#0f172a; margin-bottom:2px;">${escapeHtml(rec.title)}</div>
                                 <div style="color:#475569;"><strong>Hook:</strong> ${escapeHtml(rec.hookType || '-')}</div>
+                                ${planHtml}
                                 ${noteHtml}
                             </td>
                             <td>
@@ -1571,6 +1600,7 @@
                             </td>
                             <td>
                                 <div><span class="print-pill">${escapeHtml(rec.funnel)}</span></div>
+                                ${statusNoteHtml}
                                 <div style="margin-top:2px;">Revisi: <strong>${revCount}x</strong></div>
                                 ${revReasonHtml}
                             </td>
@@ -1802,7 +1832,7 @@
                 if (funnelStage !== 'ALL' && (rec.funnelStage || 'TOFU') !== funnelStage) return false;
                 if (statusProd !== 'ALL' && rec.funnel !== statusProd) return false;
                 if (query) {
-                    const haystack = `${rec.title} ${rec.pillarTag || ''} ${rec.funnelStage || ''} ${rec.pillar} ${rec.format || ''} ${rec.objective} ${rec.hookType} ${rec.benchmark || ''} ${rec.revisionReason || ''}`.toLowerCase();
+                    const haystack = `${rec.title} ${rec.planningNote || ''} ${rec.statusNote || ''} ${rec.pillarTag || ''} ${rec.funnelStage || ''} ${rec.pillar} ${rec.format || ''} ${rec.objective} ${rec.hookType} ${rec.benchmark || ''} ${rec.revisionReason || ''}`.toLowerCase();
                     if (!haystack.includes(query)) return false;
                 }
                 return true;
@@ -1834,7 +1864,7 @@
             if (filteredRecords.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="20" class="py-10 px-4 text-center text-slate-400">
+                        <td colspan="21" class="py-10 px-4 text-center text-slate-400">
                             Tidak ada data konten yang cocok dengan filter saat ini.
                         </td>
                     </tr>
@@ -1866,6 +1896,9 @@
                 const stageBadge = stageColors[rec.funnelStage] || 'bg-slate-800 text-slate-300 border-slate-700';
                 const hookColor = Number(rec.hookRate) >= 30 ? 'text-emerald-400 font-bold' : 'text-amber-300 font-semibold';
                 const revCount = Number(rec.revisionCount) || 0;
+                const statusNoteBadge = rec.statusNote && rec.statusNote !== '-'
+                    ? `<div class="text-[11px] text-amber-300/90 mt-1 whitespace-normal max-w-[180px] leading-snug">Ket: ${escapeHtml(rec.statusNote)}</div>`
+                    : '';
 
                 return `
                     <tr class="hover:bg-slate-800/40 transition whitespace-nowrap">
@@ -1874,6 +1907,7 @@
                             <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full border ${brandBadge}">${escapeHtml(rec.brand)}</span>
                         </td>
                         <td class="py-3.5 px-4 font-semibold text-white whitespace-normal max-w-[240px]">${escapeHtml(rec.title)}</td>
+                        <td class="py-3.5 px-4 text-xs text-sky-200 whitespace-normal max-w-[210px]">${escapeHtml(rec.planningNote || '-')}</td>
                         <td class="py-3.5 px-4">
                             <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/30">${escapeHtml(rec.pillarTag || rec.pillar || '-')}</span>
                         </td>
@@ -1882,6 +1916,7 @@
                         </td>
                         <td class="py-3.5 px-4">
                             <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full border ${stBadge}">${escapeHtml(rec.funnel)}</span>
+                            ${statusNoteBadge}
                         </td>
                         <td class="py-3.5 px-4 text-xs text-slate-300">
                             <div class="font-semibold text-white">${escapeHtml(rec.platform)}</div>
@@ -1915,6 +1950,44 @@
         // =========================================================
         // 5. MODAL FORM INPUT / EDIT DATA
         // =========================================================
+        function handleProductionStatusChange(shouldFocus) {
+            const statusVal = document.getElementById('fieldFunnel')?.value || 'Final';
+            const planWrap = document.getElementById('planningNoteWrapper');
+            const planBadge = document.getElementById('planningActiveBadge');
+            const statusWrap = document.getElementById('statusNoteWrapper');
+            const statusLabel = document.getElementById('statusNoteLabel');
+            const statusInput = document.getElementById('fieldStatusNote');
+
+            if (!planWrap || !statusWrap) return;
+
+            const isPendingOrDelayed = statusVal === 'Pending' || statusVal === 'Delayed';
+            const isPlanning = statusVal === 'Planning';
+
+            if (planBadge) {
+                planBadge.classList.toggle('hidden', !isPlanning);
+            }
+
+            if (isPendingOrDelayed) {
+                planWrap.className = 'sm:col-span-2 lg:col-span-2 transition-all';
+                statusWrap.classList.remove('hidden');
+                if (statusLabel) {
+                    statusLabel.textContent = `Keterangan Status ${statusVal} *`;
+                }
+                if (statusInput) {
+                    statusInput.placeholder = statusVal === 'Pending'
+                        ? 'Tulis alasan kenapa konten ini Pending...'
+                        : 'Tulis alasan kenapa konten ini Delayed...';
+                    if (shouldFocus) statusInput.focus();
+                }
+            } else {
+                planWrap.className = 'sm:col-span-2 lg:col-span-4 transition-all';
+                statusWrap.classList.add('hidden');
+                if (isPlanning && shouldFocus) {
+                    document.getElementById('fieldPlanningNote')?.focus();
+                }
+            }
+        }
+
         function openFormModal(recordId) {
             if (isViewOnlyMode) return;
             const modal = document.getElementById('formModal');
@@ -1937,6 +2010,8 @@
                     document.getElementById('fieldFunnelStage').value = target.funnelStage || 'TOFU';
                     document.getElementById('fieldFunnel').value = target.funnel;
                     document.getElementById('fieldVideoLength').value = target.videoLength ?? '';
+                    document.getElementById('fieldPlanningNote').value = target.planningNote && target.planningNote !== '-' ? target.planningNote : '';
+                    document.getElementById('fieldStatusNote').value = target.statusNote || '';
                     document.getElementById('fieldPlatform').value = target.platform;
                     document.getElementById('fieldFormat').value = target.format || 'Short Video (9:16)';
                     document.getElementById('fieldPillar').value = target.pillar;
@@ -1961,6 +2036,7 @@
                 document.getElementById('fieldDate').value = today;
             }
 
+            handleProductionStatusChange(false);
             modal.classList.remove('hidden');
         }
 
@@ -1987,6 +2063,8 @@
                 funnelStage: document.getElementById('fieldFunnelStage').value || 'TOFU',
                 funnel: document.getElementById('fieldFunnel').value,
                 videoLength: Number(document.getElementById('fieldVideoLength').value) || 0,
+                planningNote: document.getElementById('fieldPlanningNote').value.trim() || '-',
+                statusNote: document.getElementById('fieldStatusNote').value.trim(),
                 platform: document.getElementById('fieldPlatform').value.trim() || 'Instagram Reels',
                 format: document.getElementById('fieldFormat').value.trim() || 'Short Video (9:16)',
                 pillar: document.getElementById('fieldPillar').value.trim() || 'Edukasi',
@@ -2161,6 +2239,10 @@
                 const sorted = [...records].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
                 revTbody.innerHTML = sorted.map((r) => {
                     const rev = Number(r.revisionCount) || 0;
+                    const combinedReason = [
+                        r.revisionReason && r.revisionReason !== '-' ? `Revisi: ${r.revisionReason}` : '',
+                        r.statusNote ? `${r.funnel}: ${r.statusNote}` : ''
+                    ].filter(Boolean).join(' | ') || '-';
                     return `
                         <tr class="hover:bg-slate-800/40">
                             <td class="py-3 px-4 font-mono text-xs text-slate-300">${escapeHtml(r.date)}</td>
@@ -2170,7 +2252,7 @@
                             <td class="py-3 px-4 text-center">
                                 <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${rev > 0 ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/15 text-emerald-300'}">${rev}x</span>
                             </td>
-                            <td class="py-3 px-4 text-xs text-slate-300">${escapeHtml(r.revisionReason || '-')}</td>
+                            <td class="py-3 px-4 text-xs text-slate-300">${escapeHtml(combinedReason)}</td>
                             <td class="py-3 px-4 text-right text-xs text-slate-300">${Number(r.prodDuration || 0)} hari</td>
                         </tr>
                     `;
@@ -2624,7 +2706,7 @@
         // =========================================================
         function exportToCSV() {
             const headers = [
-                'date', 'brand', 'title', 'pillarTag', 'funnelStage', 'funnel', 'platform', 'format',
+                'date', 'brand', 'title', 'planningNote', 'pillarTag', 'funnelStage', 'funnel', 'statusNote', 'platform', 'format',
                 'videoLength', 'pillar', 'objective', 'hookType', 'views', 'reach', 'likes', 'saves',
                 'shares', 'reposts', 'hookRate', 'ctaClicks', 'prodDuration',
                 'revisionCount', 'revisionReason', 'benchmark'
