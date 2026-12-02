@@ -48,17 +48,33 @@
         /* Layout khusus cetak / Export PDF */
         @media print {
             @page {
-                size: A4 portrait;
-                margin: 12mm;
+                size: A4 landscape;
+                margin: 8mm;
             }
             body {
                 background: #ffffff !important;
                 background-image: none !important;
                 color: #0f172a !important;
-                font-size: 11px !important;
+                font-size: 10px !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
             }
             #wallpaperOverlay {
                 display: none !important;
+            }
+            header {
+                position: static !important;
+                border-bottom: 1px solid #cbd5e1 !important;
+                padding-bottom: 6px !important;
+                margin-bottom: 10px !important;
+            }
+            header > div {
+                max-width: 100% !important;
+                padding: 0 !important;
+            }
+            main {
+                max-width: 100% !important;
+                padding: 0 !important;
             }
             header nav,
             .no-print,
@@ -79,7 +95,7 @@
                 display: block !important;
                 page-break-inside: auto !important;
                 break-inside: auto !important;
-                margin-bottom: 18px !important;
+                margin-bottom: 14px !important;
             }
             section.empty-for-print {
                 display: none !important;
@@ -89,21 +105,72 @@
             }
             #reportMainGrid > div {
                 width: 100% !important;
-                margin-bottom: 16px !important;
+                margin-bottom: 12px !important;
             }
             .overflow-x-auto {
                 overflow: visible !important;
             }
+            thead {
+                display: table-header-group !important;
+            }
+            tr {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
             table {
                 width: 100% !important;
                 table-layout: auto !important;
-                font-size: 8.5px !important;
+                border-collapse: collapse !important;
+                font-size: 8px !important;
             }
             th, td {
+                min-width: 0 !important;
+                max-width: none !important;
                 white-space: normal !important;
-                word-break: break-word !important;
-                padding: 4px 5px !important;
+                word-break: normal !important;
+                overflow-wrap: break-word !important;
+                padding: 4px 4px !important;
+                border-bottom: 1px solid #e2e8f0 !important;
+                vertical-align: top !important;
             }
+            th span, td span {
+                display: inline-block !important;
+                padding: 1px 4px !important;
+                font-size: 6.5px !important;
+                line-height: 1.2 !important;
+                white-space: nowrap !important;
+            }
+            /* Proporsi presisi 21 kolom Database Konten agar muat 100% di A4 Landscape */
+            #databaseTable {
+                table-layout: fixed !important;
+                font-size: 6.5px !important;
+                line-height: 1.25 !important;
+            }
+            #databaseTable th,
+            #databaseTable td {
+                padding: 3px 2.5px !important;
+            }
+            #databaseTable th:nth-child(1), #databaseTable td:nth-child(1) { width: 5.2%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(2), #databaseTable td:nth-child(2) { width: 3.6%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(3), #databaseTable td:nth-child(3) { width: 11.5%; }
+            #databaseTable th:nth-child(4), #databaseTable td:nth-child(4) { width: 5.5%; }
+            #databaseTable th:nth-child(5), #databaseTable td:nth-child(5) { width: 3.5%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(6), #databaseTable td:nth-child(6) { width: 4.0%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(7), #databaseTable td:nth-child(7) { width: 7.2%; }
+            #databaseTable th:nth-child(8), #databaseTable td:nth-child(8) { width: 3.4%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(9), #databaseTable td:nth-child(9) { width: 4.8%; }
+            #databaseTable th:nth-child(10), #databaseTable td:nth-child(10) { width: 6.5%; }
+            #databaseTable th:nth-child(11), #databaseTable td:nth-child(11) { width: 8.8%; }
+            #databaseTable th:nth-child(12), #databaseTable td:nth-child(12) { width: 3.8%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(13), #databaseTable td:nth-child(13) { width: 3.8%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(14), #databaseTable td:nth-child(14) { width: 3.5%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(15), #databaseTable td:nth-child(15) { width: 3.8%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(16), #databaseTable td:nth-child(16) { width: 3.4%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(17), #databaseTable td:nth-child(17) { width: 3.2%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(18), #databaseTable td:nth-child(18) { width: 2.8%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(19), #databaseTable td:nth-child(19) { width: 2.5%; white-space: nowrap !important; }
+            #databaseTable th:nth-child(20), #databaseTable td:nth-child(20) { width: 6.0%; }
+            #databaseTable th:nth-child(21), #databaseTable td:nth-child(21) { width: 3.2%; white-space: nowrap !important; }
             .print-avoid-break {
                 page-break-inside: avoid;
                 break-inside: avoid;
@@ -358,7 +425,7 @@
             <!-- Tabel Database Konten -->
             <div class="bg-[#151c2c]/95 backdrop-blur-md border border-slate-800 rounded-2xl shadow-lg overflow-hidden">
                 <div class="overflow-x-auto">
-                    <table class="w-full text-left border-collapse">
+                    <table id="databaseTable" class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-[#0f1624] border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
                                 <th class="py-3.5 px-4">Tgl Tayang</th>
