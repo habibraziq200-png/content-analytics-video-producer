@@ -41,165 +41,133 @@
             display: none !important;
         }
         /* Elemen khusus cetak PDF tersembunyi di layar normal */
-        .print-only-block {
+        .print-only-block,
+        .print-executive-sheet {
             display: none;
         }
 
-        /* Layout khusus cetak / Export PDF */
+        /* Layout khusus cetak / Export PDF yang bersih & anti-terpotong */
         @media print {
             @page {
                 size: A4 landscape;
-                margin: 8mm;
+                margin: 10mm;
             }
-            body {
+            html, body {
                 background: #ffffff !important;
                 background-image: none !important;
                 color: #0f172a !important;
-                font-size: 10px !important;
+                font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+                font-size: 9pt !important;
+                line-height: 1.35 !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                width: 100% !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
-            #wallpaperOverlay {
+            /* Sembunyikan seluruh tampilan layar gelap saat mencetak */
+            body > *:not(#printExecutiveReport) {
                 display: none !important;
             }
-            header {
-                position: static !important;
-                border-bottom: 1px solid #cbd5e1 !important;
-                padding-bottom: 6px !important;
-                margin-bottom: 10px !important;
-            }
-            header > div {
-                max-width: 100% !important;
-                padding: 0 !important;
-            }
-            main {
-                max-width: 100% !important;
-                padding: 0 !important;
-            }
-            header nav,
-            .no-print,
-            .editor-only,
-            .empty-for-print,
-            #sampleBanner,
-            #toastNotification,
-            #formModal,
-            #shareViewerModal,
-            #wallpaperModal,
-            #confirmModal {
-                display: none !important;
-            }
-            .print-only-block {
+            /* Tampilkan lembar laporan eksekutif khusus PDF */
+            #printExecutiveReport {
                 display: block !important;
-            }
-            section {
-                display: block !important;
-                page-break-inside: auto !important;
-                break-inside: auto !important;
-                margin-bottom: 14px !important;
-            }
-            section.empty-for-print {
-                display: none !important;
-            }
-            #reportMainGrid {
-                display: block !important;
-            }
-            #reportMainGrid > div {
                 width: 100% !important;
-                margin-bottom: 12px !important;
+                max-width: 100% !important;
+                color: #0f172a !important;
+                background: #ffffff !important;
             }
-            .overflow-x-auto {
-                overflow: visible !important;
-            }
-            thead {
-                display: table-header-group !important;
-            }
-            tr {
+            .print-avoid-break {
                 page-break-inside: avoid !important;
                 break-inside: avoid !important;
             }
-            table {
-                width: 100% !important;
-                table-layout: auto !important;
-                border-collapse: collapse !important;
-                font-size: 8px !important;
+            .print-header {
+                display: flex;
+                justify-content: space-between;
+                align-items: flex-end;
+                border-bottom: 2px solid #1e293b;
+                padding-bottom: 8px;
+                margin-bottom: 12px;
             }
-            th, td {
-                min-width: 0 !important;
-                max-width: none !important;
-                white-space: normal !important;
-                word-break: normal !important;
-                overflow-wrap: break-word !important;
-                padding: 4px 4px !important;
-                border-bottom: 1px solid #e2e8f0 !important;
-                vertical-align: top !important;
+            .print-kpi-grid {
+                display: grid;
+                grid-template-columns: repeat(4, 1fr);
+                gap: 8px;
+                margin-bottom: 14px;
             }
-            th span, td span {
-                display: inline-block !important;
-                padding: 1px 4px !important;
-                font-size: 6.5px !important;
-                line-height: 1.2 !important;
-                white-space: nowrap !important;
+            .print-kpi-card {
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                padding: 8px 10px;
+                background: #f8fafc !important;
             }
-            /* Proporsi presisi 21 kolom Database Konten agar muat 100% di A4 Landscape */
-            #databaseTable {
-                table-layout: fixed !important;
-                font-size: 6.5px !important;
-                line-height: 1.25 !important;
+            .print-section-title {
+                font-size: 10pt;
+                font-weight: 800;
+                color: #0f172a;
+                text-transform: uppercase;
+                letter-spacing: 0.03em;
+                border-left: 3.5px solid #4f46e5;
+                padding-left: 8px;
+                margin: 14px 0 8px 0;
             }
-            #databaseTable th,
-            #databaseTable td {
-                padding: 3px 2.5px !important;
+            .print-table {
+                width: 100%;
+                border-collapse: collapse;
+                table-layout: fixed;
+                font-size: 7.5pt;
+                margin-bottom: 12px;
             }
-            #databaseTable th:nth-child(1), #databaseTable td:nth-child(1) { width: 5.2%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(2), #databaseTable td:nth-child(2) { width: 3.6%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(3), #databaseTable td:nth-child(3) { width: 11.5%; }
-            #databaseTable th:nth-child(4), #databaseTable td:nth-child(4) { width: 5.5%; }
-            #databaseTable th:nth-child(5), #databaseTable td:nth-child(5) { width: 3.5%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(6), #databaseTable td:nth-child(6) { width: 4.0%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(7), #databaseTable td:nth-child(7) { width: 7.2%; }
-            #databaseTable th:nth-child(8), #databaseTable td:nth-child(8) { width: 3.4%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(9), #databaseTable td:nth-child(9) { width: 4.8%; }
-            #databaseTable th:nth-child(10), #databaseTable td:nth-child(10) { width: 6.5%; }
-            #databaseTable th:nth-child(11), #databaseTable td:nth-child(11) { width: 8.8%; }
-            #databaseTable th:nth-child(12), #databaseTable td:nth-child(12) { width: 3.8%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(13), #databaseTable td:nth-child(13) { width: 3.8%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(14), #databaseTable td:nth-child(14) { width: 3.5%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(15), #databaseTable td:nth-child(15) { width: 3.8%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(16), #databaseTable td:nth-child(16) { width: 3.4%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(17), #databaseTable td:nth-child(17) { width: 3.2%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(18), #databaseTable td:nth-child(18) { width: 2.8%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(19), #databaseTable td:nth-child(19) { width: 2.5%; white-space: nowrap !important; }
-            #databaseTable th:nth-child(20), #databaseTable td:nth-child(20) { width: 6.0%; }
-            #databaseTable th:nth-child(21), #databaseTable td:nth-child(21) { width: 3.2%; white-space: nowrap !important; }
-            .print-avoid-break {
-                page-break-inside: avoid;
-                break-inside: avoid;
+            .print-table thead {
+                display: table-header-group;
             }
-            .bg-\[\#151c2c\],
-            .bg-\[\#151c2c\]\/90,
-            .bg-\[\#151c2c\]\/95,
-            .bg-\[\#0b0f19\],
-            .bg-\[\#0b0f19\]\/90,
-            .bg-\[\#111726\],
-            .bg-\[\#0f1624\] {
+            .print-table tr {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            .print-table th {
+                background: #f1f5f9 !important;
+                color: #1e293b !important;
+                font-weight: 700;
+                text-align: left;
+                padding: 6px 6px;
+                border: 1px solid #cbd5e1;
+                word-break: normal;
+                overflow-wrap: break-word;
+            }
+            .print-table td {
+                padding: 6px 6px;
+                border: 1px solid #cbd5e1;
+                vertical-align: top;
+                word-break: normal;
+                overflow-wrap: break-word;
+            }
+            .print-table tbody tr:nth-child(even) {
+                background: #fafafa !important;
+            }
+            .print-pill {
+                display: inline-block;
+                padding: 1px 5px;
+                border-radius: 4px;
+                font-size: 6.8pt;
+                font-weight: 700;
+                border: 1px solid #cbd5e1;
+                background: #f1f5f9 !important;
+                color: #0f172a !important;
+                margin-right: 2px;
+                margin-bottom: 2px;
+            }
+            .print-two-col {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+                margin-bottom: 12px;
+            }
+            .print-box {
+                border: 1px solid #cbd5e1;
+                border-radius: 8px;
+                padding: 8px 10px;
                 background: #ffffff !important;
-                color: #0f172a !important;
-                border-color: #cbd5e1 !important;
-                box-shadow: none !important;
-            }
-            .text-white,
-            .text-slate-200,
-            .text-slate-300,
-            .text-slate-400,
-            .text-indigo-300,
-            .text-emerald-300,
-            .text-emerald-400,
-            .text-amber-300,
-            .text-rose-300,
-            .text-rose-400,
-            .text-violet-300,
-            .text-sky-300 {
-                color: #0f172a !important;
             }
         }
     </style>
@@ -1092,6 +1060,9 @@
     <!-- Toast Notification -->
     <div id="toastNotification" class="hidden fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl bg-slate-900 border border-indigo-500/40 text-xs sm:text-sm font-semibold text-white shadow-2xl no-print"></div>
 
+    <!-- Lembar Eksekutif Khusus Export PDF (Otomatis dirender saat Print / Save as PDF) -->
+    <div id="printExecutiveReport" class="print-executive-sheet"></div>
+
     <!-- Data tertanam opsional saat file HTML diunduh -->
     <script id="baked-records-data" type="application/json"></script>
 
@@ -1399,6 +1370,212 @@
             renderHeadToHeadComparison();
             generateManagerReport();
             syncPrintVisibility();
+            buildExecutivePrintHTML();
+        }
+
+        /**
+         * Membangun tata letak cetak PDF eksekutif yang proporsional (8 kolom terstruktur),
+         * bebas potongan horizontal, dan otomatis menyembunyikan bagian evaluasi yang kosong.
+         */
+        function buildExecutivePrintHTML() {
+            const container = document.getElementById('printExecutiveReport');
+            if (!container) return;
+
+            const todayStr = new Date().toLocaleDateString('id-ID', {
+                day: '2-digit',
+                month: 'long',
+                year: 'numeric'
+            });
+
+            const targetCount = Number(sopMeta.monthlyTarget) || 24;
+            const finalCount = records.filter((r) => r.funnel === 'Final').length;
+            const completionPct = Math.min(100, (finalCount / targetCount) * 100).toFixed(1);
+            const totalViews = records.reduce((s, r) => s + (Number(r.views) || 0), 0);
+            const totalReach = records.reduce((s, r) => s + (Number(r.reach) || Number(r.views) || 0), 0);
+            const totalCta = records.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
+            const totalRev = records.reduce((s, r) => s + (Number(r.revisionCount) || 0), 0);
+            const totalInter = records.reduce((s, r) => s + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0), 0);
+            const avgER = totalViews > 0 ? (totalInter / totalViews) * 100 : 0;
+            const avgHook = records.length > 0 ? records.reduce((s, r) => s + (Number(r.hookRate) || 0), 0) / records.length : 0;
+            const avgRetention = records.length > 0 ? records.reduce((s, r) => s + (Number(r.retention) || 0), 0) / records.length : 0;
+
+            // Bangun baris tabel utama (8 kolom proporsional = 100% lebar kertas)
+            const tableRowsHtml = records.length === 0
+                ? `<tr><td colspan="8" style="text-align:center; padding:12px; color:#64748b;">Belum ada data konten yang tercatat.</td></tr>`
+                : records.map((rec) => {
+                    const er = calculateER(rec).toFixed(2);
+                    const totalEng = (Number(rec.likes) || 0) + (Number(rec.saves) || 0) + (Number(rec.shares) || 0) + (Number(rec.reposts) || 0);
+                    const revCount = Number(rec.revisionCount) || 0;
+                    const pillarTagText = rec.pillarTag || rec.pillar || 'Informative';
+                    const funnelStageText = rec.funnelStage || 'TOFU';
+                    const videoLen = Number(rec.videoLength) || 0;
+                    const revNote = (rec.revisionReason && rec.revisionReason !== '-')
+                        ? `<div style="margin-top:2px; color:#b91c1c; font-size:6.8pt;">Ket: ${escapeHtml(rec.revisionReason)}</div>`
+                        : '';
+                    const customNote = (rec.benchmark && rec.benchmark !== '-')
+                        ? `<div style="margin-top:2px; color:#475569; font-size:6.8pt;">Catatan: ${escapeHtml(rec.benchmark)}</div>`
+                        : '';
+
+                    return `
+                        <tr>
+                            <td>
+                                <div style="font-weight:700;">${escapeHtml(rec.date)}</div>
+                                <div style="margin-top:3px;"><span class="print-pill">${escapeHtml(rec.brand)}</span></div>
+                            </td>
+                            <td>
+                                <div style="font-weight:700; color:#0f172a;">${escapeHtml(rec.title)}</div>
+                                <div style="margin-top:2px; color:#334155; font-size:7pt;"><strong>Hook:</strong> ${escapeHtml(rec.hookType || '-')}</div>
+                                ${customNote}
+                            </td>
+                            <td>
+                                <div><span class="print-pill">${escapeHtml(pillarTagText)}</span><span class="print-pill">${escapeHtml(funnelStageText)}</span></div>
+                                <div style="margin-top:2px; font-weight:600;">${escapeHtml(rec.pillar || '-')}</div>
+                                <div style="color:#475569; font-size:6.8pt;">${escapeHtml(rec.objective || '-')}</div>
+                            </td>
+                            <td>
+                                <div style="font-weight:700;">${escapeHtml(rec.platform)}</div>
+                                <div style="color:#475569; font-size:7pt;">${escapeHtml(rec.format || 'Short Video (9:16)')}</div>
+                                <div style="margin-top:2px; font-weight:600; color:#047857;">Durasi: ${videoLen} dtk</div>
+                            </td>
+                            <td>
+                                <div><span class="print-pill">${escapeHtml(rec.funnel)}</span></div>
+                                <div style="margin-top:2px;">Revisi: <strong>${revCount}x</strong></div>
+                                ${revNote}
+                            </td>
+                            <td style="text-align:right;">
+                                <div><strong>${formatNumber(rec.views)}</strong> views</div>
+                                <div style="color:#475569; font-size:7pt;">Reach: ${formatNumber(rec.reach || rec.views)}</div>
+                            </td>
+                            <td style="text-align:right;">
+                                <div><strong>${formatNumber(totalEng)}</strong> eng</div>
+                                <div style="font-weight:700; color:#047857;">ER: ${er}%</div>
+                                <div style="color:#64748b; font-size:6.5pt;">L:${rec.likes || 0} Sv:${rec.saves || 0} Sh:${rec.shares || 0}</div>
+                            </td>
+                            <td style="text-align:right;">
+                                <div>Watch: <strong>${Number(rec.duration || 0).toFixed(1)}s</strong></div>
+                                <div>Retensi: <strong>${Number(rec.retention || 0).toFixed(1)}%</strong></div>
+                                <div>3s Hook: <strong>${Number(rec.hookRate || 0).toFixed(1)}%</strong></div>
+                                <div style="color:#4338ca; font-weight:700;">CTA: ${formatNumber(rec.ctaClicks)}</div>
+                            </td>
+                        </tr>
+                    `;
+                }).join('');
+
+            // Best & Low Performing Content (Top 3 & Bottom 3)
+            const sortedByViews = [...records].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
+            const top3 = sortedByViews.slice(0, 3);
+            const bottom3 = [...sortedByViews].reverse().slice(0, 3);
+
+            const bestLowHtml = records.length === 0 ? '' : `
+                <div class="print-section-title print-avoid-break">Best & Low Performing Content (Weekly)</div>
+                <div class="print-two-col print-avoid-break">
+                    <div class="print-box">
+                        <div style="font-weight:800; color:#047857; margin-bottom:5px; font-size:8.5pt;">TOP 3 BEST PERFORMING CONTENT</div>
+                        ${top3.map((r, i) => `
+                            <div style="padding:4px 0; border-bottom:1px dashed #e2e8f0; font-size:7.5pt;">
+                                <strong>#${i + 1} [${escapeHtml(r.brand)}] ${escapeHtml(r.title)}</strong>
+                                <div style="color:#475569;">${escapeHtml(r.platform)} &bull; ${formatNumber(r.views)} views &bull; ER ${calculateER(r).toFixed(2)}% &bull; Hook ${Number(r.hookRate).toFixed(1)}%</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <div class="print-box">
+                        <div style="font-weight:800; color:#be123c; margin-bottom:5px; font-size:8.5pt;">TOP 3 LOW PERFORMING CONTENT (EVALUASI)</div>
+                        ${bottom3.map((r, i) => `
+                            <div style="padding:4px 0; border-bottom:1px dashed #e2e8f0; font-size:7.5pt;">
+                                <strong>#${i + 1} [${escapeHtml(r.brand)}] ${escapeHtml(r.title)}</strong>
+                                <div style="color:#475569;">${escapeHtml(r.platform)} &bull; ${formatNumber(r.views)} views &bull; ER ${calculateER(r).toFixed(2)}% &bull; Hook ${Number(r.hookRate).toFixed(1)}%</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            // Creative Evaluation (Hanya tampilkan poin yang diisi user)
+            const evalEntries = [
+                { label: 'Evaluasi Hook (3 Detik Pertama)', val: (sopMeta.evalHook || '').trim() },
+                { label: 'Evaluasi Visual & Editing', val: (sopMeta.evalVisual || '').trim() },
+                { label: 'Evaluasi Storytelling & Alur', val: (sopMeta.evalStory || '').trim() },
+                { label: 'Evaluasi Pesan & CTA', val: (sopMeta.evalMessage || '').trim() },
+                { label: 'Rangkuman & Rekomendasi Pergerakan Selanjutnya', val: (sopMeta.evalRecommendation || '').trim() }
+            ].filter((item) => item.val.length > 0);
+
+            const creativeEvalHtml = evalEntries.length === 0 ? '' : `
+                <div class="print-section-title print-avoid-break">Creative Evaluation & Rekomendasi (Monthly)</div>
+                <div class="print-box print-avoid-break" style="margin-bottom:12px;">
+                    ${evalEntries.map((item) => `
+                        <div style="margin-bottom:6px; font-size:8pt;">
+                            <div style="font-weight:700; color:#1e293b;">${escapeHtml(item.label)}:</div>
+                            <div style="color:#334155; white-space:pre-wrap;">${escapeHtml(item.val)}</div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            // Ringkasan Laporan Manajer
+            const managerReportText = document.getElementById('managerReportOutput')?.value || '';
+            const managerSummaryHtml = managerReportText ? `
+                <div class="print-section-title print-avoid-break">Ringkasan Laporan Manajer</div>
+                <div class="print-box print-avoid-break" style="font-family:monospace; font-size:7.5pt; white-space:pre-wrap; line-height:1.4;">${escapeHtml(managerReportText)}</div>
+            ` : '';
+
+            container.innerHTML = `
+                <div class="print-header">
+                    <div>
+                        <div style="font-size:14pt; font-weight:800; color:#0f172a;">Content Analytics & Producer Tracker — Azuraya & SADU</div>
+                        <div style="font-size:8.5pt; color:#475569; margin-top:2px;">SOP Content Strategist & Video Producer (Daily &bull; Weekly &bull; Monthly)</div>
+                    </div>
+                    <div style="text-align:right; font-size:8pt; color:#475569;">
+                        <div>Tanggal Cetak: <strong>${escapeHtml(todayStr)}</strong></div>
+                        <div>Total Data: <strong>${records.length} Konten</strong></div>
+                    </div>
+                </div>
+
+                <div class="print-kpi-grid print-avoid-break">
+                    <div class="print-kpi-card">
+                        <div style="font-size:7pt; font-weight:700; color:#475569; text-transform:uppercase;">Produksi Final (Target)</div>
+                        <div style="font-size:12pt; font-weight:800; color:#0f172a; margin-top:2px;">${finalCount} / ${targetCount} Video</div>
+                        <div style="font-size:7pt; color:#047857; font-weight:600;">Completion: ${completionPct}%</div>
+                    </div>
+                    <div class="print-kpi-card">
+                        <div style="font-size:7pt; font-weight:700; color:#475569; text-transform:uppercase;">Total Views & Reach</div>
+                        <div style="font-size:12pt; font-weight:800; color:#0f172a; margin-top:2px;">${formatNumber(totalViews)}</div>
+                        <div style="font-size:7pt; color:#4338ca; font-weight:600;">Reach: ${formatNumber(totalReach)} akun</div>
+                    </div>
+                    <div class="print-kpi-card">
+                        <div style="font-size:7pt; font-weight:700; color:#475569; text-transform:uppercase;">Hook, Retensi & ER</div>
+                        <div style="font-size:12pt; font-weight:800; color:#0f172a; margin-top:2px;">ER ${avgER.toFixed(2)}%</div>
+                        <div style="font-size:7pt; color:#334155;">Hook: ${avgHook.toFixed(1)}% &bull; Retensi: ${avgRetention.toFixed(1)}%</div>
+                    </div>
+                    <div class="print-kpi-card">
+                        <div style="font-size:7pt; font-weight:700; color:#475569; text-transform:uppercase;">Konversi CTA & Revisi</div>
+                        <div style="font-size:12pt; font-weight:800; color:#0f172a; margin-top:2px;">${formatNumber(totalCta)} Klik</div>
+                        <div style="font-size:7pt; color:#be123c; font-weight:600;">Total Revisi: ${totalRev}x</div>
+                    </div>
+                </div>
+
+                <div class="print-section-title">Database Konten & Performa</div>
+                <table class="print-table">
+                    <thead>
+                        <tr>
+                            <th style="width:10%;">Tgl & Brand</th>
+                            <th style="width:24%;">Judul Konten, Hook & Catatan</th>
+                            <th style="width:15%;">Pillar, Funnel & Category</th>
+                            <th style="width:13%;">Platform, Format & Durasi</th>
+                            <th style="width:10%;">Status & Revisi</th>
+                            <th style="width:9%; text-align:right;">Views & Reach</th>
+                            <th style="width:9%; text-align:right;">Engagement & ER</th>
+                            <th style="width:10%; text-align:right;">Watch, Retensi & CTA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        ${tableRowsHtml}
+                    </tbody>
+                </table>
+
+                ${bestLowHtml}
+                ${creativeEvalHtml}
+                ${managerSummaryHtml}
+            `;
         }
 
         function exportToPDF() {
