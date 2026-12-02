@@ -344,12 +344,19 @@
             <!-- Filter Bar -->
             <div class="no-print bg-[#151c2c]/90 backdrop-blur-md border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-md space-y-4">
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3">
-                    <div class="lg:col-span-3">
-                        <label for="searchInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Cari Konten / Catatan</label>
+                    <div class="lg:col-span-2">
+                        <label for="searchInput" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Cari Konten / Proyek</label>
                         <div class="relative">
                             <svg class="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path></svg>
-                            <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Ketik judul, hook, catatan..." class="w-full pl-10 pr-3 py-2.5 bg-[#0b0f19]/90 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
+                            <input type="text" id="searchInput" oninput="applyFilters()" placeholder="Judul, proyek, hook..." class="w-full pl-10 pr-3 py-2.5 bg-[#0b0f19]/90 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
                         </div>
+                    </div>
+
+                    <div class="lg:col-span-2">
+                        <label for="filterProject" class="block text-[11px] font-semibold uppercase tracking-wider text-teal-400 mb-1.5">Proyek</label>
+                        <select id="filterProject" onchange="applyFilters()" class="w-full px-3 py-2.5 bg-[#0b0f19]/90 border border-teal-500/40 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-teal-400 cursor-pointer">
+                            <option value="ALL">Semua Proyek</option>
+                        </select>
                     </div>
 
                     <div class="lg:col-span-1">
@@ -384,10 +391,10 @@
                         </datalist>
                     </div>
 
-                    <div class="lg:col-span-2">
-                        <label for="filterFunnelStage" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Funnel (TOFU/MOFU/BOFU)</label>
-                        <select id="filterFunnelStage" onchange="applyFilters()" class="w-full px-3 py-2.5 bg-[#0b0f19]/90 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
-                            <option value="ALL">Semua Funnel</option>
+                    <div class="lg:col-span-1">
+                        <label for="filterFunnelStage" class="block text-[11px] font-semibold uppercase tracking-wider text-slate-400 mb-1.5">Funnel</label>
+                        <select id="filterFunnelStage" onchange="applyFilters()" class="w-full px-2.5 py-2.5 bg-[#0b0f19]/90 border border-slate-700/80 rounded-xl text-xs sm:text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                            <option value="ALL">Semua</option>
                             <option value="TOFU">TOFU</option>
                             <option value="MOFU">MOFU</option>
                             <option value="BOFU">BOFU</option>
@@ -409,6 +416,11 @@
                     </div>
                 </div>
 
+                <!-- Akses Cepat Proyek (Klik untuk langsung ke data proyek tertentu) -->
+                <div id="quickProjectBar" class="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800/80 text-xs">
+                    <!-- Diisi otomatis via JS -->
+                </div>
+
                 <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-800/80 text-xs">
                     <span class="text-slate-400">
                         Menampilkan <strong id="filteredCountLabel" class="text-white">0</strong> dari <strong id="totalCountLabel" class="text-white">0</strong> konten
@@ -428,6 +440,7 @@
                             <tr class="bg-[#0f1624] border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
                                 <th class="py-3.5 px-4">Tgl Tayang</th>
                                 <th class="py-3.5 px-4">Brand</th>
+                                <th class="py-3.5 px-4 min-w-[160px]">Proyek</th>
                                 <th class="py-3.5 px-4 min-w-[220px]">Judul Konten</th>
                                 <th class="py-3.5 px-4 min-w-[180px]">Hasil Plan</th>
                                 <th class="py-3.5 px-4">Pillar</th>
@@ -865,6 +878,18 @@
                             <input type="number" id="fieldVideoLength" min="0" placeholder="30" class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
                         </div>
 
+                        <!-- Kolom Proyek (Isi Manual / Pilih Dropdown) -->
+                        <div class="sm:col-span-2 lg:col-span-4">
+                            <label for="fieldProject" class="block text-xs font-semibold text-teal-300 mb-1">Proyek (Isi Manual / Pilih Dropdown)</label>
+                            <div class="flex flex-col sm:flex-row gap-2">
+                                <input type="text" id="fieldProject" list="projectSuggestions" placeholder="Ketik nama proyek baru secara manual atau pilih dari dropdown..." class="flex-1 min-w-0 px-3 py-2 bg-[#0b0f19] border border-teal-500/40 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-teal-400">
+                                <select id="fieldProjectQuickSelect" aria-label="Pilih Proyek Tersimpan" onchange="if(this.value) { document.getElementById('fieldProject').value = this.value; this.value = ''; }" class="sm:w-60 px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs text-slate-300 focus:outline-none focus:border-teal-400 cursor-pointer">
+                                    <option value="">▾ Pilih Proyek Tersimpan...</option>
+                                </select>
+                            </div>
+                            <datalist id="projectSuggestions"></datalist>
+                        </div>
+
                         <!-- Kolom Tetap Hasil Plan (Selalu tampil agar tidak terganggu status Pending/Delayed) -->
                         <div id="planningNoteWrapper" class="sm:col-span-2 lg:col-span-4 transition-all">
                             <div class="flex items-center justify-between mb-1">
@@ -1108,6 +1133,7 @@
                 id: 'rec-1',
                 date: '2026-12-01',
                 brand: 'SADU',
+                project: 'Opening SADU Ampera Sekat',
                 title: 'SADU Ampera Sekat',
                 pillarTag: 'Informative',
                 funnelStage: 'MOFU',
@@ -1137,6 +1163,7 @@
                 id: 'rec-2',
                 date: '2026-11-30',
                 brand: 'SADU',
+                project: 'Promo Desember SADU',
                 title: 'H-1 Promo Desember SADU BURGER & COFFEE Spesial untuk Mahasiswa',
                 pillarTag: 'Promo & Campaign',
                 funnelStage: 'BOFU',
@@ -1166,6 +1193,7 @@
                 id: 'rec-3',
                 date: '2026-11-30',
                 brand: 'SADU',
+                project: 'Promo Desember SADU',
                 title: 'H-1 Promo Desember SADU BURGER & COFFEE Spesial untuk Mahasiswa',
                 pillarTag: 'Promo & Campaign',
                 funnelStage: 'BOFU',
@@ -1563,6 +1591,9 @@
                     const planHtml = rec.planningNote && rec.planningNote !== '-'
                         ? `<div style="margin-top:2px; color:#0369a1; font-size:6.7pt;"><strong>Hasil Plan:</strong> ${escapeHtml(rec.planningNote)}</div>`
                         : '';
+                    const projectPrintHtml = rec.project && rec.project !== '-'
+                        ? `<div style="margin-top:2px;"><span class="print-pill" style="background:#f0fdfa !important; color:#0f766e !important; border-color:#99f6e4 !important;">Proyek: ${escapeHtml(rec.project)}</span></div>`
+                        : '';
                     const noteHtml = rec.benchmark && rec.benchmark !== '-'
                         ? `<div style="margin-top:2px; color:#475569; font-style:italic;">Catatan: ${escapeHtml(rec.benchmark)}</div>`
                         : '';
@@ -1578,6 +1609,7 @@
                             <td>
                                 <div style="font-weight:700; color:#0f172a;">${escapeHtml(rec.date)}</div>
                                 <div style="margin-top:3px;"><span class="print-pill">${escapeHtml(rec.brand)}</span></div>
+                                ${projectPrintHtml}
                             </td>
                             <td>
                                 <div style="font-weight:700; color:#0f172a; margin-bottom:2px;">${escapeHtml(rec.title)}</div>
@@ -1817,8 +1849,82 @@
         // =========================================================
         // 4. FILTER & RENDER TABEL DATABASE
         // =========================================================
+        function getUniqueProjects() {
+            const set = new Set();
+            records.forEach((r) => {
+                const p = (r.project || '').trim();
+                if (p && p !== '-') set.add(p);
+            });
+            return Array.from(set).sort((a, b) => a.localeCompare(b, 'id'));
+        }
+
+        function syncProjectOptions() {
+            const projects = getUniqueProjects();
+
+            // 1. Update dropdown filter utama di atas tabel
+            const filterSel = document.getElementById('filterProject');
+            if (filterSel) {
+                const prevVal = filterSel.value || 'ALL';
+                filterSel.innerHTML = `<option value="ALL">Semua Proyek (${projects.length})</option>` +
+                    projects.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+                filterSel.value = (prevVal === 'ALL' || projects.includes(prevVal)) ? prevVal : 'ALL';
+            }
+
+            // 2. Update datalist & dropdown cepat di Modal Form Input/Edit
+            const datalistEl = document.getElementById('projectSuggestions');
+            if (datalistEl) {
+                datalistEl.innerHTML = projects.map((p) => `<option value="${escapeHtml(p)}">`).join('');
+            }
+            const quickSel = document.getElementById('fieldProjectQuickSelect');
+            if (quickSel) {
+                quickSel.innerHTML = `<option value="">▾ Pilih Proyek Tersimpan (${projects.length})...</option>` +
+                    projects.map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join('');
+            }
+
+            // 3. Update bar akses cepat proyek di atas tabel
+            const quickBar = document.getElementById('quickProjectBar');
+            if (quickBar) {
+                const activeProj = document.getElementById('filterProject')?.value || 'ALL';
+                if (projects.length === 0) {
+                    quickBar.innerHTML = `<span class="text-[11px] text-slate-500">Proyek: Belum ada nama proyek tercatat (isi kolom Proyek saat input data konten).</span>`;
+                } else {
+                    const allActive = activeProj === 'ALL';
+                    const allBtn = `<button type="button" data-project="ALL" onclick="selectProjectFilter(this.getAttribute('data-project'))" class="px-2.5 py-1 rounded-lg font-semibold transition cursor-pointer ${allActive ? 'bg-teal-600 text-white shadow-sm' : 'bg-slate-800/80 text-slate-300 hover:bg-slate-800'}">Semua Proyek (${records.length})</button>`;
+                    const projBtns = projects.map((p) => {
+                        const cnt = records.filter((r) => (r.project || '').trim() === p).length;
+                        const isAct = activeProj === p;
+                        return `<button type="button" data-project="${escapeHtml(p)}" onclick="selectProjectFilter(this.getAttribute('data-project'))" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-semibold border transition cursor-pointer ${isAct ? 'bg-teal-500/25 text-teal-200 border-teal-400' : 'bg-[#0b0f19] text-slate-300 border-slate-700/80 hover:border-teal-500/50 hover:text-teal-200'}">
+                            <span>📁 ${escapeHtml(p)}</span>
+                            <span class="px-1.5 py-0.2 rounded-full text-[10px] ${isAct ? 'bg-teal-400/30 text-white' : 'bg-slate-800 text-slate-400'}">${cnt}</span>
+                        </button>`;
+                    }).join('');
+                    quickBar.innerHTML = `<span class="text-[11px] font-semibold uppercase tracking-wider text-teal-400 mr-1">Akses Cepat Proyek:</span>${allBtn}${projBtns}`;
+                }
+            }
+        }
+
+        function selectProjectFilter(projectName) {
+            const filterSel = document.getElementById('filterProject');
+            if (!filterSel) return;
+            syncProjectOptions();
+            if (projectName !== 'ALL' && filterSel.value === projectName) {
+                filterSel.value = 'ALL';
+                showToast('Menampilkan seluruh proyek.');
+            } else {
+                filterSel.value = projectName;
+                if (projectName !== 'ALL') {
+                    showToast(`Menampilkan data khusus proyek "${projectName}"`);
+                }
+            }
+            applyFilters();
+            document.getElementById('databaseTable')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
         function applyFilters() {
+            syncProjectOptions();
+
             const query = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+            const projectFilter = document.getElementById('filterProject')?.value || 'ALL';
             const brand = (document.getElementById('filterBrand')?.value || '').toLowerCase().trim();
             const platform = (document.getElementById('filterPlatform')?.value || '').toLowerCase().trim();
             const pillarTag = (document.getElementById('filterPillarTag')?.value || '').toLowerCase().trim();
@@ -1826,13 +1932,14 @@
             const statusProd = document.getElementById('filterFunnel')?.value || 'ALL';
 
             filteredRecords = records.filter((rec) => {
+                if (projectFilter !== 'ALL' && (rec.project || '').trim() !== projectFilter) return false;
                 if (brand && !(rec.brand || '').toLowerCase().includes(brand)) return false;
                 if (platform && !(rec.platform || '').toLowerCase().includes(platform)) return false;
                 if (pillarTag && !(rec.pillarTag || rec.pillar || '').toLowerCase().includes(pillarTag)) return false;
                 if (funnelStage !== 'ALL' && (rec.funnelStage || 'TOFU') !== funnelStage) return false;
                 if (statusProd !== 'ALL' && rec.funnel !== statusProd) return false;
                 if (query) {
-                    const haystack = `${rec.title} ${rec.planningNote || ''} ${rec.statusNote || ''} ${rec.pillarTag || ''} ${rec.funnelStage || ''} ${rec.pillar} ${rec.format || ''} ${rec.objective} ${rec.hookType} ${rec.benchmark || ''} ${rec.revisionReason || ''}`.toLowerCase();
+                    const haystack = `${rec.title} ${rec.project || ''} ${rec.planningNote || ''} ${rec.statusNote || ''} ${rec.pillarTag || ''} ${rec.funnelStage || ''} ${rec.pillar} ${rec.format || ''} ${rec.objective} ${rec.hookType} ${rec.benchmark || ''} ${rec.revisionReason || ''}`.toLowerCase();
                     if (!haystack.includes(query)) return false;
                 }
                 return true;
@@ -1849,6 +1956,7 @@
 
         function resetFilters() {
             document.getElementById('searchInput').value = '';
+            document.getElementById('filterProject').value = 'ALL';
             document.getElementById('filterBrand').value = '';
             document.getElementById('filterPlatform').value = '';
             document.getElementById('filterPillarTag').value = '';
@@ -1864,7 +1972,7 @@
             if (filteredRecords.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="21" class="py-10 px-4 text-center text-slate-400">
+                        <td colspan="22" class="py-10 px-4 text-center text-slate-400">
                             Tidak ada data konten yang cocok dengan filter saat ini.
                         </td>
                     </tr>
@@ -1878,6 +1986,12 @@
                 const brandBadge = (rec.brand || '').toLowerCase() === 'azuraya'
                     ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
                     : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
+                const projectText = (rec.project || '').trim();
+                const projectCellHtml = projectText && projectText !== '-'
+                    ? `<button type="button" data-project="${escapeHtml(projectText)}" onclick="selectProjectFilter(this.getAttribute('data-project'))" title="Klik untuk langsung menuju semua data di proyek ini" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-500/15 hover:bg-teal-500/25 text-teal-200 border border-teal-500/30 text-xs font-semibold transition cursor-pointer text-left">
+                        <span class="truncate max-w-[160px]">📁 ${escapeHtml(projectText)}</span>
+                       </button>`
+                    : `<span class="text-xs text-slate-500">-</span>`;
                 const statusColors = {
                     'Final': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
                     'Editing': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
@@ -1906,6 +2020,7 @@
                         <td class="py-3.5 px-4">
                             <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full border ${brandBadge}">${escapeHtml(rec.brand)}</span>
                         </td>
+                        <td class="py-3.5 px-4">${projectCellHtml}</td>
                         <td class="py-3.5 px-4 font-semibold text-white whitespace-normal max-w-[240px]">${escapeHtml(rec.title)}</td>
                         <td class="py-3.5 px-4 text-xs text-sky-200 whitespace-normal max-w-[210px]">${escapeHtml(rec.planningNote || '-')}</td>
                         <td class="py-3.5 px-4">
@@ -1995,6 +2110,7 @@
             const form = document.getElementById('contentForm');
             if (!modal || !form) return;
 
+            syncProjectOptions();
             form.reset();
             document.getElementById('editRecordId').value = '';
 
@@ -2005,6 +2121,7 @@
                     document.getElementById('editRecordId').value = target.id;
                     document.getElementById('fieldDate').value = target.date;
                     document.getElementById('fieldBrand').value = target.brand;
+                    document.getElementById('fieldProject').value = target.project && target.project !== '-' ? target.project : '';
                     document.getElementById('fieldTitle').value = target.title;
                     document.getElementById('fieldPillarTag').value = target.pillarTag || '';
                     document.getElementById('fieldFunnelStage').value = target.funnelStage || 'TOFU';
@@ -2034,6 +2151,10 @@
                 if (titleEl) titleEl.textContent = 'Input Data Konten & Produksi (SOP Lengkap)';
                 const today = new Date().toISOString().split('T')[0];
                 document.getElementById('fieldDate').value = today;
+                const activeProject = document.getElementById('filterProject')?.value;
+                if (activeProject && activeProject !== 'ALL') {
+                    document.getElementById('fieldProject').value = activeProject;
+                }
             }
 
             handleProductionStatusChange(false);
@@ -2058,6 +2179,7 @@
                 id: editId || `rec-${Date.now()}`,
                 date: document.getElementById('fieldDate').value,
                 brand: document.getElementById('fieldBrand').value.trim() || 'Azuraya',
+                project: document.getElementById('fieldProject').value.trim() || '-',
                 title: document.getElementById('fieldTitle').value.trim(),
                 pillarTag: document.getElementById('fieldPillarTag').value.trim() || 'Informative',
                 funnelStage: document.getElementById('fieldFunnelStage').value || 'TOFU',
@@ -2706,7 +2828,7 @@
         // =========================================================
         function exportToCSV() {
             const headers = [
-                'date', 'brand', 'title', 'planningNote', 'pillarTag', 'funnelStage', 'funnel', 'statusNote', 'platform', 'format',
+                'date', 'brand', 'project', 'title', 'planningNote', 'pillarTag', 'funnelStage', 'funnel', 'statusNote', 'platform', 'format',
                 'videoLength', 'pillar', 'objective', 'hookType', 'views', 'reach', 'likes', 'saves',
                 'shares', 'reposts', 'hookRate', 'ctaClicks', 'prodDuration',
                 'revisionCount', 'revisionReason', 'benchmark'
