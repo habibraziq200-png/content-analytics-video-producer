@@ -440,8 +440,6 @@
                                 <th class="py-3.5 px-4 text-right">Views</th>
                                 <th class="py-3.5 px-4 text-right">Reach</th>
                                 <th class="py-3.5 px-4 text-right">Engagement</th>
-                                <th class="py-3.5 px-4 text-right">Watch Time</th>
-                                <th class="py-3.5 px-4 text-right">Retention</th>
                                 <th class="py-3.5 px-4 text-right">3s Hook</th>
                                 <th class="py-3.5 px-4 text-right">CTA Toko</th>
                                 <th class="py-3.5 px-4 text-center">Revisi</th>
@@ -593,13 +591,13 @@
 
                 <div class="bg-[#151c2c]/95 border border-slate-800 rounded-2xl p-5 shadow-md">
                     <div class="flex items-center justify-between">
-                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Watch Time & Retention</span>
+                        <span class="text-xs font-semibold uppercase tracking-wider text-slate-400">Avg. 3s Hook Rate</span>
                         <span class="p-2 rounded-xl bg-emerald-500/15 text-emerald-400">
-                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                         </span>
                     </div>
                     <p id="kpiAvgHookRate" class="text-2xl sm:text-3xl font-extrabold text-white mt-3">0%</p>
-                    <p id="kpiWatchTimeLabel" class="text-xs text-emerald-400 mt-1">Watch Time: 0 dtk &bull; Hook: 0%</p>
+                    <p id="kpiWatchTimeLabel" class="text-xs text-emerald-400 mt-1">Avg. Durasi Video: 0 dtk</p>
                 </div>
 
                 <div class="bg-[#151c2c]/95 border border-slate-800 rounded-2xl p-5 shadow-md">
@@ -660,7 +658,6 @@
                             <option value="er">Engagement Rate (%)</option>
                             <option value="views">Views</option>
                             <option value="reach">Reach</option>
-                            <option value="retention">Retention (%)</option>
                             <option value="hookRate">3s Hook Rate (%)</option>
                             <option value="ctaClicks">CTA ke Toko</option>
                         </select>
@@ -960,14 +957,6 @@
                             <input type="number" id="fieldReposts" min="0" placeholder="0" class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Avg. Watch Time (dtk)</label>
-                            <input type="number" id="fieldDuration" min="0" step="0.1" placeholder="15" class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
-                        </div>
-                        <div>
-                            <label class="block text-xs font-semibold text-slate-300 mb-1">Retention Rate (%)</label>
-                            <input type="number" id="fieldRetention" min="0" max="100" step="0.1" placeholder="35" class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
-                        </div>
-                        <div>
                             <label class="block text-xs font-semibold text-slate-300 mb-1">3s Hook Rate (%)</label>
                             <input type="number" id="fieldHookRate" min="0" max="100" step="0.1" placeholder="30" class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
                         </div>
@@ -979,7 +968,7 @@
                             <label class="block text-xs font-semibold text-rose-300 mb-1">Jumlah Revisi (Kali)</label>
                             <input type="number" id="fieldRevisionCount" min="0" placeholder="0" class="w-full px-3 py-2 bg-[#0b0f19] border border-rose-500/40 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-rose-500">
                         </div>
-                        <div>
+                        <div class="col-span-2 sm:col-span-3">
                             <label class="block text-xs font-semibold text-rose-300 mb-1">Penyebab Revisi / Alasan Delay</label>
                             <input type="text" id="fieldRevisionReason" placeholder="Contoh: Revisi teks hook / audio..." class="w-full px-3 py-2 bg-[#0b0f19] border border-rose-500/40 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-rose-500">
                         </div>
@@ -1120,8 +1109,6 @@
                 saves: 3,
                 shares: 2,
                 reposts: 0,
-                duration: 50.0,
-                retention: 31.0,
                 hookRate: 31.0,
                 ctaClicks: 0,
                 revisionCount: 0,
@@ -1149,8 +1136,6 @@
                 saves: 1,
                 shares: 0,
                 reposts: 0,
-                duration: 22.0,
-                retention: 27.0,
                 hookRate: 27.0,
                 ctaClicks: 0,
                 revisionCount: 0,
@@ -1178,8 +1163,6 @@
                 saves: 7,
                 shares: 5,
                 reposts: 0,
-                duration: 22.0,
-                retention: 38.0,
                 hookRate: 38.0,
                 ctaClicks: 0,
                 revisionCount: 0,
@@ -1187,13 +1170,6 @@
                 benchmark: '-'
             }
         ];
-
-        let records = [];
-        let filteredRecords = [];
-        let activeTab = 'database';
-        let isViewOnlyMode = false;
-        let isSharedLinkLocked = false;
-        let pendingConfirmCallback = null;
 
         let sopMeta = {
             monthlyTarget: 24,
@@ -1204,13 +1180,20 @@
             evalRecommendation: ''
         };
 
+        let records = [];
+        let filteredRecords = [];
+        let activeTab = 'database';
+        let isViewOnlyMode = false;
+        let isSharedLinkLocked = false;
+        let pendingConfirmCallback = null;
+
         const PLATFORM_COLORS = {
             'Instagram Reels': '#ec4899',
-            'TikTok': '#22d3ee',
-            'YouTube Shorts': '#f43f5e',
-            'Instagram Carousel': '#a855f7'
+            'TikTok': '#06b6d4',
+            'YouTube Shorts': '#ef4444',
+            'Instagram Carousel': '#f59e0b'
         };
-        let visiblePlatforms = {
+        const visiblePlatforms = {
             'Instagram Reels': true,
             'TikTok': true,
             'YouTube Shorts': true,
@@ -1218,10 +1201,11 @@
         };
 
         // =========================================================
-        // 1. UTILITAS & PENYIMPANAN
+        // 1. UTILITAS & PENYIMPANAN DATA
         // =========================================================
         function escapeHtml(str) {
-            return String(str ?? '')
+            if (str === null || str === undefined) return '';
+            return String(str)
                 .replace(/&/g, '&amp;')
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
@@ -1236,22 +1220,8 @@
         function calculateER(rec) {
             const views = Number(rec.views) || 0;
             if (views <= 0) return 0;
-            const totalInter = (Number(rec.likes) || 0) + (Number(rec.saves) || 0) + (Number(rec.shares) || 0) + (Number(rec.reposts) || 0);
-            return (totalInter / views) * 100;
-        }
-
-        function showToast(msg, type = 'info') {
-            const toast = document.getElementById('toastNotification');
-            if (!toast) return;
-            toast.textContent = msg;
-            toast.className = `fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold shadow-2xl no-print transition ${
-                type === 'error'
-                    ? 'bg-rose-950 border border-rose-500/50 text-rose-100'
-                    : 'bg-slate-900 border border-indigo-500/40 text-white'
-            }`;
-            toast.classList.remove('hidden');
-            clearTimeout(toast._timer);
-            toast._timer = setTimeout(() => toast.classList.add('hidden'), 3200);
+            const interactions = (Number(rec.likes) || 0) + (Number(rec.saves) || 0) + (Number(rec.shares) || 0) + (Number(rec.reposts) || 0);
+            return (interactions / views) * 100;
         }
 
         function updateSaveIndicator(text) {
@@ -1259,6 +1229,19 @@
             if (el) {
                 el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span> ${escapeHtml(text)}`;
             }
+        }
+
+        function showToast(message, type) {
+            const toast = document.getElementById('toastNotification');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.className = 'fixed bottom-5 right-5 z-50 px-4 py-3 rounded-2xl text-xs sm:text-sm font-semibold text-white shadow-2xl no-print ' +
+                (type === 'error' ? 'bg-rose-950 border border-rose-500/50' : 'bg-slate-900 border border-indigo-500/50');
+            toast.classList.remove('hidden');
+            clearTimeout(window._toastTimer);
+            window._toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 3200);
         }
 
         function saveToStorage() {
@@ -1289,13 +1272,12 @@
                         return;
                     }
                 }
-            } catch (e) {}
+            } catch (e) {
+                // Abaikan jika sandbox memblokir localStorage
+            }
             records = JSON.parse(JSON.stringify(SAMPLE_RECORDS));
         }
 
-        // =========================================================
-        // 2. CREATIVE EVALUATION & EXPORT PDF NETRAL TERANG
-        // =========================================================
         function saveMonthlyTarget() {
             if (isViewOnlyMode) return;
             const val = Number(document.getElementById('monthlyTargetInput')?.value) || 1;
@@ -1320,10 +1302,7 @@
 
         function populateCreativeEvaluationFields() {
             const targetEl = document.getElementById('monthlyTargetInput');
-            if (targetEl) {
-                targetEl.value = sopMeta.monthlyTarget || 24;
-                targetEl.readOnly = isViewOnlyMode;
-            }
+            if (targetEl) targetEl.value = sopMeta.monthlyTarget || 24;
             const fields = [
                 ['evalHookInput', sopMeta.evalHook],
                 ['evalVisualInput', sopMeta.evalVisual],
@@ -1338,21 +1317,12 @@
                     el.readOnly = isViewOnlyMode;
                 }
             });
+            if (targetEl) targetEl.readOnly = isViewOnlyMode;
         }
 
-        function prepareForPrint() {
-            renderProductionTab();
-            renderAnalyticsDashboard();
-            populateCreativeEvaluationFields();
-            populateCompareSelects();
-            renderHeadToHeadComparison();
-            generateManagerReport();
-            buildExecutivePrintHTML();
-        }
-
-        /**
-         * Membangun grafik vektor SVG berlatar putih/netral untuk Export PDF.
-         */
+        // =========================================================
+        // 2. EXPORT PDF EKSEKUTIF (NETRAL TERANG + GRAFIK VISUAL)
+        // =========================================================
         function buildExecutivePrintChartsHTML() {
             if (records.length === 0) return '';
 
@@ -1361,36 +1331,25 @@
                 er: 'Engagement Rate (%)',
                 views: 'Total Views',
                 reach: 'Total Reach',
-                retention: 'Retention Rate (%)',
                 hookRate: '3s Hook Rate (%)',
                 ctaClicks: 'CTA ke Toko'
             };
             const activeMetricLabel = metricLabels[metric] || 'Engagement Rate (%)';
 
-            const printPalette = {
+            const dateSet = Array.from(new Set(records.map((r) => r.date).filter(Boolean))).sort();
+            const platforms = ['Instagram Reels', 'TikTok', 'YouTube Shorts', 'Instagram Carousel'];
+            const printColors = {
                 'Instagram Reels': '#db2777',
-                'TikTok': '#0891b2',
-                'YouTube Shorts': '#e11d48',
-                'Instagram Carousel': '#7c3aed'
+                'TikTok': '#0284c7',
+                'YouTube Shorts': '#dc2626',
+                'Instagram Carousel': '#d97706'
             };
-            const fallbackColors = ['#4f46e5', '#059669', '#d97706', '#0284c7'];
 
-            const allPlatforms = [...new Set([
-                ...Object.keys(printPalette),
-                ...records.map((r) => r.platform).filter(Boolean)
-            ])];
-
-            const platformColorMap = {};
-            allPlatforms.forEach((plat, idx) => {
-                platformColorMap[plat] = printPalette[plat] || fallbackColors[idx % fallbackColors.length];
-            });
-
-            const dateSet = [...new Set(records.map((r) => r.date).filter(Boolean))].sort();
-            const width = 540;
-            const height = 200;
-            const padLeft = 46;
-            const padRight = 22;
-            const padTop = 22;
+            const width = 560;
+            const height = 205;
+            const padLeft = 48;
+            const padRight = 24;
+            const padTop = 24;
             const padBottom = 30;
             const chartW = width - padLeft - padRight;
             const chartH = height - padTop - padBottom;
@@ -1399,8 +1358,7 @@
             const seriesData = {};
             const activeLegendPlatforms = [];
 
-            allPlatforms.forEach((plat) => {
-                if (visiblePlatforms[plat] === false) return;
+            platforms.forEach((plat) => {
                 let hasAnyPoint = false;
                 seriesData[plat] = dateSet.map((d) => {
                     const items = records.filter((r) => r.date === d && r.platform === plat);
@@ -1411,8 +1369,6 @@
                         val = items.reduce((s, r) => s + (Number(r.views) || 0), 0);
                     } else if (metric === 'reach') {
                         val = items.reduce((s, r) => s + (Number(r.reach) || Number(r.views) || 0), 0);
-                    } else if (metric === 'retention') {
-                        val = items.reduce((s, r) => s + (Number(r.retention) || 0), 0) / items.length;
                     } else if (metric === 'ctaClicks') {
                         val = items.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
                     } else if (metric === 'hookRate') {
@@ -1437,7 +1393,7 @@
                 const ratio = i / ticks;
                 const y = padTop + chartH - ratio * chartH;
                 const val = yMax * ratio;
-                const label = (metric === 'er' || metric === 'hookRate' || metric === 'retention')
+                const label = (metric === 'er' || metric === 'hookRate')
                     ? `${val.toFixed(1)}%`
                     : formatNumber(Math.round(val));
                 svgBody += `<line x1="${padLeft}" y1="${y}" x2="${padLeft + chartW}" y2="${y}" stroke="#e2e8f0" stroke-width="1" />`;
@@ -1449,14 +1405,14 @@
                 const x = dateSet.length > 1 ? padLeft + idx * xStep : padLeft + chartW / 2;
                 const parts = d.split('-');
                 const shortLabel = parts.length === 3 ? `${parts[2]}/${parts[1]}` : d;
-                svgBody += `<text x="${x}" y="${padTop + chartH + 18}" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="600">${shortLabel}</text>`;
+                svgBody += `<line x1="${x}" y1="${padTop}" x2="${x}" y2="${padTop + chartH}" stroke="#f1f5f9" stroke-width="1" />`;
+                svgBody += `<text x="${x}" y="${padTop + chartH + 17}" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="600">${shortLabel}</text>`;
             });
 
-            activeLegendPlatforms.forEach((plat) => {
-                const color = platformColorMap[plat];
-                const vals = seriesData[plat] || [];
+            platforms.forEach((plat) => {
+                const color = printColors[plat] || '#4f46e5';
+                const vals = seriesData[plat];
                 const points = [];
-
                 vals.forEach((v, idx) => {
                     if (v === null) return;
                     const x = dateSet.length > 1 ? padLeft + idx * xStep : padLeft + chartW / 2;
@@ -1470,7 +1426,7 @@
                 }
 
                 points.forEach((p) => {
-                    const valLabel = (metric === 'er' || metric === 'hookRate' || metric === 'retention')
+                    const valLabel = (metric === 'er' || metric === 'hookRate')
                         ? `${p.val.toFixed(1)}%`
                         : formatNumber(Math.round(p.val));
                     svgBody += `<circle cx="${p.x}" cy="${p.y}" r="4" fill="${color}" stroke="#ffffff" stroke-width="1.5" />`;
@@ -1478,29 +1434,29 @@
                 });
             });
 
-            const legendHtml = activeLegendPlatforms.map((plat) => `
-                <span style="display:inline-flex; align-items:center; gap:4px; font-size:7pt; font-weight:700; color:#1e293b; margin-right:8px;">
-                    <span style="display:inline-block; width:8px; height:8px; border-radius:9999px; background:${platformColorMap[plat]};"></span>
-                    ${escapeHtml(plat)}
-                </span>
-            `).join('');
+            const legendHtml = (activeLegendPlatforms.length > 0 ? activeLegendPlatforms : platforms).map((plat) => {
+                const color = printColors[plat] || '#4f46e5';
+                return `<span style="display:inline-flex; align-items:center; gap:4px; margin-right:10px; font-size:7pt; font-weight:700; color:#334155;">
+                    <span style="display:inline-block; width:8px; height:8px; border-radius:999px; background:${color};"></span>${escapeHtml(plat)}
+                </span>`;
+            }).join('');
 
-            const totalAllViews = records.reduce((s, r) => s + (Number(r.views) || 0), 0) || 1;
-            const brandList = [...new Set(['Azuraya', 'SADU', ...records.map((r) => r.brand).filter(Boolean)])];
-            const brandBarsHtml = brandList.map((b, idx) => {
-                const items = records.filter((r) => (r.brand || '').toLowerCase() === b.toLowerCase());
+            const brandNames = Array.from(new Set(records.map((r) => r.brand).filter(Boolean)));
+            const totalAllViews = records.reduce((s, r) => s + (Number(r.views) || 0), 0);
+            const brandBarsHtml = brandNames.map((b, idx) => {
+                const items = records.filter((r) => r.brand === b);
                 const views = items.reduce((s, r) => s + (Number(r.views) || 0), 0);
                 const cta = items.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
-                const pct = Math.round((views / totalAllViews) * 100);
-                const barFill = idx === 0 ? '#0284c7' : (idx === 1 ? '#d97706' : '#4f46e5');
+                const share = totalAllViews > 0 ? Math.round((views / totalAllViews) * 100) : 0;
+                const barColor = idx === 0 ? '#0284c7' : '#d97706';
                 return `
-                    <div style="margin-bottom:6px;">
-                        <div style="display:flex; justify-content:space-between; font-size:7.2pt; margin-bottom:2px; color:#1e293b;">
-                            <strong>${escapeHtml(b)} (${items.length} konten)</strong>
-                            <span>${formatNumber(views)} views (${pct}%) &bull; ${formatNumber(cta)} CTA</span>
+                    <div style="margin-bottom:7px;">
+                        <div style="display:flex; justify-content:space-between; font-size:7.2pt; margin-bottom:2px;">
+                            <span><strong>${escapeHtml(b)}</strong> (${items.length} konten &bull; CTA: ${cta})</span>
+                            <span><strong>${formatNumber(views)}</strong> views (${share}%)</span>
                         </div>
-                        <div style="width:100%; height:7px; background:#e2e8f0; border-radius:9999px; overflow:hidden;">
-                            <div style="width:${pct}%; height:100%; background:${barFill}; border-radius:9999px;"></div>
+                        <div style="width:100%; height:7px; background:#e2e8f0; border-radius:99px; overflow:hidden;">
+                            <div style="width:${Math.max(4, share)}%; height:100%; background:${barColor}; border-radius:99px;"></div>
                         </div>
                     </div>
                 `;
@@ -1508,75 +1464,65 @@
 
             const pillarMap = {};
             records.forEach((r) => {
-                const key = r.pillarTag || r.pillar || 'Lainnya';
-                if (!pillarMap[key]) pillarMap[key] = { count: 0, views: 0 };
-                pillarMap[key].count += 1;
+                const key = r.pillarTag || r.pillar || 'Umum';
+                if (!pillarMap[key]) pillarMap[key] = { views: 0, count: 0 };
                 pillarMap[key].views += Number(r.views) || 0;
+                pillarMap[key].count += 1;
             });
-            const rankedPillars = Object.entries(pillarMap)
-                .map(([name, st]) => ({ name, count: st.count, avgViews: Math.round(st.views / st.count) }))
-                .sort((a, b) => b.avgViews - a.avgViews)
+            const pillarEntries = Object.entries(pillarMap)
+                .map(([name, st]) => ({ name, avg: st.count > 0 ? st.views / st.count : 0, count: st.count }))
+                .sort((a, b) => b.avg - a.avg)
                 .slice(0, 4);
-            const maxPillarAvg = rankedPillars[0]?.avgViews || 1;
+            const maxPillarAvg = pillarEntries.length > 0 ? Math.max(...pillarEntries.map((p) => p.avg), 1) : 1;
 
-            const pillarBarsHtml = rankedPillars.map((p) => {
-                const pct = Math.max(8, Math.round((p.avgViews / maxPillarAvg) * 100));
+            const pillarBarsHtml = pillarEntries.map((p) => {
+                const pct = Math.min(100, (p.avg / maxPillarAvg) * 100);
                 return `
-                    <div style="margin-bottom:5px;">
-                        <div style="display:flex; justify-content:space-between; font-size:7pt; margin-bottom:2px; color:#1e293b;">
-                            <span><strong>${escapeHtml(p.name)}</strong> (${p.count})</span>
-                            <span style="color:#4338ca; font-weight:700;">Avg. ${formatNumber(p.avgViews)} views</span>
+                    <div style="margin-bottom:6px;">
+                        <div style="display:flex; justify-content:space-between; font-size:7pt; margin-bottom:2px;">
+                            <span><strong>${escapeHtml(p.name)}</strong> (${p.count}x)</span>
+                            <span>Avg: <strong>${formatNumber(Math.round(p.avg))}</strong> views</span>
                         </div>
-                        <div style="width:100%; height:6px; background:#e2e8f0; border-radius:9999px; overflow:hidden;">
-                            <div style="width:${pct}%; height:100%; background:#4f46e5; border-radius:9999px;"></div>
+                        <div style="width:100%; height:6px; background:#e2e8f0; border-radius:99px; overflow:hidden;">
+                            <div style="width:${Math.max(5, pct)}%; height:100%; background:#4f46e5; border-radius:99px;"></div>
                         </div>
                     </div>
                 `;
             }).join('');
 
             return `
-                <div class="print-section-title print-avoid-break">Grafik Performa Trend, Perbandingan Brand &amp; Content Pillar</div>
+                <div class="print-section-title">Grafik Performa Trend, Perbandingan Brand &amp; Content Pillar</div>
                 <div class="print-chart-grid print-avoid-break">
                     <div class="print-box">
-                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px; margin-bottom:4px;">
-                            <div style="font-size:8pt; font-weight:800; color:#0f172a;">Tren Harian per Platform (${escapeHtml(activeMetricLabel)})</div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px; flex-wrap:wrap; gap:4px;">
+                            <div style="font-size:7.6pt; font-weight:800; color:#0f172a;">Tren Harian per Platform (${escapeHtml(activeMetricLabel)})</div>
                             <div>${legendHtml}</div>
                         </div>
-                        <svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">
-                            ${svgBody}
-                        </svg>
+                        <svg viewBox="0 0 ${width} ${height}" xmlns="http://www.w3.org/2000/svg">${svgBody}</svg>
                     </div>
-                    <div class="print-box" style="display:flex; flex-direction:column; justify-content:space-between;">
-                        <div>
-                            <div style="font-size:8pt; font-weight:800; color:#0f172a; margin-bottom:6px; border-bottom:1px solid #e2e8f0; padding-bottom:3px;">Distribusi Performa per Brand</div>
-                            ${brandBarsHtml}
+                    <div style="display:flex; flex-direction:column; gap:8px;">
+                        <div class="print-box" style="flex:1;">
+                            <div style="font-size:7.6pt; font-weight:800; color:#0f172a; margin-bottom:6px;">Distribusi Performa per Brand</div>
+                            ${brandBarsHtml || '<div style="font-size:7pt; color:#64748b;">Belum ada data brand.</div>'}
                         </div>
-                        <div style="margin-top:8px;">
-                            <div style="font-size:8pt; font-weight:800; color:#0f172a; margin-bottom:6px; border-bottom:1px solid #e2e8f0; padding-bottom:3px;">Ranking Content Pillar (Avg. Views)</div>
-                            ${pillarBarsHtml}
+                        <div class="print-box" style="flex:1;">
+                            <div style="font-size:7.6pt; font-weight:800; color:#0f172a; margin-bottom:6px;">Ranking Content Pillar (Avg. Views)</div>
+                            ${pillarBarsHtml || '<div style="font-size:7pt; color:#64748b;">Belum ada data pillar.</div>'}
                         </div>
                     </div>
                 </div>
             `;
         }
 
-        /**
-         * Membangun lembar Export PDF berlatar belakang netral putih/abu-abu terang
-         * dengan struktur tabel 8 kolom yang rapi dan bebas tabrakan teks.
-         */
-        function buildExecutivePrintHTML() {
+        function buildExecutivePrintDocument() {
             const container = document.getElementById('printExecutiveReport');
             if (!container) return;
 
-            const todayStr = new Date().toLocaleDateString('id-ID', {
-                day: '2-digit',
-                month: 'long',
-                year: 'numeric'
-            });
-
-            const targetCount = Number(sopMeta.monthlyTarget) || 24;
+            const todayStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
+            const target = Number(sopMeta.monthlyTarget) || 24;
             const finalCount = records.filter((r) => r.funnel === 'Final').length;
-            const completionPct = Math.min(100, (finalCount / targetCount) * 100).toFixed(1);
+            const compPct = target > 0 ? Math.min(100, (finalCount / target) * 100) : 0;
+
             const totalViews = records.reduce((s, r) => s + (Number(r.views) || 0), 0);
             const totalReach = records.reduce((s, r) => s + (Number(r.reach) || Number(r.views) || 0), 0);
             const totalCta = records.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
@@ -1584,7 +1530,6 @@
             const totalInter = records.reduce((s, r) => s + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0), 0);
             const avgER = totalViews > 0 ? (totalInter / totalViews) * 100 : 0;
             const avgHook = records.length > 0 ? records.reduce((s, r) => s + (Number(r.hookRate) || 0), 0) / records.length : 0;
-            const avgRetention = records.length > 0 ? records.reduce((s, r) => s + (Number(r.retention) || 0), 0) / records.length : 0;
 
             // Tabel 8 kolom proporsional agar setiap angka dan teks berada di baris tersendiri tanpa saling menabrak
             const tableRowsHtml = records.length === 0
@@ -1593,14 +1538,11 @@
                     const er = calculateER(rec).toFixed(2);
                     const totalEng = (Number(rec.likes) || 0) + (Number(rec.saves) || 0) + (Number(rec.shares) || 0) + (Number(rec.reposts) || 0);
                     const revCount = Number(rec.revisionCount) || 0;
-                    const pillarTagText = rec.pillarTag || rec.pillar || 'Informative';
-                    const funnelStageText = rec.funnelStage || 'TOFU';
-                    const videoLen = Number(rec.videoLength) || 0;
-                    const revNote = (rec.revisionReason && rec.revisionReason !== '-')
-                        ? `<div style="margin-top:2px; color:#991b1b; font-size:6.8pt;">Ket: ${escapeHtml(rec.revisionReason)}</div>`
+                    const noteHtml = rec.benchmark && rec.benchmark !== '-'
+                        ? `<div style="margin-top:3px; color:#475569; font-style:italic;">Catatan: ${escapeHtml(rec.benchmark)}</div>`
                         : '';
-                    const customNote = (rec.benchmark && rec.benchmark !== '-')
-                        ? `<div style="margin-top:2px; color:#475569; font-size:6.8pt;">Catatan: ${escapeHtml(rec.benchmark)}</div>`
+                    const revReasonHtml = revCount > 0 && rec.revisionReason && rec.revisionReason !== '-'
+                        ? `<div style="margin-top:2px; color:#be123c; font-size:6.6pt;">Ket: ${escapeHtml(rec.revisionReason)}</div>`
                         : '';
 
                     return `
@@ -1610,28 +1552,31 @@
                                 <div style="margin-top:3px;"><span class="print-pill">${escapeHtml(rec.brand)}</span></div>
                             </td>
                             <td>
-                                <div style="font-weight:700; color:#0f172a;">${escapeHtml(rec.title)}</div>
-                                <div style="margin-top:2px; color:#334155; font-size:7pt;"><strong>Hook:</strong> ${escapeHtml(rec.hookType || '-')}</div>
-                                ${customNote}
+                                <div style="font-weight:700; color:#0f172a; margin-bottom:2px;">${escapeHtml(rec.title)}</div>
+                                <div style="color:#475569;"><strong>Hook:</strong> ${escapeHtml(rec.hookType || '-')}</div>
+                                ${noteHtml}
                             </td>
                             <td>
-                                <div><span class="print-pill">${escapeHtml(pillarTagText)}</span><span class="print-pill">${escapeHtml(funnelStageText)}</span></div>
-                                <div style="margin-top:2px; font-weight:600; color:#0f172a;">${escapeHtml(rec.pillar || '-')}</div>
-                                <div style="color:#475569; font-size:6.8pt;">${escapeHtml(rec.objective || '-')}</div>
+                                <div>
+                                    <span class="print-pill">${escapeHtml(rec.pillarTag || rec.pillar || '-')}</span>
+                                    <span class="print-pill">${escapeHtml(rec.funnelStage || 'TOFU')}</span>
+                                </div>
+                                <div style="margin-top:2px; font-weight:600; color:#1e293b;">${escapeHtml(rec.pillar)}</div>
+                                <div style="color:#64748b; font-size:6.6pt;">${escapeHtml(rec.objective || '-')}</div>
                             </td>
                             <td>
                                 <div style="font-weight:700; color:#0f172a;">${escapeHtml(rec.platform)}</div>
-                                <div style="color:#475569; font-size:7pt;">${escapeHtml(rec.format || 'Short Video (9:16)')}</div>
-                                <div style="margin-top:2px; font-weight:600; color:#334155;">Durasi: ${videoLen} dtk</div>
+                                <div style="color:#475569;">${escapeHtml(rec.format || '-')}</div>
+                                <div style="color:#334155; font-weight:600; margin-top:2px;">Durasi: ${Number(rec.videoLength || 0)} dtk</div>
                             </td>
                             <td>
                                 <div><span class="print-pill">${escapeHtml(rec.funnel)}</span></div>
-                                <div style="margin-top:2px; color:#1e293b;">Revisi: <strong>${revCount}x</strong></div>
-                                ${revNote}
+                                <div style="margin-top:2px;">Revisi: <strong>${revCount}x</strong></div>
+                                ${revReasonHtml}
                             </td>
                             <td style="text-align:right;">
-                                <div style="color:#0f172a;"><strong>${formatNumber(rec.views)}</strong> views</div>
-                                <div style="color:#475569; font-size:7pt;">Reach: ${formatNumber(rec.reach || rec.views)}</div>
+                                <div style="font-weight:700; color:#0f172a;">${formatNumber(rec.views)}</div>
+                                <div style="color:#64748b; font-size:6.6pt;">Reach: ${formatNumber(rec.reach || rec.views)}</div>
                             </td>
                             <td style="text-align:right;">
                                 <div style="color:#0f172a;"><strong>${formatNumber(totalEng)}</strong> eng</div>
@@ -1639,53 +1584,42 @@
                                 <div style="color:#64748b; font-size:6.5pt;">L:${rec.likes || 0} Sv:${rec.saves || 0} Sh:${rec.shares || 0}</div>
                             </td>
                             <td style="text-align:right;">
-                                <div>Watch: <strong>${Number(rec.duration || 0).toFixed(1)}s</strong></div>
-                                <div>Retensi: <strong>${Number(rec.retention || 0).toFixed(1)}%</strong></div>
                                 <div>3s Hook: <strong>${Number(rec.hookRate || 0).toFixed(1)}%</strong></div>
-                                <div style="color:#334155; font-weight:700;">CTA: ${formatNumber(rec.ctaClicks)}</div>
+                                <div style="color:#334155; font-weight:700; margin-top:2px;">CTA: ${formatNumber(rec.ctaClicks)}</div>
                             </td>
                         </tr>
                     `;
                 }).join('');
 
-            // Status Produksi Ringkas
-            const statuses = ['Planning', 'Shooting', 'Editing', 'Revisi', 'Final', 'Pending', 'Delayed'];
-            const statusSummaryHtml = statuses.map((st) => {
-                const cnt = records.filter((r) => r.funnel === st).length;
-                return `<span class="print-pill" style="padding:3px 8px; font-size:7.2pt;">${st}: <strong>${cnt}</strong></span>`;
-            }).join('');
+            const byViewsDesc = [...records].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
+            const top3 = byViewsDesc.slice(0, 3);
+            const bottom3 = [...byViewsDesc].reverse().slice(0, 3);
 
-            // Best & Low Performing Content (Top 3 & Bottom 3)
-            const sortedByViews = [...records].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
-            const top3 = sortedByViews.slice(0, 3);
-            const bottom3 = [...sortedByViews].reverse().slice(0, 3);
-
-            const bestLowHtml = records.length === 0 ? '' : `
-                <div class="print-section-title print-avoid-break">Best &amp; Low Performing Content (Weekly)</div>
+            const bestLowHtml = records.length > 0 ? `
+                <div class="print-section-title">Best &amp; Low Performing Content (Weekly Review)</div>
                 <div class="print-two-col print-avoid-break">
                     <div class="print-box">
-                        <div style="font-weight:800; color:#047857; margin-bottom:5px; font-size:8.2pt;">TOP 3 BEST PERFORMING CONTENT</div>
+                        <div style="font-weight:800; color:#047857; margin-bottom:5px; font-size:8pt;">TOP BEST PERFORMING CONTENT</div>
                         ${top3.map((r, i) => `
-                            <div style="padding:4px 0; border-bottom:1px dashed #e2e8f0; font-size:7.4pt;">
-                                <strong style="color:#0f172a;">#${i + 1} [${escapeHtml(r.brand)}] ${escapeHtml(r.title)}</strong>
-                                <div style="color:#475569;">${escapeHtml(r.platform)} &bull; ${formatNumber(r.views)} views &bull; ER ${calculateER(r).toFixed(2)}% &bull; Hook ${Number(r.hookRate).toFixed(1)}%</div>
+                            <div style="padding:3px 0; border-bottom:1px dashed #cbd5e1; font-size:7.3pt;">
+                                <strong>#${i + 1} [${escapeHtml(r.brand)}] ${escapeHtml(r.title)}</strong><br/>
+                                <span style="color:#475569;">${escapeHtml(r.platform)} &bull; ${formatNumber(r.views)} views &bull; ER ${calculateER(r).toFixed(2)}% &bull; Hook ${Number(r.hookRate).toFixed(1)}%</span>
                             </div>
                         `).join('')}
                     </div>
                     <div class="print-box">
-                        <div style="font-weight:800; color:#be123c; margin-bottom:5px; font-size:8.2pt;">TOP 3 LOW PERFORMING CONTENT (EVALUASI)</div>
+                        <div style="font-weight:800; color:#be123c; margin-bottom:5px; font-size:8pt;">LOW PERFORMING CONTENT (EVALUASI)</div>
                         ${bottom3.map((r, i) => `
-                            <div style="padding:4px 0; border-bottom:1px dashed #e2e8f0; font-size:7.4pt;">
-                                <strong style="color:#0f172a;">#${i + 1} [${escapeHtml(r.brand)}] ${escapeHtml(r.title)}</strong>
-                                <div style="color:#475569;">${escapeHtml(r.platform)} &bull; ${formatNumber(r.views)} views &bull; ER ${calculateER(r).toFixed(2)}% &bull; Hook ${Number(r.hookRate).toFixed(1)}%</div>
+                            <div style="padding:3px 0; border-bottom:1px dashed #cbd5e1; font-size:7.3pt;">
+                                <strong>#${i + 1} [${escapeHtml(r.brand)}] ${escapeHtml(r.title)}</strong><br/>
+                                <span style="color:#475569;">${escapeHtml(r.platform)} &bull; ${formatNumber(r.views)} views &bull; ER ${calculateER(r).toFixed(2)}% &bull; Hook ${Number(r.hookRate).toFixed(1)}%</span>
                             </div>
                         `).join('')}
                     </div>
                 </div>
-            `;
+            ` : '';
 
-            // Creative Evaluation (Hanya tampilkan poin yang diisi user)
-            const evalEntries = [
+            const evalItems = [
                 { label: 'Evaluasi Hook (3 Detik Pertama)', val: (sopMeta.evalHook || '').trim() },
                 { label: 'Evaluasi Visual & Editing', val: (sopMeta.evalVisual || '').trim() },
                 { label: 'Evaluasi Storytelling & Alur', val: (sopMeta.evalStory || '').trim() },
@@ -1693,54 +1627,59 @@
                 { label: 'Rangkuman & Rekomendasi Pergerakan Selanjutnya', val: (sopMeta.evalRecommendation || '').trim() }
             ].filter((item) => item.val.length > 0);
 
-            const creativeEvalHtml = evalEntries.length === 0 ? '' : `
-                <div class="print-section-title print-avoid-break">Creative Evaluation &amp; Rekomendasi (Monthly)</div>
+            const creativeEvalHtml = evalItems.length > 0 ? `
+                <div class="print-section-title">Creative Evaluation &amp; Rekomendasi Strategi</div>
                 <div class="print-box print-avoid-break" style="margin-bottom:12px;">
-                    ${evalEntries.map((item) => `
-                        <div style="margin-bottom:6px; font-size:7.8pt;">
-                            <div style="font-weight:700; color:#0f172a;">${escapeHtml(item.label)}:</div>
-                            <div style="color:#334155; white-space:pre-wrap;">${escapeHtml(item.val)}</div>
+                    ${evalItems.map((it) => `
+                        <div style="margin-bottom:6px; font-size:7.6pt;">
+                            <div style="font-weight:700; color:#0f172a;">${escapeHtml(it.label)}:</div>
+                            <div style="color:#334155; white-space:pre-line;">${escapeHtml(it.val)}</div>
                         </div>
                     `).join('')}
                 </div>
-            `;
-
-            // Ringkasan Laporan Manajer
-            const managerReportText = document.getElementById('managerReportOutput')?.value || '';
-            const managerSummaryHtml = managerReportText ? `
-                <div class="print-section-title print-avoid-break">Ringkasan Laporan Manajer</div>
-                <div class="print-box print-avoid-break" style="font-family:monospace; font-size:7.4pt; color:#1e293b; background:#f8fafc !important; white-space:pre-wrap; line-height:1.45;">${escapeHtml(managerReportText)}</div>
             ` : '';
+
+            const reportText = document.getElementById('managerReportOutput')?.value || '';
+            const managerSummaryHtml = reportText ? `
+                <div class="print-section-title">Ringkasan Laporan Manajer</div>
+                <div class="print-box print-avoid-break" style="font-family:monospace; font-size:7pt; white-space:pre-wrap; line-height:1.45; color:#1e293b; background:#f8fafc !important;">${escapeHtml(reportText)}</div>
+            ` : '';
+
+            const statuses = ['Planning', 'Shooting', 'Editing', 'Revisi', 'Final', 'Pending', 'Delayed'];
+            const statusSummaryHtml = statuses.map((st) => {
+                const cnt = records.filter((r) => r.funnel === st).length;
+                return `<span class="print-pill">${st}: <strong>${cnt}</strong></span>`;
+            }).join(' ');
 
             const chartsSectionHtml = buildExecutivePrintChartsHTML();
 
             container.innerHTML = `
-                <div class="print-header">
+                <div class="print-header print-avoid-break">
                     <div>
-                        <div style="font-size:13pt; font-weight:800; color:#0f172a;">Content Analytics &amp; Producer Tracker — Azuraya &amp; SADU</div>
-                        <div style="font-size:8pt; color:#475569; margin-top:2px;">SOP Content Strategist &amp; Video Producer (Daily &bull; Weekly &bull; Monthly)</div>
+                        <div style="font-size:13pt; font-weight:800; color:#0f172a;">Content Analytics &amp; Producer Tracker</div>
+                        <div style="font-size:7.8pt; color:#475569; margin-top:2px;">Brand: <strong>Azuraya &amp; SADU</strong> &bull; SOP Content Strategist &amp; Video Producer</div>
                     </div>
-                    <div style="text-align:right; font-size:8pt; color:#334155;">
+                    <div style="text-align:right; font-size:7.5pt; color:#475569;">
                         <div>Tanggal Cetak: <strong>${escapeHtml(todayStr)}</strong></div>
-                        <div>Total Data: <strong>${records.length} Konten</strong></div>
+                        <div>Total Database: <strong>${records.length} Konten</strong></div>
                     </div>
                 </div>
 
                 <div class="print-kpi-grid print-avoid-break">
                     <div class="print-kpi-card">
-                        <div style="font-size:7pt; font-weight:700; color:#475569; text-transform:uppercase;">Produksi Final (Target)</div>
-                        <div style="font-size:11.5pt; font-weight:800; color:#0f172a; margin-top:2px;">${finalCount} / ${targetCount} Video</div>
-                        <div style="font-size:7pt; color:#047857; font-weight:600;">Completion: ${completionPct}%</div>
+                        <div style="font-size:7pt; font-weight:700; color:#475569; text-transform:uppercase;">Realisasi Produksi</div>
+                        <div style="font-size:11.5pt; font-weight:800; color:#0f172a; margin-top:2px;">${finalCount} / ${target} Video</div>
+                        <div style="font-size:7pt; color:#047857; font-weight:600;">Completion: ${compPct.toFixed(1)}%</div>
                     </div>
                     <div class="print-kpi-card">
                         <div style="font-size:7pt; font-weight:700; color:#475569; text-transform:uppercase;">Total Views &amp; Reach</div>
-                        <div style="font-size:11.5pt; font-weight:800; color:#0f172a; margin-top:2px;">${formatNumber(totalViews)}</div>
-                        <div style="font-size:7pt; color:#334155; font-weight:600;">Reach: ${formatNumber(totalReach)} akun</div>
+                        <div style="font-size:11.5pt; font-weight:800; color:#0f172a; margin-top:2px;">${formatNumber(totalViews)} Views</div>
+                        <div style="font-size:7pt; color:#334155;">Total Reach: ${formatNumber(totalReach)}</div>
                     </div>
                     <div class="print-kpi-card">
-                        <div style="font-size:7pt; font-weight:700; color:#475569; text-transform:uppercase;">Hook, Retensi &amp; ER</div>
+                        <div style="font-size:7pt; font-weight:700; color:#475569; text-transform:uppercase;">3s Hook &amp; Engagement</div>
                         <div style="font-size:11.5pt; font-weight:800; color:#0f172a; margin-top:2px;">ER ${avgER.toFixed(2)}%</div>
-                        <div style="font-size:7pt; color:#334155;">Hook: ${avgHook.toFixed(1)}% &bull; Retensi: ${avgRetention.toFixed(1)}%</div>
+                        <div style="font-size:7pt; color:#334155;">Avg. 3s Hook: ${avgHook.toFixed(1)}%</div>
                     </div>
                     <div class="print-kpi-card">
                         <div style="font-size:7pt; font-weight:700; color:#475569; text-transform:uppercase;">Konversi CTA &amp; Revisi</div>
@@ -1767,7 +1706,7 @@
                             <th style="width:11%;">Status &amp; Revisi</th>
                             <th style="width:9%; text-align:right;">Views &amp; Reach</th>
                             <th style="width:9%; text-align:right;">Engagement &amp; ER</th>
-                            <th style="width:10%; text-align:right;">Watch, Retensi &amp; CTA</th>
+                            <th style="width:10%; text-align:right;">3s Hook &amp; CTA</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -1782,17 +1721,16 @@
         }
 
         function exportToPDF() {
-            prepareForPrint();
-            showToast('Membuka dialog Export / Print PDF...');
+            generateManagerReport();
+            buildExecutivePrintDocument();
+            showToast('Membuka pratinjau cetak PDF (pilih Simpan sebagai PDF)...');
             setTimeout(() => {
                 window.print();
-            }, 150);
+            }, 250);
         }
 
-        window.addEventListener('beforeprint', prepareForPrint);
-
         // =========================================================
-        // 3. NAVIGASI TAB
+        // 3. NAVIGASI TAB & MODE PELIHAT (VIEW-ONLY)
         // =========================================================
         function switchTab(tabName) {
             activeTab = tabName;
@@ -1824,76 +1762,79 @@
             }
         }
 
+        function setViewOnlyMode(enabled, lockAsShared) {
+            if (lockAsShared) {
+                isSharedLinkLocked = true;
+            }
+            if (isSharedLinkLocked && !enabled) {
+                showToast('Link ini dikunci khusus sebagai Pelihat (Read-Only).', 'error');
+                return;
+            }
+            isViewOnlyMode = Boolean(enabled);
+            document.body.classList.toggle('view-only-mode', isViewOnlyMode);
+
+            const badge = document.getElementById('viewOnlyBadge');
+            const unlockBtn = document.getElementById('unlockEditorBtn');
+            if (badge) badge.classList.toggle('hidden', !isViewOnlyMode);
+            if (unlockBtn) unlockBtn.classList.toggle('hidden', isSharedLinkLocked);
+
+            if (isViewOnlyMode && !isSharedLinkLocked) {
+                showToast('Pratinjau Mode Pelihat aktif. Seluruh tombol edit disembunyikan.');
+            }
+            populateCreativeEvaluationFields();
+        }
+
         // =========================================================
         // 4. FILTER & RENDER TABEL DATABASE
         // =========================================================
         function applyFilters() {
-            const q = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-            const brandQ = (document.getElementById('filterBrand')?.value || '').trim().toLowerCase();
-            const platQ = (document.getElementById('filterPlatform')?.value || '').trim().toLowerCase();
-            const pillarTagQ = (document.getElementById('filterPillarTag')?.value || '').trim().toLowerCase();
-            const funnelStageQ = document.getElementById('filterFunnelStage')?.value || 'ALL';
-            const statusQ = document.getElementById('filterFunnel')?.value || 'ALL';
+            const query = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+            const brand = (document.getElementById('filterBrand')?.value || '').toLowerCase().trim();
+            const platform = (document.getElementById('filterPlatform')?.value || '').toLowerCase().trim();
+            const pillarTag = (document.getElementById('filterPillarTag')?.value || '').toLowerCase().trim();
+            const funnelStage = document.getElementById('filterFunnelStage')?.value || 'ALL';
+            const statusProd = document.getElementById('filterFunnel')?.value || 'ALL';
 
             filteredRecords = records.filter((rec) => {
-                if (brandQ && !(rec.brand || '').toLowerCase().includes(brandQ)) return false;
-                if (platQ && !(rec.platform || '').toLowerCase().includes(platQ)) return false;
-                const pTag = (rec.pillarTag || rec.pillar || '').toLowerCase();
-                if (pillarTagQ && !pTag.includes(pillarTagQ)) return false;
-                const fStage = rec.funnelStage || 'TOFU';
-                if (funnelStageQ !== 'ALL' && fStage !== funnelStageQ) return false;
-                if (statusQ !== 'ALL' && rec.funnel !== statusQ) return false;
-
-                if (q) {
-                    const haystack = [
-                        rec.title,
-                        rec.brand,
-                        rec.platform,
-                        rec.format,
-                        rec.pillarTag,
-                        rec.funnelStage,
-                        rec.pillar,
-                        rec.funnel,
-                        rec.objective,
-                        rec.hookType,
-                        rec.benchmark,
-                        rec.revisionReason
-                    ].join(' ').toLowerCase();
-                    if (!haystack.includes(q)) return false;
+                if (brand && !(rec.brand || '').toLowerCase().includes(brand)) return false;
+                if (platform && !(rec.platform || '').toLowerCase().includes(platform)) return false;
+                if (pillarTag && !(rec.pillarTag || rec.pillar || '').toLowerCase().includes(pillarTag)) return false;
+                if (funnelStage !== 'ALL' && (rec.funnelStage || 'TOFU') !== funnelStage) return false;
+                if (statusProd !== 'ALL' && rec.funnel !== statusProd) return false;
+                if (query) {
+                    const haystack = `${rec.title} ${rec.pillarTag || ''} ${rec.funnelStage || ''} ${rec.pillar} ${rec.format || ''} ${rec.objective} ${rec.hookType} ${rec.benchmark || ''} ${rec.revisionReason || ''}`.toLowerCase();
+                    if (!haystack.includes(query)) return false;
                 }
                 return true;
             });
 
-            renderTable();
+            filteredRecords.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+
+            document.getElementById('badgeTotalRows').textContent = records.length;
+            document.getElementById('filteredCountLabel').textContent = filteredRecords.length;
+            document.getElementById('totalCountLabel').textContent = records.length;
+
+            renderDatabaseTable();
         }
 
         function resetFilters() {
-            ['searchInput', 'filterBrand', 'filterPlatform', 'filterPillarTag'].forEach((id) => {
-                const el = document.getElementById(id);
-                if (el) el.value = '';
-            });
-            const fs = document.getElementById('filterFunnelStage');
-            if (fs) fs.value = 'ALL';
-            const ff = document.getElementById('filterFunnel');
-            if (ff) ff.value = 'ALL';
+            document.getElementById('searchInput').value = '';
+            document.getElementById('filterBrand').value = '';
+            document.getElementById('filterPlatform').value = '';
+            document.getElementById('filterPillarTag').value = '';
+            document.getElementById('filterFunnelStage').value = 'ALL';
+            document.getElementById('filterFunnel').value = 'ALL';
             applyFilters();
         }
 
-        function renderTable() {
+        function renderDatabaseTable() {
             const tbody = document.getElementById('recordsTableBody');
-            const badgeTotal = document.getElementById('badgeTotalRows');
-            const filteredLbl = document.getElementById('filteredCountLabel');
-            const totalLbl = document.getElementById('totalCountLabel');
-
-            if (badgeTotal) badgeTotal.textContent = records.length;
-            if (filteredLbl) filteredLbl.textContent = filteredRecords.length;
-            if (totalLbl) totalLbl.textContent = records.length;
             if (!tbody) return;
 
             if (filteredRecords.length === 0) {
                 tbody.innerHTML = `
                     <tr>
-                        <td colspan="22" class="py-10 px-4 text-center text-slate-400">
+                        <td colspan="20" class="py-10 px-4 text-center text-slate-400">
                             Tidak ada data konten yang cocok dengan filter saat ini.
                         </td>
                     </tr>
@@ -1907,16 +1848,6 @@
                 const brandBadge = (rec.brand || '').toLowerCase() === 'azuraya'
                     ? 'bg-sky-500/15 text-sky-300 border-sky-500/30'
                     : 'bg-amber-500/15 text-amber-300 border-amber-500/30';
-
-                const pillarTagText = rec.pillarTag || rec.pillar || 'Informative';
-                const funnelStageText = rec.funnelStage || 'TOFU';
-                const funnelStageColors = {
-                    'TOFU': 'bg-sky-500/15 text-sky-300 border-sky-500/30',
-                    'MOFU': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
-                    'BOFU': 'bg-violet-500/15 text-violet-300 border-violet-500/30'
-                };
-                const fStageBadge = funnelStageColors[funnelStageText] || 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30';
-
                 const statusColors = {
                     'Final': 'bg-emerald-500/15 text-emerald-300 border-emerald-500/30',
                     'Editing': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
@@ -1927,9 +1858,14 @@
                     'Delayed': 'bg-rose-500/15 text-rose-300 border-rose-500/30'
                 };
                 const stBadge = statusColors[rec.funnel] || 'bg-slate-800 text-slate-300 border-slate-700';
+                const stageColors = {
+                    'TOFU': 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30',
+                    'MOFU': 'bg-indigo-500/15 text-indigo-300 border-indigo-500/30',
+                    'BOFU': 'bg-purple-500/15 text-purple-300 border-purple-500/30'
+                };
+                const stageBadge = stageColors[rec.funnelStage] || 'bg-slate-800 text-slate-300 border-slate-700';
                 const hookColor = Number(rec.hookRate) >= 30 ? 'text-emerald-400 font-bold' : 'text-amber-300 font-semibold';
                 const revCount = Number(rec.revisionCount) || 0;
-                const videoLen = Number(rec.videoLength) || 0;
 
                 return `
                     <tr class="hover:bg-slate-800/40 transition whitespace-nowrap">
@@ -1939,27 +1875,25 @@
                         </td>
                         <td class="py-3.5 px-4 font-semibold text-white whitespace-normal max-w-[240px]">${escapeHtml(rec.title)}</td>
                         <td class="py-3.5 px-4">
-                            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full bg-amber-500/15 text-amber-300 border border-amber-500/30">${escapeHtml(pillarTagText)}</span>
+                            <span class="px-2.5 py-0.5 text-xs font-semibold rounded-md bg-amber-500/15 text-amber-200 border border-amber-500/30">${escapeHtml(rec.pillarTag || rec.pillar || '-')}</span>
                         </td>
                         <td class="py-3.5 px-4">
-                            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full border ${fStageBadge}">${escapeHtml(funnelStageText)}</span>
+                            <span class="px-2.5 py-0.5 text-xs font-bold rounded-full border ${stageBadge}">${escapeHtml(rec.funnelStage || 'TOFU')}</span>
                         </td>
                         <td class="py-3.5 px-4">
                             <span class="px-2.5 py-0.5 text-xs font-semibold rounded-full border ${stBadge}">${escapeHtml(rec.funnel)}</span>
                         </td>
                         <td class="py-3.5 px-4 text-xs text-slate-300">
                             <div class="font-semibold text-white">${escapeHtml(rec.platform)}</div>
-                            <div class="text-[11px] text-slate-400">${escapeHtml(rec.format || 'Short Video (9:16)')}</div>
+                            <div class="text-[11px] text-slate-400">${escapeHtml(rec.format || 'Short Video')}</div>
                         </td>
-                        <td class="py-3.5 px-4 text-right font-semibold text-emerald-400">${videoLen} dtk</td>
+                        <td class="py-3.5 px-4 text-right font-semibold text-slate-200">${Number(rec.videoLength || 0)} dtk</td>
                         <td class="py-3.5 px-4 text-xs font-semibold text-indigo-300">${escapeHtml(rec.pillar)}</td>
                         <td class="py-3.5 px-4 text-xs text-slate-300">${escapeHtml(rec.objective)}</td>
                         <td class="py-3.5 px-4 text-xs text-slate-300 whitespace-normal max-w-[190px]">${escapeHtml(rec.hookType)}</td>
                         <td class="py-3.5 px-4 text-right font-semibold text-white">${formatNumber(rec.views)}</td>
                         <td class="py-3.5 px-4 text-right text-slate-300">${formatNumber(rec.reach || rec.views)}</td>
                         <td class="py-3.5 px-4 text-right text-slate-300" title="Like: ${rec.likes}, Save: ${rec.saves}, Share: ${rec.shares}, Repost: ${rec.reposts}">${formatNumber(totalEng)}</td>
-                        <td class="py-3.5 px-4 text-right text-slate-300">${Number(rec.duration || 0).toFixed(1)} dtk</td>
-                        <td class="py-3.5 px-4 text-right text-sky-300 font-semibold">${Number(rec.retention || 0).toFixed(1)}%</td>
                         <td class="py-3.5 px-4 text-right ${hookColor}">${Number(rec.hookRate).toFixed(1)}%</td>
                         <td class="py-3.5 px-4 text-right font-semibold text-violet-300">${formatNumber(rec.ctaClicks)}</td>
                         <td class="py-3.5 px-4 text-center">
@@ -1979,7 +1913,7 @@
         }
 
         // =========================================================
-        // 5. FORM INPUT / EDIT / HAPUS DATA
+        // 5. MODAL FORM INPUT / EDIT DATA
         // =========================================================
         function openFormModal(recordId) {
             if (isViewOnlyMode) return;
@@ -1999,24 +1933,22 @@
                     document.getElementById('fieldDate').value = target.date;
                     document.getElementById('fieldBrand').value = target.brand;
                     document.getElementById('fieldTitle').value = target.title;
-                    document.getElementById('fieldPillarTag').value = target.pillarTag || target.pillar || 'Informative';
+                    document.getElementById('fieldPillarTag').value = target.pillarTag || '';
                     document.getElementById('fieldFunnelStage').value = target.funnelStage || 'TOFU';
                     document.getElementById('fieldFunnel').value = target.funnel;
-                    document.getElementById('fieldVideoLength').value = target.videoLength ?? 30;
+                    document.getElementById('fieldVideoLength').value = target.videoLength ?? '';
                     document.getElementById('fieldPlatform').value = target.platform;
                     document.getElementById('fieldFormat').value = target.format || 'Short Video (9:16)';
                     document.getElementById('fieldPillar').value = target.pillar;
                     document.getElementById('fieldObjective').value = target.objective;
                     document.getElementById('fieldHookType').value = target.hookType;
-                    document.getElementById('fieldProdDuration').value = target.prodDuration ?? 1;
+                    document.getElementById('fieldProdDuration').value = target.prodDuration ?? '';
                     document.getElementById('fieldViews').value = target.views;
                     document.getElementById('fieldReach').value = target.reach ?? target.views;
                     document.getElementById('fieldLikes').value = target.likes;
                     document.getElementById('fieldSaves').value = target.saves;
                     document.getElementById('fieldShares').value = target.shares;
                     document.getElementById('fieldReposts').value = target.reposts;
-                    document.getElementById('fieldDuration').value = target.duration;
-                    document.getElementById('fieldRetention').value = target.retention ?? 35;
                     document.getElementById('fieldHookRate').value = target.hookRate;
                     document.getElementById('fieldCtaClicks').value = target.ctaClicks;
                     document.getElementById('fieldRevisionCount').value = target.revisionCount ?? 0;
@@ -2037,35 +1969,36 @@
             if (modal) modal.classList.add('hidden');
         }
 
-        function handleFormSubmit(e) {
-            e.preventDefault();
+        function handleFormSubmit(event) {
+            event.preventDefault();
             if (isViewOnlyMode) return;
+
             const editId = document.getElementById('editRecordId').value;
-            const rawVideoLen = document.getElementById('fieldVideoLength').value;
+            const viewsVal = Number(document.getElementById('fieldViews').value) || 0;
+            const reachInput = document.getElementById('fieldReach').value;
+            const reachVal = reachInput === '' ? viewsVal : (Number(reachInput) || 0);
 
             const payload = {
-                id: editId || 'rec-' + Date.now(),
+                id: editId || `rec-${Date.now()}`,
                 date: document.getElementById('fieldDate').value,
                 brand: document.getElementById('fieldBrand').value.trim() || 'Azuraya',
                 title: document.getElementById('fieldTitle').value.trim(),
                 pillarTag: document.getElementById('fieldPillarTag').value.trim() || 'Informative',
                 funnelStage: document.getElementById('fieldFunnelStage').value || 'TOFU',
                 funnel: document.getElementById('fieldFunnel').value,
-                videoLength: rawVideoLen !== '' ? Number(rawVideoLen) : 0,
+                videoLength: Number(document.getElementById('fieldVideoLength').value) || 0,
                 platform: document.getElementById('fieldPlatform').value.trim() || 'Instagram Reels',
                 format: document.getElementById('fieldFormat').value.trim() || 'Short Video (9:16)',
                 pillar: document.getElementById('fieldPillar').value.trim() || 'Edukasi',
                 objective: document.getElementById('fieldObjective').value.trim() || 'Brand Awareness & Reach',
                 hookType: document.getElementById('fieldHookType').value.trim() || '-',
                 prodDuration: Number(document.getElementById('fieldProdDuration').value) || 0,
-                views: Number(document.getElementById('fieldViews').value) || 0,
-                reach: Number(document.getElementById('fieldReach').value) || 0,
+                views: viewsVal,
+                reach: reachVal,
                 likes: Number(document.getElementById('fieldLikes').value) || 0,
                 saves: Number(document.getElementById('fieldSaves').value) || 0,
                 shares: Number(document.getElementById('fieldShares').value) || 0,
                 reposts: Number(document.getElementById('fieldReposts').value) || 0,
-                duration: Number(document.getElementById('fieldDuration').value) || 0,
-                retention: Number(document.getElementById('fieldRetention').value) || 0,
                 hookRate: Number(document.getElementById('fieldHookRate').value) || 0,
                 ctaClicks: Number(document.getElementById('fieldCtaClicks').value) || 0,
                 revisionCount: Number(document.getElementById('fieldRevisionCount').value) || 0,
@@ -2094,12 +2027,14 @@
             closeFormModal();
         }
 
+        // =========================================================
+        // 6. KONFIRMASI HAPUS & RESET DATA
+        // =========================================================
         function openConfirmModal(title, message, onConfirm) {
-            const modal = document.getElementById('confirmModal');
             document.getElementById('confirmModalTitle').textContent = title;
             document.getElementById('confirmModalMessage').textContent = message;
             pendingConfirmCallback = onConfirm;
-            modal.classList.remove('hidden');
+            document.getElementById('confirmModal').classList.remove('hidden');
         }
 
         function closeConfirmModal() {
@@ -2114,15 +2049,14 @@
             closeConfirmModal();
         });
 
-        function confirmDeleteRecord(recordId) {
+        function confirmDeleteRecord(id) {
             if (isViewOnlyMode) return;
-            const target = records.find((r) => r.id === recordId);
-            if (!target) return;
+            const target = records.find((r) => r.id === id);
             openConfirmModal(
                 'Hapus Data Konten',
-                `Yakin ingin menghapus konten "${target.title}"?`,
+                `Apakah kamu yakin ingin menghapus "${target ? target.title : 'konten ini'}"?`,
                 () => {
-                    records = records.filter((r) => r.id !== recordId);
+                    records = records.filter((r) => r.id !== id);
                     saveToStorage();
                     applyFilters();
                     if (activeTab === 'production') renderProductionTab();
@@ -2132,7 +2066,7 @@
                         renderHeadToHeadComparison();
                         generateManagerReport();
                     }
-                    showToast('Data konten dihapus.');
+                    showToast('Data konten telah dihapus.');
                 }
             );
         }
@@ -2141,17 +2075,19 @@
             if (isViewOnlyMode) return;
             openConfirmModal(
                 'Kosongkan Semua Data',
-                'Seluruh data contoh akan dihapus agar kamu bisa mulai mengisi dari nol. Lanjutkan?',
+                'Seluruh data tabel saat ini akan dihapus agar kamu bisa mulai menginput data asli dari nol. Lanjutkan?',
                 () => {
                     records = [];
                     saveToStorage();
                     applyFilters();
-                    renderProductionTab();
-                    renderAnalyticsDashboard();
-                    generateManagerReport();
-                    const banner = document.getElementById('sampleBanner');
-                    if (banner) banner.classList.add('hidden');
-                    showToast('Semua data dikosongkan. Silakan input data konten baru.');
+                    if (activeTab === 'production') renderProductionTab();
+                    if (activeTab === 'analytics') renderAnalyticsDashboard();
+                    if (activeTab === 'report') {
+                        populateCompareSelects();
+                        renderHeadToHeadComparison();
+                        generateManagerReport();
+                    }
+                    showToast('Semua data telah dikosongkan.');
                 }
             );
         }
@@ -2161,18 +2097,18 @@
             records = JSON.parse(JSON.stringify(SAMPLE_RECORDS));
             saveToStorage();
             applyFilters();
-            renderProductionTab();
-            renderAnalyticsDashboard();
-            populateCompareSelects();
-            renderHeadToHeadComparison();
-            generateManagerReport();
-            const banner = document.getElementById('sampleBanner');
-            if (banner) banner.classList.remove('hidden');
-            showToast('Data contoh Azuraya & SADU dimuat ulang.');
+            if (activeTab === 'production') renderProductionTab();
+            if (activeTab === 'analytics') renderAnalyticsDashboard();
+            if (activeTab === 'report') {
+                populateCompareSelects();
+                renderHeadToHeadComparison();
+                generateManagerReport();
+            }
+            showToast('Data contoh berhasil dimuat ulang!');
         }
 
         // =========================================================
-        // 6. TAB PRODUKSI & REVISION RECORDS
+        // 7. TAB PRODUKSI & REVISI (SOP)
         // =========================================================
         function renderProductionTab() {
             populateCreativeEvaluationFields();
@@ -2222,10 +2158,6 @@
 
             const revTbody = document.getElementById('revisionTableBody');
             if (revTbody) {
-                if (records.length === 0) {
-                    revTbody.innerHTML = '<tr><td colspan="7" class="py-6 text-center text-slate-500">Belum ada data produksi.</td></tr>';
-                    return;
-                }
                 const sorted = [...records].sort((a, b) => (b.date || '').localeCompare(a.date || ''));
                 revTbody.innerHTML = sorted.map((r) => {
                     const rev = Number(r.revisionCount) || 0;
@@ -2247,7 +2179,7 @@
         }
 
         // =========================================================
-        // 7. ANALYTICS DASHBOARD, CHART & RANKING
+        // 8. ANALYTICS DASHBOARD & GRAFIK SVG INTERAKTIF
         // =========================================================
         function getAnalyticsFilteredData() {
             const brandFilter = document.getElementById('analyticsBrandFilter')?.value || 'ALL';
@@ -2263,15 +2195,14 @@
             const totalInteractions = data.reduce((acc, r) => acc + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0), 0);
             const totalCta = data.reduce((acc, r) => acc + (Number(r.ctaClicks) || 0), 0);
             const avgHook = totalVideos > 0 ? data.reduce((acc, r) => acc + (Number(r.hookRate) || 0), 0) / totalVideos : 0;
-            const avgWatch = totalVideos > 0 ? data.reduce((acc, r) => acc + (Number(r.duration) || 0), 0) / totalVideos : 0;
-            const avgRetention = totalVideos > 0 ? data.reduce((acc, r) => acc + (Number(r.retention) || 0), 0) / totalVideos : 0;
+            const avgVideoLen = totalVideos > 0 ? data.reduce((acc, r) => acc + (Number(r.videoLength) || 0), 0) / totalVideos : 0;
             const avgER = totalViews > 0 ? (totalInteractions / totalViews) * 100 : 0;
             const avgCTR = totalViews > 0 ? (totalCta / totalViews) * 100 : 0;
 
             document.getElementById('kpiTotalViews').textContent = formatNumber(totalViews);
             document.getElementById('kpiTotalReach').textContent = `Total Reach: ${formatNumber(totalReach)} (${totalVideos} konten)`;
-            document.getElementById('kpiAvgHookRate').textContent = `${avgRetention.toFixed(1)}%`;
-            document.getElementById('kpiWatchTimeLabel').textContent = `Watch Time: ${avgWatch.toFixed(1)} dtk • 3s Hook: ${avgHook.toFixed(1)}%`;
+            document.getElementById('kpiAvgHookRate').textContent = `${avgHook.toFixed(1)}%`;
+            document.getElementById('kpiWatchTimeLabel').textContent = `Avg. Durasi Video: ${avgVideoLen.toFixed(0)} dtk`;
             document.getElementById('kpiAvgER').textContent = `${avgER.toFixed(2)}%`;
             document.getElementById('kpiTotalInteractions').textContent = `${formatNumber(totalInteractions)} total engagement`;
             document.getElementById('kpiTotalCta').textContent = formatNumber(totalCta);
@@ -2325,46 +2256,49 @@
             `).join('');
         }
 
+        function togglePlatformVisibility(plat) {
+            visiblePlatforms[plat] = !visiblePlatforms[plat];
+            renderPlatformTrendChart();
+        }
+
         function renderPlatformTrendChart() {
-            const svg = document.getElementById('platformTrendSvg');
-            const legendBar = document.getElementById('platformLegendBar');
-            const metric = document.getElementById('trendMetricSelect')?.value || 'er';
-            if (!svg || !legendBar) return;
-
             const data = getAnalyticsFilteredData();
-            const platforms = Object.keys(PLATFORM_COLORS);
+            const metric = document.getElementById('trendMetricSelect')?.value || 'er';
+            const legendBar = document.getElementById('platformLegendBar');
+            const svg = document.getElementById('platformTrendSvg');
+            if (!legendBar || !svg) return;
 
+            const platforms = Object.keys(PLATFORM_COLORS);
             legendBar.innerHTML = platforms.map((plat) => {
                 const active = visiblePlatforms[plat];
                 const color = PLATFORM_COLORS[plat];
                 return `
-                    <button type="button" onclick="togglePlatformSeries('${plat}')" class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${
-                        active ? 'bg-slate-800/90 border-slate-700 text-white' : 'bg-slate-900/40 border-slate-800 text-slate-500'
-                    }">
-                        <span class="w-2.5 h-2.5 rounded-full" style="background:${active ? color : '#475569'}"></span>
+                    <button type="button" onclick="togglePlatformVisibility('${plat}')"
+                        class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold border transition cursor-pointer ${active ? 'bg-slate-900 text-white border-slate-700' : 'bg-slate-900/40 text-slate-500 border-slate-800'}">
+                        <span class="w-2.5 h-2.5 rounded-full" style="background-color: ${active ? color : '#475569'}"></span>
                         <span>${plat}</span>
                     </button>
                 `;
             }).join('');
 
-            const width = 760;
-            const height = 260;
-            const padLeft = 56;
-            const padRight = 24;
-            const padTop = 20;
-            const padBottom = 38;
-            const chartW = width - padLeft - padRight;
-            const chartH = height - padTop - padBottom;
-
-            const dateSet = [...new Set(data.map((r) => r.date).filter(Boolean))].sort();
+            const dateSet = Array.from(new Set(data.map((r) => r.date).filter(Boolean))).sort();
             if (dateSet.length === 0) {
-                svg.setAttribute('viewBox', `0 0 ${width} ${height}`);
-                svg.innerHTML = `<text x="${width / 2}" y="${height / 2}" text-anchor="middle" fill="#64748b" font-size="13">Belum ada data konten untuk ditampilkan pada grafik.</text>`;
+                svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" fill="#64748b" font-size="13">Belum ada data untuk grafik tren.</text>`;
                 return;
             }
 
+            const width = 760;
+            const height = 250;
+            const padLeft = 56;
+            const padRight = 24;
+            const padTop = 20;
+            const padBottom = 36;
+            const chartW = width - padLeft - padRight;
+            const chartH = height - padTop - padBottom;
+
             let maxVal = 0;
             const seriesData = {};
+
             platforms.forEach((plat) => {
                 seriesData[plat] = dateSet.map((d) => {
                     const items = data.filter((r) => r.date === d && r.platform === plat);
@@ -2378,11 +2312,6 @@
                         const rc = items.reduce((s, r) => s + (Number(r.reach) || Number(r.views) || 0), 0);
                         if (rc > maxVal) maxVal = rc;
                         return rc;
-                    }
-                    if (metric === 'retention') {
-                        const rt = items.reduce((s, r) => s + (Number(r.retention) || 0), 0) / items.length;
-                        if (rt > maxVal) maxVal = rt;
-                        return rt;
                     }
                     if (metric === 'ctaClicks') {
                         const c = items.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
@@ -2411,7 +2340,7 @@
                 const ratio = i / ticks;
                 const y = padTop + chartH - ratio * chartH;
                 const val = yMax * ratio;
-                const label = (metric === 'er' || metric === 'hookRate' || metric === 'retention')
+                const label = (metric === 'er' || metric === 'hookRate')
                     ? `${val.toFixed(1)}%`
                     : formatNumber(Math.round(val));
                 svgContent += `<line x1="${padLeft}" y1="${y}" x2="${padLeft + chartW}" y2="${y}" stroke="#1e293b" stroke-width="1" />`;
@@ -2445,7 +2374,7 @@
                 }
 
                 points.forEach((p) => {
-                    const formattedVal = (metric === 'er' || metric === 'hookRate' || metric === 'retention')
+                    const formattedVal = (metric === 'er' || metric === 'hookRate')
                         ? `${p.val.toFixed(2)}%`
                         : formatNumber(Math.round(p.val));
                     svgContent += `
@@ -2461,26 +2390,23 @@
             setupChartTooltip();
         }
 
-        function togglePlatformSeries(plat) {
-            visiblePlatforms[plat] = !visiblePlatforms[plat];
-            renderPlatformTrendChart();
-        }
-
         function setupChartTooltip() {
             const svg = document.getElementById('platformTrendSvg');
             const tooltip = document.getElementById('chartTooltip');
             if (!svg || !tooltip) return;
 
             svg.querySelectorAll('circle').forEach((circle) => {
-                circle.addEventListener('mouseenter', (e) => {
+                circle.addEventListener('mouseenter', () => {
                     const plat = circle.getAttribute('data-platform');
-                    const date = circle.getAttribute('data-date');
+                    const dt = circle.getAttribute('data-date');
                     const val = circle.getAttribute('data-val');
-                    tooltip.innerHTML = `<div class="font-bold text-white">${escapeHtml(plat)}</div><div class="text-slate-400">${escapeHtml(date)} &bull; <span class="text-indigo-300 font-semibold">${escapeHtml(val)}</span></div>`;
+                    tooltip.innerHTML = `<div class="font-bold text-indigo-300">${escapeHtml(plat)}</div><div class="text-slate-300">${escapeHtml(dt)}: <strong class="text-white">${escapeHtml(val)}</strong></div>`;
                     tooltip.classList.remove('hidden');
+                });
+                circle.addEventListener('mousemove', (e) => {
                     const rect = svg.parentElement.getBoundingClientRect();
-                    tooltip.style.left = `${Math.min(rect.width - 170, Math.max(10, e.clientX - rect.left + 12))}px`;
-                    tooltip.style.top = `${Math.max(10, e.clientY - rect.top - 45)}px`;
+                    tooltip.style.left = `${e.clientX - rect.left + 12}px`;
+                    tooltip.style.top = `${e.clientY - rect.top - 12}px`;
                 });
                 circle.addEventListener('mouseleave', () => {
                     tooltip.classList.add('hidden');
@@ -2491,25 +2417,32 @@
         function renderBrandComparison() {
             const container = document.getElementById('brandComparisonContainer');
             if (!container) return;
-            const brands = ['Azuraya', 'SADU'];
-            const totalAllViews = records.reduce((s, r) => s + (Number(r.views) || 0), 0) || 1;
 
-            container.innerHTML = brands.map((b) => {
-                const items = records.filter((r) => (r.brand || '').toLowerCase() === b.toLowerCase());
+            const brands = Array.from(new Set(records.map((r) => r.brand).filter(Boolean)));
+            const totalAllViews = records.reduce((s, r) => s + (Number(r.views) || 0), 0);
+
+            if (brands.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-500">Belum ada data brand.</p>';
+                return;
+            }
+
+            container.innerHTML = brands.map((b, idx) => {
+                const items = records.filter((r) => r.brand === b);
                 const views = items.reduce((s, r) => s + (Number(r.views) || 0), 0);
                 const cta = items.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
-                const pct = ((views / totalAllViews) * 100).toFixed(1);
-                const barColor = b === 'Azuraya' ? 'bg-sky-400' : 'bg-amber-400';
+                const share = totalAllViews > 0 ? Math.round((views / totalAllViews) * 100) : 0;
+                const barClass = idx === 0 ? 'from-sky-500 to-indigo-500' : 'from-amber-500 to-orange-500';
 
                 return `
                     <div class="bg-[#0b0f19] border border-slate-800 rounded-xl p-3.5 space-y-2">
                         <div class="flex items-center justify-between text-xs">
-                            <span class="font-bold text-white">${b} (${items.length} konten)</span>
-                            <span class="text-slate-300 font-semibold">${formatNumber(views)} views &bull; ${formatNumber(cta)} CTA</span>
+                            <span class="font-bold text-white">${escapeHtml(b)} <span class="text-slate-400 font-normal">(${items.length} konten)</span></span>
+                            <span class="font-bold text-indigo-300">${formatNumber(views)} views (${share}%)</span>
                         </div>
                         <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                            <div class="h-full ${barColor} rounded-full" style="width:${pct}%"></div>
+                            <div class="h-full bg-gradient-to-r ${barClass} rounded-full" style="width: ${Math.max(4, share)}%"></div>
                         </div>
+                        <div class="text-[11px] text-slate-400">Total CTA ke Toko: <strong class="text-slate-200">${formatNumber(cta)} klik</strong></div>
                     </div>
                 `;
             }).join('');
@@ -2518,34 +2451,35 @@
         function renderPillarPerformance(data) {
             const container = document.getElementById('pillarPerformanceContainer');
             if (!container) return;
-            if (data.length === 0) {
-                container.innerHTML = '<p class="text-xs text-slate-500">Belum ada data konten.</p>';
+
+            const pillarMap = {};
+            data.forEach((r) => {
+                const key = r.pillarTag || r.pillar || 'Umum';
+                if (!pillarMap[key]) pillarMap[key] = { views: 0, count: 0 };
+                pillarMap[key].views += Number(r.views) || 0;
+                pillarMap[key].count += 1;
+            });
+
+            const list = Object.entries(pillarMap)
+                .map(([name, st]) => ({ name, avg: st.count > 0 ? st.views / st.count : 0, count: st.count }))
+                .sort((a, b) => b.avg - a.avg);
+
+            if (list.length === 0) {
+                container.innerHTML = '<p class="text-xs text-slate-500">Belum ada data pillar.</p>';
                 return;
             }
 
-            const map = {};
-            data.forEach((r) => {
-                const key = r.pillarTag || r.pillar || 'Lainnya';
-                if (!map[key]) map[key] = { count: 0, views: 0 };
-                map[key].count += 1;
-                map[key].views += Number(r.views) || 0;
-            });
-
-            const ranked = Object.entries(map)
-                .map(([name, stat]) => ({ name, count: stat.count, avgViews: Math.round(stat.views / stat.count) }))
-                .sort((a, b) => b.avgViews - a.avgViews);
-
-            const maxAvg = ranked[0]?.avgViews || 1;
-            container.innerHTML = ranked.map((item) => {
-                const pct = Math.max(8, Math.round((item.avgViews / maxAvg) * 100));
+            const maxAvg = Math.max(...list.map((p) => p.avg), 1);
+            container.innerHTML = list.map((p) => {
+                const pct = Math.min(100, (p.avg / maxAvg) * 100);
                 return `
-                    <div class="bg-[#0b0f19] border border-slate-800 rounded-xl p-3 space-y-1.5">
+                    <div class="space-y-1">
                         <div class="flex items-center justify-between text-xs">
-                            <span class="font-semibold text-white">${escapeHtml(item.name)} <span class="text-slate-400 font-normal">(${item.count} konten)</span></span>
-                            <span class="font-bold text-indigo-300">Avg. ${formatNumber(item.avgViews)} views</span>
+                            <span class="font-semibold text-slate-200">${escapeHtml(p.name)} <span class="text-slate-500">(${p.count} konten)</span></span>
+                            <span class="font-bold text-emerald-400">Avg. ${formatNumber(Math.round(p.avg))} views</span>
                         </div>
                         <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
-                            <div class="h-full bg-indigo-500 rounded-full" style="width:${pct}%"></div>
+                            <div class="h-full bg-indigo-500 rounded-full" style="width: ${Math.max(5, pct)}%"></div>
                         </div>
                     </div>
                 `;
@@ -2553,17 +2487,20 @@
         }
 
         // =========================================================
-        // 8. HEAD-TO-HEAD & GENERATOR LAPORAN MANAJER
+        // 9. HEAD-TO-HEAD COMPARISON & LAPORAN MANAJER
         // =========================================================
         function populateCompareSelects() {
             const selA = document.getElementById('compareSelectA');
             const selB = document.getElementById('compareSelectB');
             if (!selA || !selB) return;
 
-            const optionsHtml = records.map((r) =>
-                `<option value="${escapeHtml(r.id)}">[${escapeHtml(r.brand)}] ${escapeHtml(r.title)} (${escapeHtml(r.platform)})</option>`
-            ).join('');
+            if (records.length === 0) {
+                selA.innerHTML = '<option value="">Belum ada konten</option>';
+                selB.innerHTML = '<option value="">Belum ada konten</option>';
+                return;
+            }
 
+            const optionsHtml = records.map((r) => `<option value="${escapeHtml(r.id)}">[${escapeHtml(r.brand)}] ${escapeHtml(r.title)}</option>`).join('');
             selA.innerHTML = optionsHtml;
             selB.innerHTML = optionsHtml;
             if (records.length > 1) {
@@ -2577,37 +2514,36 @@
             const idB = document.getElementById('compareSelectB')?.value;
             if (!box) return;
 
-            const a = records.find((r) => r.id === idA) || records[0];
-            const b = records.find((r) => r.id === idB) || records[1] || records[0];
+            const a = records.find((r) => r.id === idA);
+            const b = records.find((r) => r.id === idB);
 
             if (!a || !b) {
-                box.innerHTML = '<p class="text-xs text-slate-500">Tambahkan minimal 2 konten untuk membandingkan.</p>';
+                box.innerHTML = '<p class="text-xs text-slate-400 text-center py-6">Tambahkan minimal 2 konten untuk membandingkan performa.</p>';
                 return;
             }
 
             const rows = [
                 { label: 'Views', valA: Number(a.views) || 0, valB: Number(b.views) || 0, fmt: formatNumber },
                 { label: '3s Hook Rate', valA: Number(a.hookRate) || 0, valB: Number(b.hookRate) || 0, fmt: (v) => `${v.toFixed(1)}%` },
-                { label: 'Retention Rate', valA: Number(a.retention) || 0, valB: Number(b.retention) || 0, fmt: (v) => `${v.toFixed(1)}%` },
                 { label: 'Engagement Rate', valA: calculateER(a), valB: calculateER(b), fmt: (v) => `${v.toFixed(2)}%` },
                 { label: 'CTA ke Toko', valA: Number(a.ctaClicks) || 0, valB: Number(b.ctaClicks) || 0, fmt: formatNumber }
             ];
 
             box.innerHTML = `
-                <div class="grid grid-cols-3 gap-2 pb-2 mb-2 border-b border-slate-800 text-xs font-bold">
-                    <div class="text-indigo-300 truncate" title="${escapeHtml(a.title)}">A: ${escapeHtml(a.title)}</div>
-                    <div class="text-center text-slate-400">Metrik</div>
-                    <div class="text-right text-emerald-300 truncate" title="${escapeHtml(b.title)}">B: ${escapeHtml(b.title)}</div>
+                <div class="grid grid-cols-3 gap-2 pb-2.5 mb-2.5 border-b border-slate-800 text-[11px] font-bold">
+                    <div class="text-indigo-300 truncate">${escapeHtml(a.title)}</div>
+                    <div class="text-center text-slate-500">METRIK</div>
+                    <div class="text-right text-emerald-300 truncate">${escapeHtml(b.title)}</div>
                 </div>
-                <div class="space-y-2 text-xs">
-                    ${rows.map((row) => {
-                        const winA = row.valA > row.valB;
-                        const winB = row.valB > row.valA;
+                <div class="space-y-2.5 text-xs">
+                    ${rows.map((r) => {
+                        const winA = r.valA > r.valB;
+                        const winB = r.valB > r.valA;
                         return `
-                            <div class="grid grid-cols-3 items-center py-1 border-b border-slate-800/60">
-                                <div class="${winA ? 'text-indigo-300 font-extrabold' : 'text-slate-300'}">${row.fmt(row.valA)} ${winA ? '★' : ''}</div>
-                                <div class="text-center text-slate-400">${row.label}</div>
-                                <div class="text-right ${winB ? 'text-emerald-300 font-extrabold' : 'text-slate-300'}">${winB ? '★' : ''} ${row.fmt(row.valB)}</div>
+                            <div class="grid grid-cols-3 items-center gap-2">
+                                <div class="${winA ? 'font-extrabold text-indigo-300' : 'text-slate-400'}">${r.fmt(r.valA)} ${winA ? '★' : ''}</div>
+                                <div class="text-center text-[11px] text-slate-400 font-semibold">${r.label}</div>
+                                <div class="text-right ${winB ? 'font-extrabold text-emerald-300' : 'text-slate-400'}">${winB ? '★ ' : ''}${r.fmt(r.valB)}</div>
                             </div>
                         `;
                     }).join('')}
@@ -2617,88 +2553,59 @@
 
         function generateManagerReport() {
             const output = document.getElementById('managerReportOutput');
-            const brandFilter = document.getElementById('reportBrandFilter')?.value || 'ALL';
             if (!output) return;
 
-            const data = brandFilter === 'ALL'
-                ? [...records]
-                : records.filter((r) => (r.brand || '').toLowerCase() === brandFilter.toLowerCase());
+            const brandFilter = document.getElementById('reportBrandFilter')?.value || 'ALL';
+            const data = brandFilter === 'ALL' ? [...records] : records.filter((r) => r.brand === brandFilter);
 
-            if (data.length === 0) {
-                output.value = 'Belum ada data konten untuk dibuatkan laporan.';
-                return;
-            }
-
+            const target = Number(sopMeta.monthlyTarget) || 24;
             const finalCount = data.filter((r) => r.funnel === 'Final').length;
-            const targetCount = Number(sopMeta.monthlyTarget) || 24;
-            const totalRev = data.reduce((s, r) => s + (Number(r.revisionCount) || 0), 0);
-            const delayedOrPending = data.filter((r) => r.funnel === 'Delayed' || r.funnel === 'Pending');
             const totalViews = data.reduce((s, r) => s + (Number(r.views) || 0), 0);
             const totalCta = data.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
-            const avgHook = data.reduce((s, r) => s + (Number(r.hookRate) || 0), 0) / data.length;
-            const avgRetention = data.reduce((s, r) => s + (Number(r.retention) || 0), 0) / data.length;
+            const avgHook = data.length > 0 ? data.reduce((s, r) => s + (Number(r.hookRate) || 0), 0) / data.length : 0;
             const totalInter = data.reduce((s, r) => s + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0), 0);
             const avgER = totalViews > 0 ? (totalInter / totalViews) * 100 : 0;
 
-            const sortedByViews = [...data].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
-            const topContent = sortedByViews[0];
-            const lowContent = sortedByViews[sortedByViews.length - 1];
+            const best = [...data].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0))[0];
 
-            const labelBrand = brandFilter === 'ALL' ? 'AZURAYA & SADU' : brandFilter.toUpperCase();
-            const reasonsText = delayedOrPending.length > 0
-                ? delayedOrPending.map((d) => `  - [${d.funnel}] ${d.title}: ${d.revisionReason || '-'}`).join('\n')
-                : '  - Tidak ada konten Pending / Delayed';
-
-            const evalLines = [];
-            if ((sopMeta.evalHook || '').trim()) evalLines.push(`• Hook          : ${sopMeta.evalHook.trim()}`);
-            if ((sopMeta.evalVisual || '').trim()) evalLines.push(`• Visual        : ${sopMeta.evalVisual.trim()}`);
-            if ((sopMeta.evalStory || '').trim()) evalLines.push(`• Storytelling  : ${sopMeta.evalStory.trim()}`);
-            if ((sopMeta.evalMessage || '').trim()) evalLines.push(`• Pesan & CTA   : ${sopMeta.evalMessage.trim()}`);
-            if ((sopMeta.evalRecommendation || '').trim()) evalLines.push(`• Rekomendasi   : ${sopMeta.evalRecommendation.trim()}`);
-
-            const reportSections = [
-                `LAPORAN CONTENT STRATEGIST & VIDEO PRODUCER — ${labelBrand}`,
-                `============================================================`,
-                `1. PRODUKSI & REVISI (Monthly Target / Daily BCS & Revisi)`,
-                `• Target vs Realisasi Final : ${finalCount} / ${targetCount} Konten`,
-                `• Total Revisi Tercatat     : ${totalRev}x revisi`,
-                `• Catatan Pending / Delayed :`,
-                reasonsText,
+            const lines = [
+                `LAPORAN PERFORMA KONTEN — ${brandFilter === 'ALL' ? 'AZURAYA & SADU' : brandFilter.toUpperCase()}`,
+                `Tanggal Laporan: ${new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })}`,
+                `====================================================`,
+                `1. PRODUKSI & TARGET (SOP Monthly)`,
+                `• Realisasi Konten Final    : ${finalCount} / ${target} Video`,
                 ``,
                 `2. CONTENT PERFORMANCE (Daily • SMS)`,
                 `• Total Konten Dicatat      : ${data.length} Video`,
                 `• Total Views               : ${formatNumber(totalViews)} views`,
-                `• Avg. 3s Hook & Retention  : ${avgHook.toFixed(1)}% hook | ${avgRetention.toFixed(1)}% retention`,
+                `• Avg. 3s Hook Rate         : ${avgHook.toFixed(1)}%`,
                 `• Engagement Rate           : ${avgER.toFixed(2)}% (${formatNumber(totalInter)} interaksi)`,
                 `• Total Klik CTA Toko       : ${formatNumber(totalCta)} klik`,
                 ``,
-                `3. BEST & LOW PERFORMING CONTENT (Weekly)`,
-                `• Best  : "${topContent.title}" [${topContent.pillarTag || topContent.pillar} | ${topContent.funnelStage || 'TOFU'}] -> ${formatNumber(topContent.views)} views`,
-                `• Low   : "${lowContent.title}" [${lowContent.pillarTag || lowContent.pillar} | ${lowContent.funnelStage || 'TOFU'}] -> ${formatNumber(lowContent.views)} views`
+                `3. TOP PERFORMING CONTENT`,
+                best
+                    ? `• "${best.title}" (${best.brand} • ${best.platform}) — ${formatNumber(best.views)} views | ER ${calculateER(best).toFixed(2)}%`
+                    : `• Belum ada data konten.`
             ];
 
-            if (evalLines.length > 0) {
-                reportSections.push(
-                    ``,
-                    `4. CREATIVE EVALUATION & REKOMENDASI (Monthly)`,
-                    ...evalLines
-                );
+            if (sopMeta.evalHook || sopMeta.evalVisual || sopMeta.evalStory || sopMeta.evalMessage || sopMeta.evalRecommendation) {
+                lines.push('', '4. CREATIVE EVALUATION & ACTION PLAN');
+                if (sopMeta.evalHook) lines.push(`• Hook        : ${sopMeta.evalHook}`);
+                if (sopMeta.evalVisual) lines.push(`• Visual      : ${sopMeta.evalVisual}`);
+                if (sopMeta.evalStory) lines.push(`• Storytelling: ${sopMeta.evalStory}`);
+                if (sopMeta.evalMessage) lines.push(`• Pesan & CTA : ${sopMeta.evalMessage}`);
+                if (sopMeta.evalRecommendation) lines.push(`• Rekomendasi : ${sopMeta.evalRecommendation}`);
             }
 
-            output.value = reportSections.join('\n');
+            output.value = lines.join('\n');
         }
 
         function copyManagerReport() {
-            const output = document.getElementById('managerReportOutput');
-            if (!output) return;
-            output.select();
-            output.setSelectionRange(0, 99999);
-            try {
-                document.execCommand('copy');
-                showToast('Teks laporan berhasil disalin ke clipboard!');
-            } catch (e) {
-                showToast('Gagal menyalin otomatis. Silakan salin manual dari kotak teks.', 'error');
-            }
+            const textarea = document.getElementById('managerReportOutput');
+            if (!textarea) return;
+            textarea.select();
+            document.execCommand('copy');
+            showToast('Teks laporan berhasil disalin ke clipboard!');
         }
 
         function downloadReportTxt() {
@@ -2710,62 +2617,85 @@
             a.download = `Laporan_Konten_Azuraya_SADU_${new Date().toISOString().slice(0, 10)}.txt`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast('File laporan .TXT berhasil diunduh.');
         }
 
         // =========================================================
-        // 9. EXPORT & IMPORT CSV
+        // 10. CSV EXPORT & IMPORT
         // =========================================================
         function exportToCSV() {
             const headers = [
                 'date', 'brand', 'title', 'pillarTag', 'funnelStage', 'funnel', 'platform', 'format',
                 'videoLength', 'pillar', 'objective', 'hookType', 'views', 'reach', 'likes', 'saves',
-                'shares', 'reposts', 'duration', 'retention', 'hookRate', 'ctaClicks', 'prodDuration',
+                'shares', 'reposts', 'hookRate', 'ctaClicks', 'prodDuration',
                 'revisionCount', 'revisionReason', 'benchmark'
             ];
             const lines = [headers.join(',')];
-            records.forEach((r) => {
+
+            records.forEach((rec) => {
                 const row = headers.map((h) => {
-                    const val = String(r[h] ?? '').replace(/"/g, '""');
-                    return `"${val}"`;
+                    const val = rec[h] ?? '';
+                    const str = String(val).replace(/"/g, '""');
+                    return `"${str}"`;
                 });
                 lines.push(row.join(','));
             });
+
             const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `Content_Tracker_Azuraya_SADU_${new Date().toISOString().slice(0, 10)}.csv`;
+            a.download = `Database_Konten_Azuraya_SADU_${new Date().toISOString().slice(0, 10)}.csv`;
             a.click();
             URL.revokeObjectURL(url);
             showToast('File CSV berhasil diunduh!');
         }
 
         function importFromCSV(event) {
+            if (isViewOnlyMode) return;
             const file = event.target.files?.[0];
             if (!file) return;
+
             const reader = new FileReader();
             reader.onload = (e) => {
                 try {
-                    const text = String(e.target?.result || '');
-                    const rows = text.split(/\r?\n/).filter((line) => line.trim());
-                    if (rows.length < 2) throw new Error('CSV kosong');
-                    const headers = rows[0].split(',').map((h) => h.replace(/^"|"$/g, '').trim());
-                    const imported = rows.slice(1).map((line, i) => {
-                        const cols = line.match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g) || line.split(',');
-                        const obj = { id: 'imp-' + Date.now() + '-' + i };
+                    const text = e.target?.result || '';
+                    const lines = text.split(/\r?\n/).filter((l) => l.trim().length > 0);
+                    if (lines.length < 2) {
+                        showToast('File CSV kosong atau format tidak sesuai.', 'error');
+                        return;
+                    }
+                    const headers = lines[0].split(',').map((h) => h.replace(/^"|"$/g, '').trim());
+                    const imported = [];
+                    for (let i = 1; i < lines.length; i++) {
+                        const cols = lines[i].match(/(".*?"|[^",]+)(?=\s*,|\s*$)/g) || [];
+                        const obj = { id: `rec-csv-${Date.now()}-${i}` };
                         headers.forEach((h, idx) => {
                             const raw = (cols[idx] || '').replace(/^"|"$/g, '').replace(/""/g, '"').trim();
                             obj[h] = raw;
                         });
-                        return obj;
-                    });
-                    records = [...imported, ...records];
-                    saveToStorage();
-                    applyFilters();
-                    showToast(`Berhasil mengimpor ${imported.length} baris dari CSV!`);
+                        if (obj.title) {
+                            obj.views = Number(obj.views) || 0;
+                            obj.reach = Number(obj.reach) || obj.views;
+                            obj.likes = Number(obj.likes) || 0;
+                            obj.saves = Number(obj.saves) || 0;
+                            obj.shares = Number(obj.shares) || 0;
+                            obj.reposts = Number(obj.reposts) || 0;
+                            obj.videoLength = Number(obj.videoLength) || 0;
+                            obj.hookRate = Number(obj.hookRate) || 0;
+                            obj.ctaClicks = Number(obj.ctaClicks) || 0;
+                            obj.prodDuration = Number(obj.prodDuration) || 0;
+                            obj.revisionCount = Number(obj.revisionCount) || 0;
+                            imported.push(obj);
+                        }
+                    }
+                    if (imported.length > 0) {
+                        records = [...imported, ...records];
+                        saveToStorage();
+                        applyFilters();
+                        showToast(`Berhasil mengimpor ${imported.length} baris konten dari CSV!`);
+                    }
                 } catch (err) {
-                    showToast('Format CSV tidak dikenali.', 'error');
+                    showToast('Gagal membaca file CSV.', 'error');
                 }
                 event.target.value = '';
             };
@@ -2773,30 +2703,10 @@
         }
 
         // =========================================================
-        // 10. SHARE LINK, VIEW-ONLY MODE & WALLPAPER
+        // 11. SHARE LINK (PELIHAT) & WALLPAPER
         // =========================================================
-        function setViewOnlyMode(enabled, locked = false) {
-            if (isSharedLinkLocked && !enabled) {
-                showToast('Link ini dikunci khusus sebagai Pelihat (Read-Only).', 'error');
-                return;
-            }
-            isViewOnlyMode = Boolean(enabled);
-            if (locked) isSharedLinkLocked = true;
-            document.body.classList.toggle('view-only-mode', isViewOnlyMode);
-
-            const badge = document.getElementById('viewOnlyBadge');
-            const unlockBtn = document.getElementById('unlockEditorBtn');
-            if (badge) badge.classList.toggle('hidden', !isViewOnlyMode);
-            if (unlockBtn) unlockBtn.classList.toggle('hidden', isSharedLinkLocked);
-
-            if (isViewOnlyMode && !isSharedLinkLocked) {
-                showToast('Pratinjau Mode Pelihat aktif. Seluruh tombol edit disembunyikan.');
-            }
-            populateCreativeEvaluationFields();
-        }
-
-        function encodeDataForUrlParam(dataObj) {
-            const json = JSON.stringify(dataObj);
+        function encodeDataToUrlParam(data) {
+            const json = JSON.stringify(data);
             return btoa(unescape(encodeURIComponent(json)));
         }
 
@@ -2812,51 +2722,58 @@
         function openShareModal() {
             const modal = document.getElementById('shareViewerModal');
             const baseInput = document.getElementById('hostedBaseUrlInput');
-            if (baseInput) {
-                let savedUrl = '';
-                try { savedUrl = window.localStorage.getItem(HOSTED_URL_STORAGE_KEY) || ''; } catch (e) {}
-                if (!savedUrl && window.location.protocol.startsWith('http')) {
-                    savedUrl = window.location.origin + window.location.pathname;
+            if (!modal || !baseInput) return;
+
+            let savedBase = '';
+            try {
+                savedBase = window.localStorage.getItem(HOSTED_URL_STORAGE_KEY) || '';
+            } catch (e) {}
+
+            if (!savedBase) {
+                const loc = window.location.href.split('#')[0].split('?')[0];
+                if (!loc.startsWith('blob:') && !loc.startsWith('file:')) {
+                    savedBase = loc;
                 }
-                baseInput.value = savedUrl || 'https://habibraziq200-png.github.io/content-analytics-video-producer/';
             }
+            baseInput.value = savedBase;
             updateGeneratedShareLink();
             modal.classList.remove('hidden');
         }
 
         function closeShareModal() {
-            document.getElementById('shareViewerModal').classList.add('hidden');
+            document.getElementById('shareViewerModal')?.classList.add('hidden');
         }
 
         function updateGeneratedShareLink() {
             const baseInput = document.getElementById('hostedBaseUrlInput');
             const outInput = document.getElementById('generatedShareUrl');
             if (!baseInput || !outInput) return;
-            const base = baseInput.value.trim();
-            try { window.localStorage.setItem(HOSTED_URL_STORAGE_KEY, base); } catch (e) {}
-            const encoded = encodeDataForUrlParam(records);
-            const cleanBase = base.split('#')[0].split('?')[0];
-            outInput.value = `${cleanBase}?mode=view#v=${encoded}`;
+
+            const baseUrl = baseInput.value.trim();
+            try {
+                window.localStorage.setItem(HOSTED_URL_STORAGE_KEY, baseUrl);
+            } catch (e) {}
+
+            const encoded = encodeDataToUrlParam(records);
+            const cleanBase = baseUrl || window.location.href.split('#')[0].split('?')[0];
+            const sep = cleanBase.includes('?') ? '&' : '?';
+            outInput.value = `${cleanBase}${sep}mode=view#v=${encoded}`;
         }
 
         function copyShareUrl() {
             const outInput = document.getElementById('generatedShareUrl');
             if (!outInput) return;
             outInput.select();
-            outInput.setSelectionRange(0, 99999);
-            try {
-                document.execCommand('copy');
-                showToast('Link Pelihat (Read-Only) berhasil disalin!');
-            } catch (e) {
-                showToast('Silakan salin link secara manual.', 'error');
-            }
+            document.execCommand('copy');
+            showToast('Link Pelihat (Read-Only) berhasil disalin!');
         }
 
         function downloadAppHtmlFile() {
             const bakedScript = document.getElementById('baked-records-data');
             if (bakedScript) {
                 const payload = { records: records, meta: sopMeta };
-                bakedScript.textContent = JSON.stringify(payload).replace(/<\/script>/gi, '<\\/script>');
+                const safeJson = JSON.stringify(payload).replace(new RegExp('</' + 'script>', 'gi'), '<\\/script>');
+                bakedScript.textContent = safeJson;
             }
             const htmlContent = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
             const blob = new Blob([htmlContent], { type: 'text/html;charset=utf-8' });
@@ -2866,21 +2783,23 @@
             a.download = 'index.html';
             a.click();
             URL.revokeObjectURL(url);
-            showToast('File index.html dengan data tertanam berhasil diunduh.');
+            showToast('File index.html dengan data terbaru berhasil diunduh!');
         }
 
         function openWallpaperModal() {
-            document.getElementById('wallpaperModal').classList.remove('hidden');
+            document.getElementById('wallpaperModal')?.classList.remove('hidden');
         }
 
         function closeWallpaperModal() {
-            document.getElementById('wallpaperModal').classList.add('hidden');
+            document.getElementById('wallpaperModal')?.classList.add('hidden');
         }
 
         function applyWallpaperImage(url) {
             if (!url) return;
-            document.body.style.backgroundImage = `url('${url}')`;
-            try { window.localStorage.setItem(WALLPAPER_STORAGE_KEY, url); } catch (e) {}
+            document.body.style.backgroundImage = `url("${url}")`;
+            try {
+                window.localStorage.setItem(WALLPAPER_STORAGE_KEY, url);
+            } catch (e) {}
         }
 
         function handleWallpaperFile(event) {
@@ -2888,7 +2807,7 @@
             if (!file) return;
             const reader = new FileReader();
             reader.onload = (e) => {
-                applyWallpaperImage(String(e.target?.result || ''));
+                applyWallpaperImage(e.target?.result);
                 closeWallpaperModal();
                 showToast('Wallpaper kustom berhasil dipasang!');
             };
@@ -2897,20 +2816,23 @@
 
         function applyWallpaperFromUrl() {
             const url = document.getElementById('wallpaperUrlInput')?.value.trim();
-            if (!url) return;
-            applyWallpaperImage(url);
-            closeWallpaperModal();
-            showToast('Wallpaper dari URL berhasil dipasang!');
+            if (url) {
+                applyWallpaperImage(url);
+                closeWallpaperModal();
+                showToast('Wallpaper dari URL berhasil dipasang!');
+            }
         }
 
         function resetWallpaper() {
-            document.body.style.backgroundImage = '';
-            try { window.localStorage.removeItem(WALLPAPER_STORAGE_KEY); } catch (e) {}
-            showToast('Background dikembalikan ke tema gelap standar.');
+            document.body.style.backgroundImage = 'none';
+            try {
+                window.localStorage.removeItem(WALLPAPER_STORAGE_KEY);
+            } catch (e) {}
+            showToast('Background dikembalikan ke tema default.');
         }
 
         // =========================================================
-        // 11. INISIALISASI SAAT HALAMAN DIBUKA
+        // 12. INISIALISASI SAAT HALAMAN DIMUAT
         // =========================================================
         function loadBakedRecords() {
             try {
