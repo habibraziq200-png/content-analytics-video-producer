@@ -5698,5 +5698,454 @@
             }
         });
     </script>
+    <!-- ==================== 4-SLOT GOOGLE SHEETS AUTO-SYNC MODULE ==================== -->
+<div id="gsyncFloatingBar" style="position:fixed;bottom:18px;right:18px;z-index:9990;display:flex;gap:8px;align-items:center;background:#0f172a;border:1px solid #334155;padding:8px 12px;border-radius:999px;box-shadow:0 10px 25px rgba(0,0,0,.45);font-family:inherit;">
+  <span id="gsyncBadge" style="font-size:12px;color:#94a3b8;padding:0 6px;">Sheets: 4 URL siap</span>
+  <button type="button" onclick="syncAllFourSheets()" style="background:#10b981;color:#052e16;font-weight:700;border:none;border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;">
+    ↻ Sync Sekarang
+  </button>
+  <button type="button" onclick="openGsyncModal()" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer;">
+    ⚙ 4 Link Sheets
+  </button>
+</div>
+
+<div id="gsyncModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(2,6,23,.8);backdrop-filter:blur(4px);align-items:center;justify-content:center;padding:16px;">
+  <div style="background:#0f172a;border:1px solid #334155;border-radius:16px;max-width:680px;width:100%;padding:22px;color:#f8fafc;max-height:90vh;overflow-y:auto;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+      <h3 style="margin:0;font-size:18px;">🔗 Koneksi 4 Google Sheets per Role Tim</h3>
+      <button type="button" onclick="closeGsyncModal()" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">✕</button>
+    </div>
+    <p style="font-size:13px;color:#94a3b8;margin-top:0;line-height:1.5;">
+      Ke-4 URL Web App milik tim sudah terisi. Klik <b>⬆ Inisialisasi / Push ke Sheets</b> sekali saja untuk membentuk tab &amp; header kolom di sheet kosong, lalu gunakan <b>⬇ Pull &amp; Gabung Data Tim</b> untuk menarik data terbaru.
+    </p>
+
+    <div style="display:grid;gap:12px;margin:14px 0;">
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#38bdf8;margin-bottom:4px;">1. Content Strategist &amp; Video Producer</label>
+        <input id="gsUrlCsvp" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;box-sizing:border-box;padding:9px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:13px;">
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#c084fc;margin-bottom:4px;">2. Brand &amp; Creative Strategist</label>
+        <input id="gsUrlBcs" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;box-sizing:border-box;padding:9px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:13px;">
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#fbbf24;margin-bottom:4px;">3. CRM &amp; Customer Experience Specialist</label>
+        <input id="gsUrlCrm" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;box-sizing:border-box;padding:9px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:13px;">
+      </div>
+      <div>
+        <label style="display:block;font-size:12px;font-weight:600;color:#34d399;margin-bottom:4px;">4. Social Media Specialist</label>
+        <input id="gsUrlSms" type="url" placeholder="https://script.google.com/macros/s/.../exec" style="width:100%;box-sizing:border-box;padding:9px 12px;border-radius:8px;border:1px solid #334155;background:#1e293b;color:#fff;font-size:13px;">
+      </div>
+    </div>
+
+    <div id="gsyncLog" style="font-size:12px;color:#cbd5e1;background:#020617;border:1px solid #1e293b;border-radius:8px;padding:10px;min-height:36px;margin-bottom:14px;">
+      Status: 4 URL Web App siap dipakai.
+    </div>
+
+    <div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;">
+      <button type="button" onclick="saveGsyncUrls()" style="background:#3b82f6;color:#fff;border:none;border-radius:8px;padding:9px 14px;font-weight:600;font-size:13px;cursor:pointer;">
+        💾 Simpan URL
+      </button>
+      <button type="button" onclick="pushAllFourSheets()" style="background:#f59e0b;color:#0f172a;border:none;border-radius:8px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;">
+        ⬆ Inisialisasi / Push ke Sheets
+      </button>
+      <button type="button" onclick="syncAllFourSheets()" style="background:#10b981;color:#052e16;border:none;border-radius:8px;padding:9px 14px;font-weight:700;font-size:13px;cursor:pointer;">
+        ⬇ Pull &amp; Gabung Data Tim
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function() {
+  const GSYNC_STORAGE_KEY = 'azuraya_sadu_gsync_urls_v1';
+  const DEFAULT_GSYNC_URLS = {
+    csvp: 'https://script.google.com/macros/s/AKfycbzm62cUzhTWoZcExumRGJA3mbuJwVDTkGMTpuqm8MwxTViL7cpUA2q8fXR-jvjiIXw_/exec',
+    bcs: 'https://script.google.com/macros/s/AKfycbyZ9nYiCcetalZV0WhEzG02cyUn2hZ3qSatbiEs8ZFiGqRL_f75jD0YTKvj1NLt_e0/exec',
+    crm: 'https://script.google.com/macros/s/AKfycby5m3_uVN2_u60uebIfsl4OOIwcmdfLdPfUB3UEvGagI4gNasuamwO0-QPUsuwGV_xsEA/exec',
+    sms: 'https://script.google.com/macros/s/AKfycbxx42Kurz7vT_j2E9kAkrljuNjTi5wl6Ya9yUl8AYrd8MfA4GErhFJ6bnTeAL6f343L/exec'
+  };
+
+  function getGsyncUrls() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(GSYNC_STORAGE_KEY));
+      return { ...DEFAULT_GSYNC_URLS, ...(saved || {}) };
+    } catch {
+      return { ...DEFAULT_GSYNC_URLS };
+    }
+  }
+
+  function setGsyncStatus(msg, color = '#94a3b8') {
+    const badge = document.getElementById('gsyncBadge');
+    const log = document.getElementById('gsyncLog');
+    if (badge) { badge.textContent = msg; badge.style.color = color; }
+    if (log) { log.textContent = msg; log.style.color = color; }
+  }
+
+  window.openGsyncModal = function() {
+    const urls = getGsyncUrls();
+    document.getElementById('gsUrlCsvp').value = urls.csvp || '';
+    document.getElementById('gsUrlBcs').value = urls.bcs || '';
+    document.getElementById('gsUrlCrm').value = urls.crm || '';
+    document.getElementById('gsUrlSms').value = urls.sms || '';
+    document.getElementById('gsyncModal').style.display = 'flex';
+  };
+
+  window.closeGsyncModal = function() {
+    document.getElementById('gsyncModal').style.display = 'none';
+  };
+
+  window.saveGsyncUrls = function() {
+    const urls = {
+      csvp: document.getElementById('gsUrlCsvp').value.trim(),
+      bcs: document.getElementById('gsUrlBcs').value.trim(),
+      crm: document.getElementById('gsUrlCrm').value.trim(),
+      sms: document.getElementById('gsUrlSms').value.trim()
+    };
+    localStorage.setItem(GSYNC_STORAGE_KEY, JSON.stringify(urls));
+    const activeCount = Object.values(urls).filter(Boolean).length;
+    setGsyncStatus(`Tersimpan (${activeCount}/4 sheet aktif)`, '#38bdf8');
+  };
+
+  function makeContentKey(tanggal, brand, judul) {
+    return [
+      String(tanggal || '').trim().toLowerCase(),
+      String(brand || '').trim().toLowerCase(),
+      String(judul || '').trim().toLowerCase()
+    ].join('||');
+  }
+
+  window.pushAllFourSheets = async function() {
+    saveGsyncUrls();
+    const urls = getGsyncUrls();
+    const currentRecords = Array.isArray(window.records) ? window.records : [];
+    const safeRecords = currentRecords.length > 0 ? currentRecords : [{
+      date: new Date().toISOString().slice(0, 10),
+      brand: 'Azuraya',
+      project: 'Contoh Proyek',
+      projectGoal: 'Target Views 100rb',
+      targetViews: 100000,
+      title: 'Contoh Judul Konten',
+      pillar: 'Education',
+      funnel: 'TOFU',
+      status: 'Planning',
+      planResult: 'Konsep awal siap',
+      statusNote: '',
+      videoDuration: '00:45',
+      prodDuration: '2 Hari',
+      revisions: 0,
+      picCsvp: '',
+      categoryBcs: 'Soft Selling',
+      objective: 'Awareness',
+      hookType: 'Question Hook',
+      hookRate: 0,
+      picBcs: '',
+      platform: 'Instagram Reels',
+      format: 'Short Video',
+      views: 0,
+      reach: 0,
+      engagement: 0,
+      ctaStore: 0,
+      followerPct: 50,
+      nonFollowerPct: 50,
+      manPct: 50,
+      womenPct: 50,
+      picSms: ''
+    }];
+
+    const tasks = [];
+
+    if (urls.csvp) {
+      tasks.push(postToSheet(urls.csvp, {
+        'Content_Strategist_Producer': safeRecords.map(r => ({
+          'Tanggal': r.date || '',
+          'Brand': r.brand || '',
+          'Proyek': r.project || '',
+          'Goals Proyek': r.projectGoal || '',
+          'Target Views': r.targetViews || 0,
+          'Judul Konten': r.title || '',
+          'Status Produksi': r.status || 'Planning',
+          'Hasil Plan': r.planResult || '',
+          'Keterangan Pending/Delayed': r.statusNote || '',
+          'Durasi Video': r.videoDuration || '',
+          'Durasi Produksi': r.prodDuration || '',
+          'Jumlah Revisi': r.revisions || 0,
+          'PIC Content Strategist & Video Producer': r.picCsvp || ''
+        }))
+      }));
+    }
+
+    if (urls.bcs) {
+      tasks.push(postToSheet(urls.bcs, {
+        'Brand_Creative_Strategist': safeRecords.map(r => ({
+          'Tanggal': r.date || '',
+          'Brand': r.brand || '',
+          'Proyek': r.project || '',
+          'Judul Konten': r.title || '',
+          'Content Pillar': r.pillar || '',
+          'Funnel Stage': r.funnel || '',
+          'Category (BCS)': r.categoryBcs || r.category || '',
+          'Objective': r.objective || '',
+          'Jenis Hook': r.hookType || '',
+          '3s Hook Rate (%)': r.hookRate || 0,
+          'PIC Brand & Creative Strategist': r.picBcs || ''
+        }))
+      }));
+    }
+
+    if (urls.crm) {
+      const wb = window.crmWorkbook || {};
+      const dataRows = (wb.data && wb.data.length) ? wb.data : [{
+        tanggal: new Date().toISOString().slice(0, 10), pelanggan: '+62 812-0000-0000', channel: 'WhatsApp',
+        kategori: 'Informasi Produk', produk: 'Liquid', keluhan: 'Tanya stok', solusi: 'Diarahkan ke cabang',
+        status: 'Selesai', rating: 5, catatan: ''
+      }];
+      const redeemRows = (wb.redeeman && wb.redeeman.length) ? wb.redeeman : [{
+        tanggal: new Date().toISOString().slice(0, 10), cabang: 'Ampera', customer: 'Contoh Member',
+        idMember: '2607 0022 4800 0001', produkRedeem: 'Tumbler HN136', keterangan: ''
+      }];
+      const produkRows = (wb.produkRedeem && wb.produkRedeem.length) ? wb.produkRedeem : [{
+        namaBarang: 'Tumbler HN136', jumlah: 1
+      }];
+      const broadcastRows = (wb.broadcast && wb.broadcast.length) ? wb.broadcast : [{
+        tanggal: new Date().toISOString().slice(0, 10), namaAkun: 'contoh_akun', kampus: 'Untan',
+        waktuChat: '10.00 AM', waktuRespon: '10.05 AM', keterangan: ''
+      }];
+
+      tasks.push(postToSheet(urls.crm, {
+        'Data': dataRows.map(d => ({
+          'Tanggal': d.tanggal || '', 'Nama/No Pelanggan': d.pelanggan || '', 'Channel': d.channel || '',
+          'Kategori': d.kategori || '', 'Produk': d.produk || '', 'Detail Pertanyaan/Keluhan': d.keluhan || '',
+          'Tindakan/Solusi': d.solusi || '', 'Status': d.status || '', 'Rating (1-5)': d.rating || '', 'Catatan': d.catatan || ''
+        })),
+        'Redeeman': redeemRows.map((r, i) => ({
+          'No': i + 1, 'Tanggal': r.tanggal || '', 'Cabang': r.cabang || '',
+          'Nama Customer': r.customer || '', 'Id Member': r.idMember || '',
+          'Produk Redeem': r.produkRedeem || '', 'Keterangan': r.keterangan || ''
+        })),
+        'Produk Redeem': produkRows.map(p => ({
+          'Nama Barang': p.namaBarang || '', 'Jumlah': p.jumlah || 0
+        })),
+        'Broadcast': broadcastRows.map(b => ({
+          'Tanggal': b.tanggal || '', 'Nama Akun': b.namaAkun || '', 'Kampus': b.kampus || '',
+          'Waktu Chat': b.waktuChat || '', 'Waktu Respon': b.waktuRespon || '', 'Keterangan': b.keterangan || ''
+        }))
+      }));
+    }
+
+    if (urls.sms) {
+      tasks.push(postToSheet(urls.sms, {
+        'Social_Media_Specialist': safeRecords.map(r => ({
+          'Tanggal': r.date || '',
+          'Brand': r.brand || '',
+          'Proyek': r.project || '',
+          'Judul Konten': r.title || '',
+          'Platform': r.platform || '',
+          'Type Konten': r.format || r.type || '',
+          'Views': r.views || 0,
+          'Reach': r.reach || 0,
+          'Engagement': r.engagement || 0,
+          'ER (%)': r.reach > 0 ? Number(((r.engagement / r.reach) * 100).toFixed(2)) : 0,
+          'CTA Toko': r.ctaStore || 0,
+          'Follower (%)': r.followerPct ?? 50,
+          'Non-Follower (%)': r.nonFollowerPct ?? 50,
+          'Man (%)': r.manPct ?? 50,
+          'Women (%)': r.womenPct ?? 50,
+          'PIC Social Media Specialist': r.picSms || ''
+        }))
+      }));
+    }
+
+    if (tasks.length === 0) {
+      setGsyncStatus('Isi minimal 1 URL Google Sheets dulu.', '#f87171');
+      return;
+    }
+
+    setGsyncStatus('Mengirim struktur & data ke 4 Google Sheets...', '#fbbf24');
+    try {
+      await Promise.all(tasks);
+      setGsyncStatus(`Berhasil Push ke ${tasks.length} Google Sheets (${new Date().toLocaleTimeString('id-ID')})`, '#34d399');
+    } catch (err) {
+      setGsyncStatus('Gagal Push: ' + err.message, '#f87171');
+    }
+  };
+
+  async function postToSheet(url, tables) {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ tables })
+    });
+    const json = await res.json();
+    if (json.status !== 'saved') throw new Error(json.message || 'Gagal menyimpan');
+    return json;
+  }
+
+  window.syncAllFourSheets = async function() {
+    const urls = getGsyncUrls();
+    const activeEntries = Object.entries(urls).filter(([, u]) => Boolean(u));
+    if (activeEntries.length === 0) {
+      setGsyncStatus('Sheets: Belum diatur (klik ⚙ 4 Link Sheets)', '#94a3b8');
+      return;
+    }
+
+    setGsyncStatus(`Menarik data dari ${activeEntries.length} Google Sheets...`, '#fbbf24');
+
+    try {
+      const responses = {};
+      await Promise.all(activeEntries.map(async ([roleKey, url]) => {
+        const res = await fetch(url);
+        const json = await res.json();
+        if (json.status === 'ok') responses[roleKey] = json.sheets || {};
+      }));
+
+      const mergedMap = new Map();
+      (Array.isArray(window.records) ? window.records : []).forEach(rec => {
+        const k = makeContentKey(rec.date, rec.brand, rec.title);
+        if (k !== '||||') mergedMap.set(k, { ...rec });
+      });
+
+      const getOrCreateRec = (row) => {
+        const date = row['Tanggal'] || new Date().toISOString().slice(0, 10);
+        const brand = row['Brand'] || 'Azuraya';
+        const title = row['Judul Konten'] || '';
+        const key = makeContentKey(date, brand, title);
+        if (!mergedMap.has(key)) {
+          mergedMap.set(key, {
+            id: 'gs_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+            date, brand, title,
+            project: row['Proyek'] || '',
+            views: 0, reach: 0, engagement: 0, ctaStore: 0,
+            followerPct: 50, nonFollowerPct: 50, manPct: 50, womenPct: 50
+          });
+        }
+        return mergedMap.get(key);
+      };
+
+      if (responses.csvp) {
+        Object.values(responses.csvp).flat().forEach(r => {
+          if (!r['Judul Konten']) return;
+          const rec = getOrCreateRec(r);
+          if (r['Proyek']) rec.project = r['Proyek'];
+          if (r['Goals Proyek'] !== undefined) rec.projectGoal = r['Goals Proyek'];
+          if (r['Target Views'] !== undefined) rec.targetViews = Number(r['Target Views']) || 0;
+          if (r['Status Produksi']) rec.status = r['Status Produksi'];
+          if (r['Hasil Plan'] !== undefined) rec.planResult = r['Hasil Plan'];
+          if (r['Keterangan Pending/Delayed'] !== undefined) rec.statusNote = r['Keterangan Pending/Delayed'];
+          if (r['Durasi Video'] !== undefined) rec.videoDuration = r['Durasi Video'];
+          if (r['Durasi Produksi'] !== undefined) rec.prodDuration = r['Durasi Produksi'];
+          if (r['Jumlah Revisi'] !== undefined) rec.revisions = Number(r['Jumlah Revisi']) || 0;
+          if (r['PIC Content Strategist & Video Producer']) rec.picCsvp = r['PIC Content Strategist & Video Producer'];
+        });
+      }
+
+      if (responses.bcs) {
+        Object.values(responses.bcs).flat().forEach(r => {
+          if (!r['Judul Konten']) return;
+          const rec = getOrCreateRec(r);
+          if (r['Proyek'] && !rec.project) rec.project = r['Proyek'];
+          if (r['Content Pillar']) rec.pillar = r['Content Pillar'];
+          if (r['Funnel Stage']) rec.funnel = r['Funnel Stage'];
+          if (r['Category (BCS)']) { rec.categoryBcs = r['Category (BCS)']; rec.category = r['Category (BCS)']; }
+          if (r['Objective']) rec.objective = r['Objective'];
+          if (r['Jenis Hook']) rec.hookType = r['Jenis Hook'];
+          if (r['3s Hook Rate (%)'] !== undefined) rec.hookRate = Number(r['3s Hook Rate (%)']) || 0;
+          if (r['PIC Brand & Creative Strategist']) rec.picBcs = r['PIC Brand & Creative Strategist'];
+        });
+      }
+
+      if (responses.sms) {
+        Object.values(responses.sms).flat().forEach(r => {
+          if (!r['Judul Konten']) return;
+          const rec = getOrCreateRec(r);
+          if (r['Proyek'] && !rec.project) rec.project = r['Proyek'];
+          if (r['Platform']) rec.platform = r['Platform'];
+          if (r['Type Konten']) { rec.format = r['Type Konten']; rec.type = r['Type Konten']; }
+          if (r['Views'] !== undefined) rec.views = Number(r['Views']) || 0;
+          if (r['Reach'] !== undefined) rec.reach = Number(r['Reach']) || 0;
+          if (r['Engagement'] !== undefined) rec.engagement = Number(r['Engagement']) || 0;
+          if (r['CTA Toko'] !== undefined) rec.ctaStore = Number(r['CTA Toko']) || 0;
+          if (r['Follower (%)'] !== undefined) rec.followerPct = Number(r['Follower (%)']) || 0;
+          if (r['Non-Follower (%)'] !== undefined) rec.nonFollowerPct = Number(r['Non-Follower (%)']) || 0;
+          if (r['Man (%)'] !== undefined) rec.manPct = Number(r['Man (%)']) || 0;
+          if (r['Women (%)'] !== undefined) rec.womenPct = Number(r['Women (%)']) || 0;
+          if (r['PIC Social Media Specialist']) rec.picSms = r['PIC Social Media Specialist'];
+        });
+      }
+
+      if (responses.csvp || responses.bcs || responses.sms) {
+        window.records = Array.from(mergedMap.values());
+        if (typeof saveToStorage === 'function') saveToStorage();
+      }
+
+      if (responses.crm && window.crmWorkbook) {
+        const crmSheets = responses.crm;
+        if (Array.isArray(crmSheets['Data'])) {
+          window.crmWorkbook.data = crmSheets['Data'].map((d, idx) => ({
+            id: 'crm_d_' + idx,
+            tanggal: d['Tanggal'] || '',
+            pelanggan: d['Nama/No Pelanggan'] || '',
+            channel: d['Channel'] || 'WhatsApp',
+            kategori: d['Kategori'] || 'Informasi Produk',
+            produk: d['Produk'] || '',
+            keluhan: d['Detail Pertanyaan/Keluhan'] || '',
+            solusi: d['Tindakan/Solusi'] || '',
+            status: d['Status'] || 'Menunggu Pelanggan',
+            rating: d['Rating (1-5)'] || '',
+            catatan: d['Catatan'] || ''
+          }));
+        }
+        if (Array.isArray(crmSheets['Redeeman'])) {
+          window.crmWorkbook.redeeman = crmSheets['Redeeman'].map((r, idx) => ({
+            id: 'crm_r_' + idx,
+            tanggal: r['Tanggal'] || '',
+            cabang: r['Cabang'] || '',
+            customer: r['Nama Customer'] || '',
+            idMember: r['Id Member'] || '',
+            produkRedeem: r['Produk Redeem'] || '',
+            keterangan: r['Keterangan'] || ''
+          }));
+        }
+        if (Array.isArray(crmSheets['Produk Redeem'])) {
+          window.crmWorkbook.produkRedeem = crmSheets['Produk Redeem'].map((p, idx) => ({
+            id: 'crm_p_' + idx,
+            namaBarang: p['Nama Barang'] || '',
+            jumlah: Number(p['Jumlah']) || 0
+          }));
+        }
+        if (Array.isArray(crmSheets['Broadcast'])) {
+          window.crmWorkbook.broadcast = crmSheets['Broadcast'].map((b, idx) => ({
+            id: 'crm_b_' + idx,
+            tanggal: b['Tanggal'] || '',
+            namaAkun: b['Nama Akun'] || '',
+            kampus: b['Kampus'] || '',
+            waktuChat: b['Waktu Chat'] || '',
+            waktuRespon: b['Waktu Respon'] || '',
+            keterangan: b['Keterangan'] || ''
+          }));
+        }
+        if (typeof saveCrmWorkbook === 'function') saveCrmWorkbook();
+      }
+
+      if (typeof renderAll === 'function') renderAll();
+      else {
+        if (typeof applyFilters === 'function') applyFilters();
+        if (typeof renderCrmModule === 'function') renderCrmModule();
+      }
+
+      setGsyncStatus(`Tersinkron (${activeEntries.length}/4 sheets • ${new Date().toLocaleTimeString('id-ID')})`, '#34d399');
+    } catch (err) {
+      setGsyncStatus('Error Sync: ' + err.message, '#f87171');
+    }
+  };
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const urls = getGsyncUrls();
+    if (Object.values(urls).some(Boolean)) {
+      setTimeout(() => window.syncAllFourSheets(), 800);
+    }
+  });
+})();
+</script>
 </body>
 </html>
