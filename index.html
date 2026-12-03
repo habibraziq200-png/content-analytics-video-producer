@@ -6020,7 +6020,6 @@
       rec.womenPct = pickNum(r, ['Gender Women (%)', 'Women (%)', 'womenPct', 'genderWomenPct'], rec.womenPct ?? 50);
     }
 
-    // Tandai divisi berdasarkan kolom PIC di sheet atau otomatis dari asal sheet-nya
     const picCsvp = pickFirst(r, ['PIC Content Strategist & Video Producer', 'PIC CSVP'], '');
     if (picCsvp) rec.picCsvp = picCsvp;
     else if (sourceRoleKey === 'csvp' && !rec.picCsvp) rec.picCsvp = ROLE_LABELS.csvp;
@@ -6037,23 +6036,91 @@
     if (picCrm) rec.picCrm = picCrm;
     else if (sourceRoleKey === 'crm' && !rec.picCrm) rec.picCrm = ROLE_LABELS.crm;
 
-    if (rec.picCsvp) rec.csvpPic = rec.picCsvp;
-    if (rec.picBcs) rec.bcsPic = rec.picBcs;
-    if (rec.picSms) rec.smsPic = rec.picSms;
-    if (rec.picCrm) rec.crmPic = rec.picCrm;
+    // Variasi nama properti PIC / Crew yang umum dipakai filter utama
+    rec.picContent = rec.picCsvp || '';
+    rec.picBrand = rec.picBcs || '';
+    rec.picSocial = rec.picSms || '';
+    rec.picSocmed = rec.picSms || '';
+    rec.csvpPic = rec.picCsvp || '';
+    rec.bcsPic = rec.picBcs || '';
+    rec.smsPic = rec.picSms || '';
+    rec.crmPic = rec.picCrm || '';
+
+    rec.crewCsvp = Boolean(rec.picCsvp);
+    rec.crewBcs = Boolean(rec.picBcs);
+    rec.crewSms = Boolean(rec.picSms);
+    rec.crewCrm = Boolean(rec.picCrm);
+    rec.pics = {
+      csvp: rec.picCsvp || '',
+      bcs: rec.picBcs || '',
+      crm: rec.picCrm || '',
+      sms: rec.picSms || ''
+    };
 
     const activeCrews = [];
-    if (rec.picCsvp) activeCrews.push(ROLE_LABELS.csvp);
-    if (rec.picBcs) activeCrews.push(ROLE_LABELS.bcs);
-    if (rec.picSms) activeCrews.push(ROLE_LABELS.sms);
-    if (rec.picCrm) activeCrews.push(ROLE_LABELS.crm);
+    const activeKeys = [];
+    if (rec.picCsvp) { activeCrews.push(ROLE_LABELS.csvp); activeKeys.push('csvp'); }
+    if (rec.picBcs) { activeCrews.push(ROLE_LABELS.bcs); activeKeys.push('bcs'); }
+    if (rec.picSms) { activeCrews.push(ROLE_LABELS.sms); activeKeys.push('sms'); }
+    if (rec.picCrm) { activeCrews.push(ROLE_LABELS.crm); activeKeys.push('crm'); }
 
-    if (activeCrews.length > 0) {
-      rec.crews = activeCrews;
-      rec.roles = activeCrews;
-      rec.crew = activeCrews.join(', ');
-      rec.role = activeCrews[0];
-      rec.division = activeCrews[0];
+    rec.crews = activeCrews;
+    rec.crewKeys = activeKeys;
+    rec.roles = activeCrews;
+    rec.crew = activeCrews[0] || '';
+    rec.role = activeCrews[0] || '';
+    rec.division = activeCrews[0] || '';
+    rec.divisi = activeCrews[0] || '';
+  }
+
+  // Deteksi otomatis properti crew/divisi yang dicek oleh fungsi filter di script utama index.html
+  function syncCrewFieldsWithMainApp(recordsList) {
+    try {
+      const sources = [];
+      if (typeof applyFilters === 'function') sources.push(applyFilters.toString());
+      if (typeof renderAll === 'function') sources.push(renderAll.toString());
+      if (typeof renderTable === 'function') sources.push(renderTable.toString());
+      const codeText = sources.join('\n');
+      if (!codeText) return;
+
+      // Cari properti objek yang diakses di dekat nama divisi / crew
+      const propMatches = codeText.matchAll(/\b(?:r|rec|item|row)\.([a-zA-Z0-9_]+)\b/g);
+      const detectedProps = new Set();
+      for (const m of propMatches) {
+        const prop = m[1];
+        if (/crew|pic|divisi|division|role|tim|team|owner|dept|specialist|strategist|producer|crm/i.test(prop)) {
+          detectedProps.add(prop);
+        }
+      }
+
+      const usesArrayIncludes = /\.(crew|crews|divisi|divisions|roles|tim|team)\.includes\s*\(/i.test(codeText);
+
+      recordsList.forEach(rec => {
+        const activeCrews = Array.isArray(rec.crews) ? rec.crews : [];
+        if (usesArrayIncludes) {
+          rec.crew = activeCrews;
+          rec.divisi = activeCrews;
+        }
+        detectedProps.forEach(prop => {
+          if (rec[prop] !== undefined && rec[prop] !== '') return;
+          const lower = prop.toLowerCase();
+          if (lower.includes('csvp') || lower.includes('content') || lower.includes('producer')) {
+            rec[prop] = rec.picCsvp || '';
+          } else if (lower.includes('bcs') || lower.includes('brand') || lower.includes('creative')) {
+            rec[prop] = rec.picBcs || '';
+          } else if (lower.includes('sms') || lower.includes('social') || lower.includes('socmed')) {
+            rec[prop] = rec.picSms || '';
+          } else if (lower.includes('crm') || lower.includes('customer')) {
+            rec[prop] = rec.picCrm || '';
+          } else if (usesArrayIncludes || lower.endsWith('s') || lower.includes('list')) {
+            rec[prop] = activeCrews;
+          } else {
+            rec[prop] = activeCrews[0] || '';
+          }
+        });
+      });
+    } catch {
+      // Abaikan jika fungsi utama tidak terekspos
     }
   }
 
@@ -6417,6 +6484,7 @@
 
     const finalRecords = Array.from(mergedMap.values());
     if (responses.csvp || responses.bcs || responses.sms) {
+      syncCrewFieldsWithMainApp(finalRecords);
       setAppRecords(finalRecords);
       if (typeof saveToStorage === 'function') saveToStorage();
     }
