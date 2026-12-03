@@ -4879,6 +4879,206 @@
             });
         }
 
+        function buildRoleReportTextForPdf(roleKey, brandFilter, scopedRecords) {
+            const roleMeta = CREW_ROLE_META[roleKey] || CREW_ROLE_META.producer;
+            const brandLabel = brandFilter && brandFilter !== 'ALL' ? brandFilter : 'Semua Brand (Azuraya & SADU)';
+            const list = Array.isArray(scopedRecords) ? scopedRecords : getRoleFilteredRecords(roleKey, brandFilter);
+
+            const finalCount = list.filter((r) => r.funnel === 'Final').length;
+            const totalViews = list.reduce((s, r) => s + (Number(r.views) || 0), 0);
+            const totalReach = list.reduce((s, r) => s + (Number(r.reach) || Number(r.views) || 0), 0);
+            const totalEng = list.reduce((s, r) => s + (Number(r.likes) || 0) + (Number(r.saves) || 0) + (Number(r.shares) || 0) + (Number(r.reposts) || 0), 0);
+            const avgER = totalViews > 0 ? ((totalEng / totalViews) * 100).toFixed(2) : '0.00';
+            const avgHook = list.length > 0 ? (list.reduce((s, r) => s + (Number(r.hookRate) || 0), 0) / list.length).toFixed(1) : '0.0';
+            const totalCta = list.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
+            const totalRev = list.reduce((s, r) => s + (Number(r.revisionCount) || 0), 0);
+
+            const topItem = [...list].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0))[0];
+            const ev = sopMeta.roleEvaluations?.[roleKey] || DEFAULT_ROLE_EVAL();
+            const evalCfg = getEvaluationFieldConfig(roleKey);
+
+            const lines = [
+                `============================================================`,
+                `LAPORAN EVALUASI & PERFORMA DIVISI`,
+                `Role / Divisi : ${roleMeta.label.toUpperCase()}`,
+                `Brand         : ${brandLabel}`,
+                `============================================================`,
+                ``,
+                `1. RINGKASAN KINERJA ROLE (${roleMeta.shortLabel.toUpperCase()})`,
+                `- Total Konten Terkait : ${list.length} konten (${finalCount} Final)`,
+                `- Total Views           : ${formatNumber(totalViews)}`,
+                `- Total Reach           : ${formatNumber(totalReach)}`,
+                `- Total Engagement      : ${formatNumber(totalEng)} (Avg. ER: ${avgER}%)`,
+                `- Avg. 3s Hook Rate     : ${avgHook}%`,
+                `- Total CTA ke Toko     : ${formatNumber(totalCta)} klik`,
+                `- Total Revisi Tercatat : ${totalRev}x`
+            ];
+
+            if (roleKey === 'crm') {
+                const mSt = computeMonthlyStats(activeCrmReportMonth, activeCrmReportYear);
+                lines.push(
+                    ``,
+                    `1B. RINGKASAN OPERASIONAL CRM, REDEEMAN & BROADCAST`,
+                    `- Total Tiket CS (${mSt.month}/${mSt.year}) : ${mSt.totalTiket} (Selesai: ${mSt.tiketSelesai} | Belum: ${mSt.belumSelesai})`,
+                    `- Total Redeeman Cabang    : ${mSt.branchTotal}`,
+                    `- Log Broadcast Kampus     : ${(crmWorkbook?.broadcast || []).length} akun`
+                );
+            }
+
+            lines.push(
+                ``,
+                `2. TOP PERFORMING CONTENT (${roleMeta.shortLabel.toUpperCase()})`,
+                topItem
+                    ? `- [${topItem.brand}] ${topItem.title}\n  PIC Role: ${topItem[roleMeta.field] || '-'} | Views: ${formatNumber(topItem.views)} | ER: ${calculateER(topItem).toFixed(2)}% | CTA: ${topItem.ctaClicks}`
+                    : `- Belum ada konten tersedia.`,
+                ``,
+                `3. EVALUASI & ACTION PLAN (${roleMeta.shortLabel.toUpperCase()})`,
+                `- ${evalCfg.hook.reportKey}          : ${ev.hook || '-'}`,
+                `- ${evalCfg.visual.reportKey}       : ${ev.visual || '-'}`,
+                `- ${evalCfg.story.reportKey}        : ${ev.story || '-'}`,
+                `- ${evalCfg.message.reportKey}  : ${ev.message || '-'}`,
+                `- ${evalCfg.recommendation.reportKey}     : ${ev.recommendation || '-'}`
+            );
+
+            return lines.join('\n');
+        }
+
+        function buildDivisionSpecificPrintBlocks(roleKey, list) {
+            if (roleKey === 'producer') {
+                const revRows = list.filter((r) => (Number(r.revisionCount) || 0) > 0 || r.funnel === 'Pending' || r.funnel === 'Delayed' || r.funnel === 'Revisi');
+                return `
+                    <div class="print-section-title">2B. SOP Produksi, Durasi &amp; Catatan Revisi (Video Producer)</div>
+                    <div class="print-box print-avoid-break" style="margin-bottom:10px;">
+                        <div style="font-size:7.6pt;margin-bottom:5px;">
+                            <strong>Target Bulanan:</strong> ${Number(sopMeta.monthlyTarget) || 24} Video &bull;
+                            <strong>Final:</strong> ${list.filter((r) => r.funnel === 'Final').length} &bull;
+                            <strong>Avg. Durasi Produksi:</strong> ${list.length ? (list.reduce((s, r) => s + (Number(r.prodDuration) || 0), 0) / list.length).toFixed(1) : '0.0'} Hari
+                        </div>
+                        <table class="print-table" style="margin-bottom:0;">
+                            <thead>
+                                <tr>
+                                    <th style="width:12%;">Tanggal</th>
+                                    <th style="width:34%;">Judul Konten</th>
+                                    <th style="width:12%;">Status</th>
+                                    <th style="width:10%;">Revisi</th>
+                                    <th style="width:32%;">Penyebab Revisi / Keterangan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${revRows.length ? revRows.map((r) => `
+                                    <tr>
+                                        <td>${escapeHtml(r.date)}</td>
+                                        <td>${escapeHtml(r.title)}</td>
+                                        <td>${escapeHtml(r.funnel)}</td>
+                                        <td>${Number(r.revisionCount) || 0}x</td>
+                                        <td>${escapeHtml((r.revisionReason && r.revisionReason !== '-') ? r.revisionReason : (r.statusNote || '-'))}</td>
+                                    </tr>
+                                `).join('') : `<tr><td colspan="5">Tidak ada catatan revisi/pending/delayed pada cakupan ini.</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            if (roleKey === 'brandStrategist') {
+                const map = new Map();
+                list.forEach((r) => {
+                    const key = (r.pillar || r.pillarTag || 'Umum').trim();
+                    if (!map.has(key)) map.set(key, { name: key, count: 0, views: 0, hookSum: 0 });
+                    const it = map.get(key);
+                    it.count += 1;
+                    it.views += Number(r.views) || 0;
+                    it.hookSum += Number(r.hookRate) || 0;
+                });
+                const rows = Array.from(map.values());
+                return `
+                    <div class="print-section-title">2B. Ringkasan Pillar, Hook &amp; Arah Brand (Brand &amp; Creative Strategist)</div>
+                    <div class="print-box print-avoid-break" style="margin-bottom:10px;">
+                        <table class="print-table" style="margin-bottom:0;">
+                            <thead>
+                                <tr>
+                                    <th style="width:28%;">Pillar / Category</th>
+                                    <th style="width:14%;">Jumlah</th>
+                                    <th style="width:20%;">Total Views</th>
+                                    <th style="width:18%;">Avg. 3s Hook</th>
+                                    <th style="width:20%;">Funnel Dominan</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${rows.length ? rows.map((x) => `
+                                    <tr>
+                                        <td><strong>${escapeHtml(x.name)}</strong></td>
+                                        <td>${x.count}</td>
+                                        <td>${formatNumber(x.views)}</td>
+                                        <td>${(x.hookSum / x.count).toFixed(1)}%</td>
+                                        <td>${escapeHtml(list.find((r) => (r.pillar || r.pillarTag || 'Umum').trim() === x.name)?.funnelStage || 'TOFU')}</td>
+                                    </tr>
+                                `).join('') : `<tr><td colspan="5">Belum ada data pillar.</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            if (roleKey === 'crm') {
+                const st = computeMonthlyStats(activeCrmReportMonth, activeCrmReportYear);
+                return `
+                    <div class="print-section-title">2B. Laporan Customer Service, Redeeman &amp; Broadcast (CRM &amp; CX)</div>
+                    <div class="print-box print-avoid-break" style="margin-bottom:10px;font-size:7.5pt;">
+                        <div style="margin-bottom:5px;">
+                            <strong>Periode CS:</strong> ${st.month}/${st.year} &bull;
+                            <strong>Total Tiket:</strong> ${st.totalTiket} &bull;
+                            <strong>Selesai:</strong> ${st.tiketSelesai} &bull;
+                            <strong>Belum Selesai:</strong> ${st.belumSelesai} &bull;
+                            <strong>Total Redeeman:</strong> ${st.branchTotal} &bull;
+                            <strong>Log Broadcast:</strong> ${(crmWorkbook?.broadcast || []).length} akun
+                        </div>
+                        <div><strong>Log CS Terbaru:</strong> ${(crmWorkbook?.dailyData || []).slice(0, 5).map((d) => `[${escapeHtml(d.date)}] ${escapeHtml(d.channel)} - ${escapeHtml(d.kategori)}: ${escapeHtml(d.detail)} (${escapeHtml(d.status)})`).join(' | ') || '-'}</div>
+                    </div>
+                `;
+            }
+
+            if (roleKey === 'socialMedia') {
+                const platMap = new Map();
+                list.forEach((r) => {
+                    const p = (r.platform || 'Lainnya').trim();
+                    if (!platMap.has(p)) platMap.set(p, { p, count: 0, views: 0, cta: 0 });
+                    const it = platMap.get(p);
+                    it.count += 1;
+                    it.views += Number(r.views) || 0;
+                    it.cta += Number(r.ctaClicks) || 0;
+                });
+                const pRows = Array.from(platMap.values());
+                return `
+                    <div class="print-section-title">2B. Distribusi Platform, Views &amp; CTA Toko (Social Media Specialist)</div>
+                    <div class="print-box print-avoid-break" style="margin-bottom:10px;">
+                        <table class="print-table" style="margin-bottom:0;">
+                            <thead>
+                                <tr>
+                                    <th style="width:30%;">Platform</th>
+                                    <th style="width:15%;">Konten</th>
+                                    <th style="width:25%;">Total Views</th>
+                                    <th style="width:30%;">Total CTA ke Toko</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${pRows.length ? pRows.map((x) => `
+                                    <tr>
+                                        <td><strong>${escapeHtml(x.p)}</strong></td>
+                                        <td>${x.count}</td>
+                                        <td>${formatNumber(x.views)}</td>
+                                        <td>${formatNumber(x.cta)}</td>
+                                    </tr>
+                                `).join('') : `<tr><td colspan="4">Belum ada data platform.</td></tr>`}
+                            </tbody>
+                        </table>
+                    </div>
+                `;
+            }
+
+            return '';
+        }
+
         function updateExportPdfModalCounts() {
             const roles = ['ALL', 'producer', 'brandStrategist', 'crm', 'socialMedia'];
             roles.forEach((rk) => {
@@ -4890,6 +5090,7 @@
 
         function exportToPDF(roleKey = 'ALL') {
             closeExportPdfModal();
+            const bVal = document.getElementById('pdfBrandFilter')?.value || 'ALL';
             const list = getPdfFilteredRecords(roleKey);
             const reportEl = document.getElementById('printExecutiveReport');
             if (!reportEl) {
@@ -4935,6 +5136,20 @@
                                 <strong>${escapeHtml(eCfg.recommendation.reportKey)}:</strong> ${escapeHtml(ev.recommendation || '-')}
                             </div>
                         </div>
+                    </div>
+                `;
+            }).join('');
+
+            const roleReportBlocksHtml = evalRolesToPrint.map((rk) => {
+                const m = CREW_ROLE_META[rk];
+                const roleList = roleKey === 'ALL' ? getPdfFilteredRecords(rk) : list;
+                const reportText = buildRoleReportTextForPdf(rk, bVal, roleList);
+                return `
+                    <div class="print-box print-avoid-break" style="margin-bottom:8px;background:#f8fafc !important;">
+                        <div style="font-weight:800;font-size:8.2pt;color:#0f172a;margin-bottom:4px;">
+                            Generator Laporan per Role — ${escapeHtml(m?.label || rk)}
+                        </div>
+                        <pre style="margin:0;white-space:pre-wrap;word-break:break-word;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:7pt;line-height:1.35;color:#1e293b;">${escapeHtml(reportText)}</pre>
                     </div>
                 `;
             }).join('');
@@ -5015,8 +5230,13 @@
                     </div>
                 </div>
 
+                ${buildDivisionSpecificPrintBlocks(roleKey, list)}
+
                 <div class="print-section-title">3. Creative Evaluation &amp; Action Plan</div>
                 ${evalHtml}
+
+                <div class="print-section-title">4. Generator Laporan per Role</div>
+                ${roleReportBlocksHtml}
             `;
 
             window.print();
