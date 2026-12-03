@@ -5780,7 +5780,6 @@
     'Singkawang', 'Siantan', 'Sekadau', 'Tanray', 'Uray Bawadi', 'Untan'
   ];
 
-  // Helper agar bisa membaca & memperbarui variabel global (baik var, let, maupun const)
   function getAppRecords() {
     if (typeof records !== 'undefined' && Array.isArray(records)) return records;
     if (Array.isArray(window.records)) return window.records;
@@ -5858,7 +5857,6 @@
         return row[k];
       }
     }
-    // Pencarian case-insensitive & trim spasi jika nama header sedikit berbeda
     const normalizedMap = {};
     Object.keys(row).forEach(rk => {
       normalizedMap[rk.trim().toLowerCase()] = row[rk];
@@ -5942,7 +5940,7 @@
     };
   }
 
-  function applyUnifiedContentFromRow(rec, r) {
+  function applyUnifiedContentFromRow(rec, r, sourceRoleKey) {
     const proj = pickFirst(r, ['Proyek', 'Project'], '');
     if (proj) rec.project = proj;
     const goal = pickFirst(r, ['Goals Proyek', 'Goal Proyek', 'Goals'], '');
@@ -6022,12 +6020,41 @@
       rec.womenPct = pickNum(r, ['Gender Women (%)', 'Women (%)', 'womenPct', 'genderWomenPct'], rec.womenPct ?? 50);
     }
 
+    // Tandai divisi berdasarkan kolom PIC di sheet atau otomatis dari asal sheet-nya
     const picCsvp = pickFirst(r, ['PIC Content Strategist & Video Producer', 'PIC CSVP'], '');
     if (picCsvp) rec.picCsvp = picCsvp;
+    else if (sourceRoleKey === 'csvp' && !rec.picCsvp) rec.picCsvp = ROLE_LABELS.csvp;
+
     const picBcs = pickFirst(r, ['PIC Brand & Creative Strategist', 'PIC BCS'], '');
     if (picBcs) rec.picBcs = picBcs;
+    else if (sourceRoleKey === 'bcs' && !rec.picBcs) rec.picBcs = ROLE_LABELS.bcs;
+
     const picSms = pickFirst(r, ['PIC Social Media Specialist', 'PIC SMS'], '');
     if (picSms) rec.picSms = picSms;
+    else if (sourceRoleKey === 'sms' && !rec.picSms) rec.picSms = ROLE_LABELS.sms;
+
+    const picCrm = pickFirst(r, ['PIC CRM & Customer Experience Specialist', 'PIC CRM'], '');
+    if (picCrm) rec.picCrm = picCrm;
+    else if (sourceRoleKey === 'crm' && !rec.picCrm) rec.picCrm = ROLE_LABELS.crm;
+
+    if (rec.picCsvp) rec.csvpPic = rec.picCsvp;
+    if (rec.picBcs) rec.bcsPic = rec.picBcs;
+    if (rec.picSms) rec.smsPic = rec.picSms;
+    if (rec.picCrm) rec.crmPic = rec.picCrm;
+
+    const activeCrews = [];
+    if (rec.picCsvp) activeCrews.push(ROLE_LABELS.csvp);
+    if (rec.picBcs) activeCrews.push(ROLE_LABELS.bcs);
+    if (rec.picSms) activeCrews.push(ROLE_LABELS.sms);
+    if (rec.picCrm) activeCrews.push(ROLE_LABELS.crm);
+
+    if (activeCrews.length > 0) {
+      rec.crews = activeCrews;
+      rec.roles = activeCrews;
+      rec.crew = activeCrews.join(', ');
+      rec.role = activeCrews[0];
+      rec.division = activeCrews[0];
+    }
   }
 
   function buildLaporanBulananRows(wb) {
@@ -6276,7 +6303,6 @@
 
   function normalizeTabRows(rawRows) {
     if (!Array.isArray(rawRows) || rawRows.length === 0) return [];
-    // Jika format 2D array [ [header1, header2], [val1, val2] ], ubah menjadi array of objects
     if (Array.isArray(rawRows[0])) {
       const headers = rawRows[0].map(h => String(h || '').trim());
       return rawRows.slice(1).map(vals => {
@@ -6385,7 +6411,7 @@
         const title = pickFirst(r, ['Judul Konten', 'Judul', 'Title'], '');
         if (!title) return;
         const rec = getOrCreateRec(r);
-        applyUnifiedContentFromRow(rec, r);
+        applyUnifiedContentFromRow(rec, r, key);
       });
     });
 
