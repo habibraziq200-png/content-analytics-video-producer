@@ -1309,7 +1309,7 @@
                         <input type="hidden" id="editCrmBroadcastId" value="">
                         <div class="pb-2 border-b border-slate-800">
                             <h4 id="crmBroadcastFormTitle" class="text-sm font-bold text-sky-300">Bagian 5 — Input Data Broadcast</h4>
-                            <p class="text-[11px] text-slate-400">Kolom: Tanggal, Nama Akun, Kampus, Waktu Chat, Waktu Respon, Keterangan.</p>
+                            <p class="text-[11px] text-slate-400">Kolom: Tanggal, Nama Akun, Target, Waktu Chat, Waktu Respon, Keterangan.</p>
                         </div>
 
                         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -1322,8 +1322,8 @@
                                 <input type="text" id="crmBroadcastAkun" required placeholder="Contoh: paula_tia2007" class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
                             </div>
                             <div>
-                                <label for="crmBroadcastKampus" class="block text-xs font-semibold text-slate-300 mb-1">Kampus *</label>
-                                <input type="text" id="crmBroadcastKampus" list="crmKampusList" required placeholder="IKIP PGRI, POLNEP, Untan..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
+                                <label for="crmBroadcastKampus" class="block text-xs font-semibold text-slate-300 mb-1">Target *</label>
+                                <input type="text" id="crmBroadcastKampus" list="crmKampusList" required placeholder="IKIP PGRI, POLNEP, Untan, Target..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sky-400">
                                 <datalist id="crmKampusList">
                                     <option value="IKIP PGRI"></option>
                                     <option value="POLNEP"></option>
@@ -3434,7 +3434,7 @@
                             <tr class="bg-[#0b0f19] border-b border-slate-800 text-[10px] font-bold uppercase text-slate-400">
                                 <th class="py-2.5 px-3">Tanggal</th>
                                 <th class="py-2.5 px-3">Nama Akun</th>
-                                <th class="py-2.5 px-3">Kampus</th>
+                                <th class="py-2.5 px-3">Target</th>
                                 <th class="py-2.5 px-3">Waktu Chat</th>
                                 <th class="py-2.5 px-3">Waktu Respon</th>
                                 <th class="py-2.5 px-3">Keterangan</th>
@@ -3471,7 +3471,7 @@
                 headers = ['No', 'Nama Barang', 'Dari Redeeman', 'Manual', 'Total'];
                 rows = getComputedProdukRedeemList().map((p, i) => [i + 1, p.name, p.redeemCount, p.manualAdd, p.total]);
             } else if (tab === 'broadcast') {
-                headers = ['Tanggal', 'Nama Akun', 'Kampus', 'Waktu Chat', 'Waktu Respon', 'Keterangan'];
+                headers = ['Tanggal', 'Nama Akun', 'Target', 'Waktu Chat', 'Waktu Respon', 'Keterangan'];
                 rows = (crmWorkbook.broadcast || []).map((b) => [b.date, b.namaAkun, b.kampus, b.waktuChat, b.waktuRespon, b.keterangan]);
             } else {
                 const st = computeMonthlyStats(activeCrmReportMonth, activeCrmReportYear);
@@ -4944,40 +4944,59 @@
         }
 
         function buildDivisionSpecificPrintBlocks(roleKey, list) {
-            if (roleKey === 'producer') {
-                const revRows = list.filter((r) => (Number(r.revisionCount) || 0) > 0 || r.funnel === 'Pending' || r.funnel === 'Delayed' || r.funnel === 'Revisi');
-                return `
-                    <div class="print-section-title">2B. SOP Produksi, Durasi &amp; Catatan Revisi (Video Producer)</div>
-                    <div class="print-box print-avoid-break" style="margin-bottom:10px;">
-                        <div style="font-size:7.6pt;margin-bottom:5px;">
-                            <strong>Target Bulanan:</strong> ${Number(sopMeta.monthlyTarget) || 24} Video &bull;
-                            <strong>Final:</strong> ${list.filter((r) => r.funnel === 'Final').length} &bull;
-                            <strong>Avg. Durasi Produksi:</strong> ${list.length ? (list.reduce((s, r) => s + (Number(r.prodDuration) || 0), 0) / list.length).toFixed(1) : '0.0'} Hari
-                        </div>
-                        <table class="print-table" style="margin-bottom:0;">
-                            <thead>
-                                <tr>
-                                    <th style="width:12%;">Tanggal</th>
-                                    <th style="width:34%;">Judul Konten</th>
-                                    <th style="width:12%;">Status</th>
-                                    <th style="width:10%;">Revisi</th>
-                                    <th style="width:32%;">Penyebab Revisi / Keterangan</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${revRows.length ? revRows.map((r) => `
-                                    <tr>
-                                        <td>${escapeHtml(r.date)}</td>
-                                        <td>${escapeHtml(r.title)}</td>
-                                        <td>${escapeHtml(r.funnel)}</td>
-                                        <td>${Number(r.revisionCount) || 0}x</td>
-                                        <td>${escapeHtml((r.revisionReason && r.revisionReason !== '-') ? r.revisionReason : (r.statusNote || '-'))}</td>
-                                    </tr>
-                                `).join('') : `<tr><td colspan="5">Tidak ada catatan revisi/pending/delayed pada cakupan ini.</td></tr>`}
-                            </tbody>
-                        </table>
+            const target = Math.max(1, Number(sopMeta.monthlyTarget) || 24);
+            const finalCount = list.filter((r) => r.funnel === 'Final').length;
+            const prodPct = Math.min(100, Math.round((finalCount / target) * 100));
+            const avgProdDur = list.length > 0
+                ? (list.reduce((s, r) => s + (Number(r.prodDuration) || 0), 0) / list.length).toFixed(1)
+                : '0.0';
+            const statuses = ['Planning', 'Shooting', 'Editing', 'Revisi', 'Final', 'Pending', 'Delayed'];
+            const statusSummaryStr = statuses
+                .map((st) => `${st}: ${list.filter((r) => (r.funnel || 'Final') === st).length}`)
+                .join(' | ');
+
+            const revRows = list.filter((r) => (Number(r.revisionCount) || 0) > 0 || r.funnel === 'Pending' || r.funnel === 'Delayed' || r.funnel === 'Revisi');
+            const totalRev = list.reduce((s, r) => s + (Number(r.revisionCount) || 0), 0);
+
+            const sopProductionBlock = `
+                <div class="print-section-title">2B. Produksi &amp; Revisi (SOP) — Target, Status Harian &amp; Catatan Revisi</div>
+                <div class="print-box print-avoid-break" style="margin-bottom:10px;">
+                    <div style="font-size:7.6pt;margin-bottom:4px;">
+                        <strong>Target Bulanan:</strong> ${target} Video &bull;
+                        <strong>Realisasi Final:</strong> ${finalCount} Video (${prodPct}%) &bull;
+                        <strong>Avg. Durasi Produksi:</strong> ${avgProdDur} Hari &bull;
+                        <strong>Total Revisi:</strong> ${totalRev}x
                     </div>
-                `;
+                    <div style="font-size:7.3pt;color:#334155;margin-bottom:6px;background:#f8fafc;padding:4px 7px;border-radius:4px;border:1px solid #e2e8f0;">
+                        <strong>Status Produksi:</strong> ${escapeHtml(statusSummaryStr)}
+                    </div>
+                    <table class="print-table" style="margin-bottom:0;">
+                        <thead>
+                            <tr>
+                                <th style="width:12%;">Tanggal</th>
+                                <th style="width:34%;">Judul Konten</th>
+                                <th style="width:12%;">Status</th>
+                                <th style="width:10%;">Revisi</th>
+                                <th style="width:32%;">Penyebab Revisi / Keterangan</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${revRows.length ? revRows.map((r) => `
+                                <tr>
+                                    <td>${escapeHtml(r.date)}</td>
+                                    <td>${escapeHtml(r.title)}</td>
+                                    <td>${escapeHtml(r.funnel)}</td>
+                                    <td>${Number(r.revisionCount) || 0}x</td>
+                                    <td>${escapeHtml((r.revisionReason && r.revisionReason !== '-') ? r.revisionReason : (r.statusNote || '-'))}</td>
+                                </tr>
+                            `).join('') : `<tr><td colspan="5">Tidak ada catatan revisi, pending, atau delayed pada cakupan ini.</td></tr>`}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+
+            if (roleKey === 'producer') {
+                return sopProductionBlock;
             }
 
             if (roleKey === 'brandStrategist') {
@@ -4991,8 +5010,8 @@
                     it.hookSum += Number(r.hookRate) || 0;
                 });
                 const rows = Array.from(map.values());
-                return `
-                    <div class="print-section-title">2B. Ringkasan Pillar, Hook &amp; Arah Brand (Brand &amp; Creative Strategist)</div>
+                return sopProductionBlock + `
+                    <div class="print-section-title">2C. Ringkasan Pillar, Hook &amp; Arah Brand (Brand &amp; Creative Strategist)</div>
                     <div class="print-box print-avoid-break" style="margin-bottom:10px;">
                         <table class="print-table" style="margin-bottom:0;">
                             <thead>
@@ -5022,8 +5041,8 @@
 
             if (roleKey === 'crm') {
                 const st = computeMonthlyStats(activeCrmReportMonth, activeCrmReportYear);
-                return `
-                    <div class="print-section-title">2B. Laporan Customer Service, Redeeman &amp; Broadcast (CRM &amp; CX)</div>
+                return sopProductionBlock + `
+                    <div class="print-section-title">2C. Laporan Customer Service, Redeeman &amp; Broadcast (CRM &amp; CX)</div>
                     <div class="print-box print-avoid-break" style="margin-bottom:10px;font-size:7.5pt;">
                         <div style="margin-bottom:5px;">
                             <strong>Periode CS:</strong> ${st.month}/${st.year} &bull;
@@ -5049,8 +5068,8 @@
                     it.cta += Number(r.ctaClicks) || 0;
                 });
                 const pRows = Array.from(platMap.values());
-                return `
-                    <div class="print-section-title">2B. Distribusi Platform, Views &amp; CTA Toko (Social Media Specialist)</div>
+                return sopProductionBlock + `
+                    <div class="print-section-title">2C. Distribusi Platform, Views &amp; CTA Toko (Social Media Specialist)</div>
                     <div class="print-box print-avoid-break" style="margin-bottom:10px;">
                         <table class="print-table" style="margin-bottom:0;">
                             <thead>
@@ -5076,15 +5095,22 @@
                 `;
             }
 
-            return '';
+            return sopProductionBlock;
         }
 
         function updateExportPdfModalCounts() {
-            const roles = ['ALL', 'producer', 'brandStrategist', 'crm', 'socialMedia'];
-            roles.forEach((rk) => {
+            const bSel = document.getElementById('pdfBrandFilter');
+            const pSel = document.getElementById('pdfProjectFilter');
+            if (bSel && !bSel.value) bSel.value = 'ALL';
+            if (pSel && !pSel.value) pSel.value = 'ALL';
+
+            const allList = getPdfFilteredRecords('ALL');
+            const countAll = document.getElementById('pdfCount-ALL');
+            if (countAll) countAll.textContent = `${allList.length} konten`;
+
+            ['producer', 'brandStrategist', 'crm', 'socialMedia'].forEach((rk) => {
                 const el = document.getElementById(`pdfCount-${rk}`);
-                const cnt = getPdfFilteredRecords(rk).length;
-                if (el) el.textContent = rk === 'ALL' ? `${cnt} konten` : `${cnt}`;
+                if (el) el.textContent = String(getPdfFilteredRecords(rk).length);
             });
         }
 
@@ -5877,7 +5903,7 @@
           id: 'crm_b_' + idx,
           date: normalizeDateValue(pickFirst(b, ['Tanggal'], '')),
           namaAkun: pickFirst(b, ['Nama Akun', 'Akun'], ''),
-          kampus: pickFirst(b, ['Kampus'], ''),
+          kampus: pickFirst(b, ['Target', 'Kampus'], ''),
           waktuChat: pickFirst(b, ['Waktu Chat'], ''),
           waktuRespon: pickFirst(b, ['Waktu Respon'], ''),
           keterangan: pickFirst(b, ['Keterangan'], '')
