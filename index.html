@@ -5698,7 +5698,7 @@
             }
         });
     </script>
-<!-- ==================== 4-SLOT GOOGLE SHEETS AUTO-SYNC MODULE ==================== -->
+    <!-- ==================== 4-SLOT GOOGLE SHEETS AUTO-SYNC MODULE ==================== -->
 <div id="gsyncFloatingBar" style="position:fixed;bottom:18px;right:18px;z-index:9990;display:flex;gap:8px;align-items:center;background:#0f172a;border:1px solid #334155;padding:8px 12px;border-radius:999px;box-shadow:0 10px 25px rgba(0,0,0,.45);font-family:inherit;">
   <span id="gsyncBadge" style="font-size:12px;color:#94a3b8;padding:0 6px;">Sheets: 4 URL siap</span>
   <button type="button" onclick="syncAllFourSheets()" style="background:#10b981;color:#052e16;font-weight:700;border:none;border-radius:999px;padding:6px 14px;font-size:12px;cursor:pointer;">
@@ -5716,7 +5716,7 @@
       <button type="button" onclick="closeGsyncModal()" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">✕</button>
     </div>
     <p style="font-size:13px;color:#94a3b8;margin-top:0;line-height:1.5;">
-      Ke-4 URL Web App milik tim sudah terisi. Klik <b>⬆ Inisialisasi / Push ke Sheets</b> sekali saja untuk membentuk format kolom &amp; tab sesuai masing-masing role (termasuk Laporan Bulanan &amp; 24 Cabang CRM), lalu gunakan <b>⬇ Pull &amp; Gabung Data Tim</b> untuk menarik data terbaru.
+      Klik <b>⬆ Inisialisasi / Push ke Sheets</b> untuk mengirim format tab &amp; kolom lengkap ke ke-4 Google Sheets secara berurutan, lalu gunakan <b>⬇ Pull &amp; Gabung Data Tim</b> untuk menarik data terbaru.
     </p>
 
     <div style="display:grid;gap:12px;margin:14px 0;">
@@ -5758,7 +5758,7 @@
 
 <script>
 (function() {
-  const GSYNC_STORAGE_KEY = 'azuraya_sadu_gsync_urls_v3';
+  const GSYNC_STORAGE_KEY = 'azuraya_sadu_gsync_urls_v6';
   const DEFAULT_GSYNC_URLS = {
     csvp: 'https://script.google.com/macros/s/AKfycbzm62cUzhTWoZcExumRGJA3mbuJwVDTkGMTpuqm8MwxTViL7cpUA2q8fXR-jvjiIXw_/exec',
     bcs: 'https://script.google.com/macros/s/AKfycbyZ9nYiCcetalZV0WhEzG02cyUn2hZ3qSatbiEs8ZFiGqRL_f75jD0YTKvj1NLt_e0/exec',
@@ -5837,6 +5837,72 @@
     const cleaned = String(val).replace(',', '.').replace(/[^0-9.-]/g, '');
     const num = Number(cleaned);
     return Number.isNaN(num) ? fallback : num;
+  }
+
+  function getPerformanceMetrics(r) {
+    const likes = pickNum(r, ['likes', 'like', 'Like', 'Likes'], 0);
+    const saves = pickNum(r, ['saves', 'save', 'Save', 'Saves'], 0);
+    const shares = pickNum(r, ['shares', 'share', 'Share', 'Shares'], 0);
+    const comments = pickNum(r, ['comments', 'repostComment', 'repost_comment', 'comment', 'Repost / Comment', 'Repost/Comment'], 0);
+    const views = pickNum(r, ['views', 'Views'], 0);
+    const reach = pickNum(r, ['reach', 'Reach (Jangkauan)', 'Reach'], 0);
+    const followerPct = pickNum(r, ['followerPct', 'followerActivityPct', 'Follower Activity (%)', 'Follower (%)'], 40);
+    const nonFollowerPct = pickNum(r, ['nonFollowerPct', 'nonFollowerActivityPct', 'Non-Follower (%)', 'Non Follower (%)'], 60);
+    const manPct = pickNum(r, ['manPct', 'genderManPct', 'Gender Man (%)', 'Man (%)'], 50);
+    const womenPct = pickNum(r, ['womenPct', 'genderWomenPct', 'Gender Women (%)', 'Women (%)'], 50);
+    const hookRate = pickNum(r, ['hookRate', 'hook_rate', '3s Hook Rate (%)', '3s Hook Rate'], 30);
+
+    return {
+      'Views': views,
+      'Reach (Jangkauan)': reach,
+      'Like': likes,
+      'Save': saves,
+      'Share': shares,
+      'Repost / Comment': comments,
+      'Follower Activity (%)': followerPct,
+      'Non-Follower (%)': nonFollowerPct,
+      'Gender Man (%)': manPct,
+      'Gender Women (%)': womenPct,
+      '3s Hook Rate (%)': hookRate
+    };
+  }
+
+  function applyPerformanceMetricsFromRow(rec, r) {
+    if (pickFirst(r, ['Views', 'views'], null) !== null) {
+      rec.views = pickNum(r, ['Views', 'views'], rec.views || 0);
+    }
+    if (pickFirst(r, ['Reach (Jangkauan)', 'Reach', 'reach'], null) !== null) {
+      rec.reach = pickNum(r, ['Reach (Jangkauan)', 'Reach', 'reach'], rec.reach || 0);
+    }
+    if (pickFirst(r, ['Like', 'Likes', 'likes', 'like'], null) !== null) {
+      rec.likes = pickNum(r, ['Like', 'Likes', 'likes', 'like'], rec.likes || 0);
+    }
+    if (pickFirst(r, ['Save', 'Saves', 'saves', 'save'], null) !== null) {
+      rec.saves = pickNum(r, ['Save', 'Saves', 'saves', 'save'], rec.saves || 0);
+    }
+    if (pickFirst(r, ['Share', 'Shares', 'shares', 'share'], null) !== null) {
+      rec.shares = pickNum(r, ['Share', 'Shares', 'shares', 'share'], rec.shares || 0);
+    }
+    if (pickFirst(r, ['Repost / Comment', 'Repost/Comment', 'Comment', 'Comments', 'comments', 'repostComment', 'repost_comment'], null) !== null) {
+      rec.comments = pickNum(r, ['Repost / Comment', 'Repost/Comment', 'Comment', 'Comments', 'comments', 'repostComment', 'repost_comment'], rec.comments || 0);
+    }
+    rec.engagement = (rec.likes || 0) + (rec.saves || 0) + (rec.shares || 0) + (rec.comments || 0);
+
+    if (pickFirst(r, ['Follower Activity (%)', 'Follower (%)', 'followerPct', 'followerActivityPct'], null) !== null) {
+      rec.followerPct = pickNum(r, ['Follower Activity (%)', 'Follower (%)', 'followerPct', 'followerActivityPct'], rec.followerPct ?? 40);
+    }
+    if (pickFirst(r, ['Non-Follower (%)', 'Non Follower (%)', 'nonFollowerPct', 'nonFollowerActivityPct'], null) !== null) {
+      rec.nonFollowerPct = pickNum(r, ['Non-Follower (%)', 'Non Follower (%)', 'nonFollowerPct', 'nonFollowerActivityPct'], rec.nonFollowerPct ?? 60);
+    }
+    if (pickFirst(r, ['Gender Man (%)', 'Man (%)', 'manPct', 'genderManPct'], null) !== null) {
+      rec.manPct = pickNum(r, ['Gender Man (%)', 'Man (%)', 'manPct', 'genderManPct'], rec.manPct ?? 50);
+    }
+    if (pickFirst(r, ['Gender Women (%)', 'Women (%)', 'womenPct', 'genderWomenPct'], null) !== null) {
+      rec.womenPct = pickNum(r, ['Gender Women (%)', 'Women (%)', 'womenPct', 'genderWomenPct'], rec.womenPct ?? 50);
+    }
+    if (pickFirst(r, ['3s Hook Rate (%)', '3s Hook Rate', 'hookRate', 'hook_rate'], null) !== null) {
+      rec.hookRate = pickNum(r, ['3s Hook Rate (%)', '3s Hook Rate', 'hookRate', 'hook_rate'], rec.hookRate ?? 30);
+    }
   }
 
   function buildLaporanBulananRows(wb) {
@@ -5955,49 +6021,85 @@
       nonFollowerPct: 60,
       manPct: 50,
       womenPct: 50,
-      ctaStore: 0,
       picSms: ''
     }];
 
-    const tasks = [];
+    const queue = [];
 
     if (urls.csvp) {
-      tasks.push(postToSheet(urls.csvp, {
-        'Content_Strategist_Producer': safeRecords.map(r => ({
-          'Tanggal': r.date || '',
-          'Brand': r.brand || '',
-          'Proyek': r.project || '',
-          'Goals Proyek': r.projectGoal || '',
-          'Target Views': pickNum(r, ['targetViews', 'target_views'], 0),
-          'Judul Konten': r.title || '',
-          'Status Produksi': r.status || 'Planning',
-          'Hasil Plan': r.planResult || '',
-          'Keterangan Pending/Delayed': r.statusNote || '',
-          'Durasi Video': r.videoDuration || '',
-          'Durasi Produksi': r.prodDuration || '',
-          'Jumlah Revisi (Kali)': pickNum(r, ['revisions', 'revisionCount'], 0),
-          'Penyebab Revisi': pickFirst(r, ['revisionReason', 'revisiReason', 'revisionNote'], ''),
-          'PIC Content Strategist & Video Producer': r.picCsvp || ''
-        }))
-      }));
+      queue.push({
+        label: 'Content Strategist & Video Producer',
+        url: urls.csvp,
+        tables: {
+          'Content_Strategist_Producer': safeRecords.map(r => {
+            const perf = getPerformanceMetrics(r);
+            return {
+              'Tanggal': r.date || '',
+              'Brand': r.brand || '',
+              'Proyek': r.project || '',
+              'Goals Proyek': r.projectGoal || '',
+              'Target Views': pickNum(r, ['targetViews', 'target_views'], 0),
+              'Judul Konten': r.title || '',
+              'Status Produksi': r.status || 'Planning',
+              'Hasil Plan': r.planResult || '',
+              'Keterangan Pending/Delayed': r.statusNote || '',
+              'Durasi Video': r.videoDuration || '',
+              'Durasi Produksi': r.prodDuration || '',
+              'Jumlah Revisi (Kali)': perf['Jumlah Revisi (Kali)'],
+              'Penyebab Revisi': perf['Penyebab Revisi'],
+              'Views': perf['Views'],
+              'Reach (Jangkauan)': perf['Reach (Jangkauan)'],
+              'Like': perf['Like'],
+              'Save': perf['Save'],
+              'Share': perf['Share'],
+              'Repost / Comment': perf['Repost / Comment'],
+              'Follower Activity (%)': perf['Follower Activity (%)'],
+              'Non-Follower (%)': perf['Non-Follower (%)'],
+              'Gender Man (%)': perf['Gender Man (%)'],
+              'Gender Women (%)': perf['Gender Women (%)'],
+              '3s Hook Rate (%)': perf['3s Hook Rate (%)'],
+              'PIC Content Strategist & Video Producer': r.picCsvp || ''
+            };
+          })
+        }
+      });
     }
 
     if (urls.bcs) {
-      tasks.push(postToSheet(urls.bcs, {
-        'Brand_Creative_Strategist': safeRecords.map(r => ({
-          'Tanggal': r.date || '',
-          'Brand': r.brand || '',
-          'Proyek': r.project || '',
-          'Judul Konten': r.title || '',
-          'Content Pillar': r.pillar || '',
-          'Funnel Stage': r.funnel || '',
-          'Category (BCS)': r.categoryBcs || r.category || '',
-          'Objective': r.objective || '',
-          'Jenis Hook': r.hookType || '',
-          '3s Hook Rate (%)': pickNum(r, ['hookRate', 'hook_rate'], 0),
-          'PIC Brand & Creative Strategist': r.picBcs || ''
-        }))
-      }));
+      queue.push({
+        label: 'Brand & Creative Strategist',
+        url: urls.bcs,
+        tables: {
+          'Brand_Creative_Strategist': safeRecords.map(r => {
+            const perf = getPerformanceMetrics(r);
+            return {
+              'Tanggal': r.date || '',
+              'Brand': r.brand || '',
+              'Proyek': r.project || '',
+              'Judul Konten': r.title || '',
+              'Content Pillar': r.pillar || '',
+              'Funnel Stage': r.funnel || '',
+              'Category (BCS)': r.categoryBcs || r.category || '',
+              'Objective': r.objective || '',
+              'Jenis Hook': r.hookType || '',
+              '3s Hook Rate (%)': perf['3s Hook Rate (%)'],
+              'Views': perf['Views'],
+              'Reach (Jangkauan)': perf['Reach (Jangkauan)'],
+              'Like': perf['Like'],
+              'Save': perf['Save'],
+              'Share': perf['Share'],
+              'Repost / Comment': perf['Repost / Comment'],
+              'Follower Activity (%)': perf['Follower Activity (%)'],
+              'Non-Follower (%)': perf['Non-Follower (%)'],
+              'Gender Man (%)': perf['Gender Man (%)'],
+              'Gender Women (%)': perf['Gender Women (%)'],
+              'Jumlah Revisi (Kali)': perf['Jumlah Revisi (Kali)'],
+              'Penyebab Revisi': perf['Penyebab Revisi'],
+              'PIC Brand & Creative Strategist': r.picBcs || ''
+            };
+          })
+        }
+      });
     }
 
     if (urls.crm) {
@@ -6020,73 +6122,92 @@
         waktuChat: '10.00 AM', waktuRespon: '10.05 AM', keterangan: ''
       }];
 
-      tasks.push(postToSheet(urls.crm, {
-        'Laporan Bulanan': laporanRows,
-        'Data': dataRows.map(d => ({
-          'Tanggal': d.tanggal || '', 'Nama/No Pelanggan': d.pelanggan || '', 'Channel': d.channel || '',
-          'Kategori': d.kategori || '', 'Produk': d.produk || '', 'Detail Pertanyaan/Keluhan': d.keluhan || '',
-          'Tindakan/Solusi': d.solusi || '', 'Status': d.status || '', 'Rating (1-5)': d.rating || '', 'Catatan': d.catatan || ''
-        })),
-        'Redeeman': redeemRows.map((r, i) => ({
-          'No': i + 1, 'Tanggal': r.tanggal || '', 'Cabang': r.cabang || '',
-          'Nama Customer': r.customer || '', 'Id Member': r.idMember || '',
-          'Produk Redeem': r.produkRedeem || '', 'Keterangan': r.keterangan || ''
-        })),
-        'Produk Redeem': produkRows.map(p => ({
-          'Nama Barang': p.namaBarang || '', 'Jumlah': p.jumlah || 0
-        })),
-        'Broadcast': broadcastRows.map(b => ({
-          'Tanggal': b.tanggal || '', 'Nama Akun': b.namaAkun || '', 'Kampus': b.kampus || '',
-          'Waktu Chat': b.waktuChat || '', 'Waktu Respon': b.waktuRespon || '', 'Keterangan': b.keterangan || ''
-        }))
-      }));
+      queue.push({
+        label: 'CRM & Customer Experience Specialist',
+        url: urls.crm,
+        tables: {
+          'Laporan Bulanan': laporanRows,
+          'Data': dataRows.map(d => ({
+            'Tanggal': d.tanggal || '', 'Nama/No Pelanggan': d.pelanggan || '', 'Channel': d.channel || '',
+            'Kategori': d.kategori || '', 'Produk': d.produk || '', 'Detail Pertanyaan/Keluhan': d.keluhan || '',
+            'Tindakan/Solusi': d.solusi || '', 'Status': d.status || '', 'Rating (1-5)': d.rating || '', 'Catatan': d.catatan || ''
+          })),
+          'Redeeman': redeemRows.map((r, i) => ({
+            'No': i + 1, 'Tanggal': r.tanggal || '', 'Cabang': r.cabang || '',
+            'Nama Customer': r.customer || '', 'Id Member': r.idMember || '',
+            'Produk Redeem': r.produkRedeem || '', 'Keterangan': r.keterangan || ''
+          })),
+          'Produk Redeem': produkRows.map(p => ({
+            'Nama Barang': p.namaBarang || '', 'Jumlah': p.jumlah || 0
+          })),
+          'Broadcast': broadcastRows.map(b => ({
+            'Tanggal': b.tanggal || '', 'Nama Akun': b.namaAkun || '', 'Kampus': b.kampus || '',
+            'Waktu Chat': b.waktuChat || '', 'Waktu Respon': b.waktuRespon || '', 'Keterangan': b.keterangan || ''
+          }))
+        }
+      });
     }
 
     if (urls.sms) {
-      tasks.push(postToSheet(urls.sms, {
-        'Social_Media_Specialist': safeRecords.map(r => {
-          const likes = pickNum(r, ['likes', 'like'], 0);
-          const saves = pickNum(r, ['saves', 'save'], 0);
-          const shares = pickNum(r, ['shares', 'share'], 0);
-          const comments = pickNum(r, ['comments', 'repostComment', 'repost_comment', 'comment'], 0);
-          const reach = pickNum(r, ['reach'], 0);
-          const totalEng = likes + saves + shares + comments || pickNum(r, ['engagement'], 0);
-          return {
-            'Tanggal': r.date || '',
-            'Brand': r.brand || '',
-            'Proyek': r.project || '',
-            'Judul Konten': r.title || '',
-            'Platform': r.platform || '',
-            'Type Konten': r.format || r.type || '',
-            'Views': pickNum(r, ['views'], 0),
-            'Reach (Jangkauan)': reach,
-            'Like': likes,
-            'Save': saves,
-            'Share': shares,
-            'Repost / Comment': comments,
-            'Follower Activity (%)': pickNum(r, ['followerPct', 'followerActivityPct'], 40),
-            'Non-Follower (%)': pickNum(r, ['nonFollowerPct', 'nonFollowerActivityPct'], 60),
-            'Gender Man (%)': pickNum(r, ['manPct', 'genderManPct'], 50),
-            'Gender Women (%)': pickNum(r, ['womenPct', 'genderWomenPct'], 50),
-            'CTA ke Toko': pickNum(r, ['ctaStore', 'cta_store'], 0),
-            'ER (%)': reach > 0 ? Number(((totalEng / reach) * 100).toFixed(2)) : 0,
-            'PIC Social Media Specialist': r.picSms || ''
-          };
-        })
-      }));
+      queue.push({
+        label: 'Social Media Specialist',
+        url: urls.sms,
+        tables: {
+          'Social_Media_Specialist': safeRecords.map(r => {
+            const perf = getPerformanceMetrics(r);
+            const totalEng = perf['Like'] + perf['Save'] + perf['Share'] + perf['Repost / Comment'];
+            return {
+              'Tanggal': r.date || '',
+              'Brand': r.brand || '',
+              'Proyek': r.project || '',
+              'Judul Konten': r.title || '',
+              'Platform': r.platform || '',
+              'Type Konten': r.format || r.type || '',
+              'Views': perf['Views'],
+              'Reach (Jangkauan)': perf['Reach (Jangkauan)'],
+              'Like': perf['Like'],
+              'Save': perf['Save'],
+              'Share': perf['Share'],
+              'Repost / Comment': perf['Repost / Comment'],
+              'Follower Activity (%)': perf['Follower Activity (%)'],
+              'Non-Follower (%)': perf['Non-Follower (%)'],
+              'Gender Man (%)': perf['Gender Man (%)'],
+              'Gender Women (%)': perf['Gender Women (%)'],
+              '3s Hook Rate (%)': perf['3s Hook Rate (%)'],
+              'Jumlah Revisi (Kali)': perf['Jumlah Revisi (Kali)'],
+              'Penyebab Revisi': perf['Penyebab Revisi'],
+              'ER (%)': perf['Reach (Jangkauan)'] > 0 ? Number(((totalEng / perf['Reach (Jangkauan)']) * 100).toFixed(2)) : 0,
+              'PIC Social Media Specialist': r.picSms || ''
+            };
+          })
+        }
+      });
     }
 
-    if (tasks.length === 0) {
+    if (queue.length === 0) {
       setGsyncStatus('Isi minimal 1 URL Google Sheets dulu.', '#f87171');
       return;
     }
 
-    setGsyncStatus('Mengirim format kolom & data ke 4 Google Sheets...', '#fbbf24');
-    try {
-      await Promise.all(tasks);
-      setGsyncStatus(`Berhasil Push ke ${tasks.length} Google Sheets (${new Date().toLocaleTimeString('id-ID')})`, '#34d399');
-    } catch (err) {
-      setGsyncStatus('Gagal Push: ' + err.message, '#f87171');
+    let successCount = 0;
+    const failedLabels = [];
+
+    for (let i = 0; i < queue.length; i++) {
+      const item = queue[i];
+      setGsyncStatus(`Push (${i + 1}/${queue.length}): ${item.label}...`, '#fbbf24');
+      try {
+        await postToSheet(item.url, item.tables);
+        successCount++;
+      } catch (err) {
+        failedLabels.push(item.label);
+      }
+      await new Promise(resolve => setTimeout(resolve, 350));
+    }
+
+    if (failedLabels.length === 0) {
+      setGsyncStatus(`Berhasil Push ke ${successCount}/${queue.length} Google Sheets (${new Date().toLocaleTimeString('id-ID')})`, '#34d399');
+    } else {
+      setGsyncStatus(`Push ${successCount}/${queue.length} berhasil. Cek akses/script: ${failedLabels.join(', ')}`, '#f87171');
     }
   };
 
@@ -6144,7 +6265,7 @@
             date, brand, title,
             project: '',
             views: 0, reach: 0, likes: 0, saves: 0, shares: 0, comments: 0, engagement: 0,
-            ctaStore: 0, hookRate: 0, revisions: 0, revisionReason: '',
+            hookRate: 30, revisions: 0, revisionReason: '',
             followerPct: 40, nonFollowerPct: 60, manPct: 50, womenPct: 50
           });
         }
@@ -6178,6 +6299,7 @@
             rec.revisionReason = revReason;
             rec.revisiReason = revReason;
           }
+          applyPerformanceMetricsFromRow(rec, r);
           const pic = pickFirst(r, ['PIC Content Strategist & Video Producer', 'PIC CSVP'], '');
           if (pic) rec.picCsvp = pic;
         });
@@ -6201,7 +6323,13 @@
           if (obj) rec.objective = obj;
           const hookType = pickFirst(r, ['Jenis Hook', 'Hook Type'], '');
           if (hookType) rec.hookType = hookType;
-          rec.hookRate = pickNum(r, ['3s Hook Rate (%)', '3s Hook Rate', 'Hook Rate (%)', 'Hook Rate'], rec.hookRate || 0);
+          rec.revisions = pickNum(r, ['Jumlah Revisi (Kali)', 'Jumlah Revisi', 'Revisi'], rec.revisions || 0);
+          const revReason = pickFirst(r, ['Penyebab Revisi', 'Alasan Revisi'], '');
+          if (revReason !== '') {
+            rec.revisionReason = revReason;
+            rec.revisiReason = revReason;
+          }
+          applyPerformanceMetricsFromRow(rec, r);
           const pic = pickFirst(r, ['PIC Brand & Creative Strategist', 'PIC BCS'], '');
           if (pic) rec.picBcs = pic;
         });
@@ -6219,21 +6347,13 @@
           if (plat) rec.platform = plat;
           const fmt = pickFirst(r, ['Type Konten', 'Tipe Konten', 'Format'], '');
           if (fmt) { rec.format = fmt; rec.type = fmt; }
-
-          rec.views = pickNum(r, ['Views'], rec.views || 0);
-          rec.reach = pickNum(r, ['Reach (Jangkauan)', 'Reach'], rec.reach || 0);
-          rec.likes = pickNum(r, ['Like', 'Likes'], rec.likes || 0);
-          rec.saves = pickNum(r, ['Save', 'Saves'], rec.saves || 0);
-          rec.shares = pickNum(r, ['Share', 'Shares'], rec.shares || 0);
-          rec.comments = pickNum(r, ['Repost / Comment', 'Repost/Comment', 'Comment', 'Comments'], rec.comments || 0);
-          rec.engagement = (rec.likes || 0) + (rec.saves || 0) + (rec.shares || 0) + (rec.comments || 0);
-
-          rec.followerPct = pickNum(r, ['Follower Activity (%)', 'Follower (%)', 'Follower'], rec.followerPct ?? 40);
-          rec.nonFollowerPct = pickNum(r, ['Non-Follower (%)', 'Non Follower (%)', 'Non-Follower'], rec.nonFollowerPct ?? 60);
-          rec.manPct = pickNum(r, ['Gender Man (%)', 'Man (%)', 'Man'], rec.manPct ?? 50);
-          rec.womenPct = pickNum(r, ['Gender Women (%)', 'Women (%)', 'Women'], rec.womenPct ?? 50);
-          rec.ctaStore = pickNum(r, ['CTA ke Toko', 'CTA Toko', 'CTA'], rec.ctaStore || 0);
-
+          rec.revisions = pickNum(r, ['Jumlah Revisi (Kali)', 'Jumlah Revisi', 'Revisi'], rec.revisions || 0);
+          const revReason = pickFirst(r, ['Penyebab Revisi', 'Alasan Revisi'], '');
+          if (revReason !== '') {
+            rec.revisionReason = revReason;
+            rec.revisiReason = revReason;
+          }
+          applyPerformanceMetricsFromRow(rec, r);
           const pic = pickFirst(r, ['PIC Social Media Specialist', 'PIC SMS'], '');
           if (pic) rec.picSms = pic;
         });
