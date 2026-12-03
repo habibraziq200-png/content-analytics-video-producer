@@ -5780,6 +5780,28 @@
     'Singkawang', 'Siantan', 'Sekadau', 'Tanray', 'Uray Bawadi', 'Untan'
   ];
 
+  // Helper agar bisa membaca & memperbarui variabel global (baik var, let, maupun const)
+  function getAppRecords() {
+    if (typeof records !== 'undefined' && Array.isArray(records)) return records;
+    if (Array.isArray(window.records)) return window.records;
+    return [];
+  }
+
+  function setAppRecords(newList) {
+    if (typeof records !== 'undefined' && Array.isArray(records)) {
+      records.splice(0, records.length, ...newList);
+      window.records = records;
+    } else {
+      window.records = newList;
+    }
+  }
+
+  function getAppCrmWorkbook() {
+    if (typeof crmWorkbook !== 'undefined' && crmWorkbook && typeof crmWorkbook === 'object') return crmWorkbook;
+    if (window.crmWorkbook && typeof window.crmWorkbook === 'object') return window.crmWorkbook;
+    return null;
+  }
+
   function getGsyncUrls() {
     try {
       const saved = JSON.parse(localStorage.getItem(GSYNC_STORAGE_KEY));
@@ -5830,9 +5852,21 @@
   }
 
   function pickFirst(row, keys, fallback = '') {
+    if (!row || typeof row !== 'object') return fallback;
     for (const k of keys) {
-      if (row && row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== '') {
+      if (row[k] !== undefined && row[k] !== null && String(row[k]).trim() !== '') {
         return row[k];
+      }
+    }
+    // Pencarian case-insensitive & trim spasi jika nama header sedikit berbeda
+    const normalizedMap = {};
+    Object.keys(row).forEach(rk => {
+      normalizedMap[rk.trim().toLowerCase()] = row[rk];
+    });
+    for (const k of keys) {
+      const val = normalizedMap[k.trim().toLowerCase()];
+      if (val !== undefined && val !== null && String(val).trim() !== '') {
+        return val;
       }
     }
     return fallback;
@@ -5844,6 +5878,17 @@
     const cleaned = String(val).replace(',', '.').replace(/[^0-9.-]/g, '');
     const num = Number(cleaned);
     return Number.isNaN(num) ? fallback : num;
+  }
+
+  function normalizeDateValue(rawDate) {
+    if (!rawDate) return new Date().toISOString().slice(0, 10);
+    const str = String(rawDate).trim();
+    if (/^\d{4}-\d{2}-\d{2}/.test(str)) return str.slice(0, 10);
+    const parsed = new Date(str);
+    if (!Number.isNaN(parsed.getTime())) {
+      return parsed.toISOString().slice(0, 10);
+    }
+    return str;
   }
 
   function buildUnifiedContentRow(r, picLabel, picValue) {
@@ -6066,7 +6111,7 @@
   window.pushAllFourSheets = async function() {
     saveGsyncUrls();
     const urls = getGsyncUrls();
-    const currentRecords = Array.isArray(window.records) ? window.records : [];
+    const currentRecords = getAppRecords();
     const safeRecords = currentRecords.length > 0 ? currentRecords : [{
       date: new Date().toISOString().slice(0, 10),
       brand: 'Azuraya',
@@ -6135,7 +6180,7 @@
     }
 
     if (urls.crm) {
-      const wb = window.crmWorkbook || {};
+      const wb = getAppCrmWorkbook() || {};
       const laporanRows = buildLaporanBulananRows(wb);
       const dataRows = (wb.data && wb.data.length) ? wb.data : [{
         tanggal: new Date().toISOString().slice(0, 10), pelanggan: '+62 812-0000-0000', channel: 'WhatsApp',
@@ -6229,13 +6274,30 @@
     return { status: 'saved' };
   }
 
+  function normalizeTabRows(rawRows) {
+    if (!Array.isArray(rawRows) || rawRows.length === 0) return [];
+    // Jika format 2D array [ [header1, header2], [val1, val2] ], ubah menjadi array of objects
+    if (Array.isArray(rawRows[0])) {
+      const headers = rawRows[0].map(h => String(h || '').trim());
+      return rawRows.slice(1).map(vals => {
+        const obj = {};
+        headers.forEach((h, idx) => {
+          if (h) obj[h] = vals[idx] !== undefined ? vals[idx] : '';
+        });
+        return obj;
+      });
+    }
+    return rawRows;
+  }
+
   function extractSheetRows(sheetsObj, preferredTabName) {
     if (!sheetsObj || typeof sheetsObj !== 'object') return [];
+    if (Array.isArray(sheetsObj)) return normalizeTabRows(sheetsObj);
     if (preferredTabName && Array.isArray(sheetsObj[preferredTabName])) {
-      return sheetsObj[preferredTabName];
+      return normalizeTabRows(sheetsObj[preferredTabName]);
     }
     const entries = Object.entries(sheetsObj).filter(([tab]) => String(tab).toLowerCase() !== 'sheet1');
-    return entries.flatMap(([, rows]) => Array.isArray(rows) ? rows : []);
+    return entries.flatMap(([, rows]) => normalizeTabRows(rows));
   }
 
   window.syncAllFourSheets = async function() {
@@ -6270,8 +6332,8 @@
         } catch {
           throw new Error('Izin akses bukan "Siapa saja" / doGet error');
         }
-        if (json.status === 'ok') {
-          responses[roleKey] = json.sheets || {};
+        if (json.status === 'ok' || json.sheets || json.data) {
+          responses[roleKey] = json.sheets || json.data || {};
         } else {
           throw new Error(json.message || 'Status Apps Script bukan ok');
         }
@@ -6287,13 +6349,13 @@
     }
 
     const mergedMap = new Map();
-    (Array.isArray(window.records) ? window.records : []).forEach(rec => {
+    getAppRecords().forEach(rec => {
       const k = makeContentKey(rec.date, rec.brand, rec.title);
       if (k !== '||||') mergedMap.set(k, { ...rec });
     });
 
     const getOrCreateRec = (row) => {
-      const date = String(pickFirst(row, ['Tanggal', 'Date'], new Date().toISOString().slice(0, 10))).trim();
+      const date = normalizeDateValue(pickFirst(row, ['Tanggal', 'Date'], new Date().toISOString().slice(0, 10)));
       const brand = String(pickFirst(row, ['Brand'], 'Azuraya')).trim();
       const title = String(pickFirst(row, ['Judul Konten', 'Judul', 'Title'], '')).trim();
       const key = makeContentKey(date, brand, title);
@@ -6327,17 +6389,19 @@
       });
     });
 
+    const finalRecords = Array.from(mergedMap.values());
     if (responses.csvp || responses.bcs || responses.sms) {
-      window.records = Array.from(mergedMap.values());
+      setAppRecords(finalRecords);
       if (typeof saveToStorage === 'function') saveToStorage();
     }
 
-    if (responses.crm && window.crmWorkbook) {
+    const wbTarget = getAppCrmWorkbook();
+    if (responses.crm && wbTarget) {
       const crmSheets = responses.crm;
       if (Array.isArray(crmSheets['Data'])) {
-        window.crmWorkbook.data = crmSheets['Data'].map((d, idx) => ({
+        wbTarget.data = normalizeTabRows(crmSheets['Data']).map((d, idx) => ({
           id: 'crm_d_' + idx,
-          tanggal: pickFirst(d, ['Tanggal'], ''),
+          tanggal: normalizeDateValue(pickFirst(d, ['Tanggal'], '')),
           pelanggan: pickFirst(d, ['Nama/No Pelanggan', 'Pelanggan'], ''),
           channel: pickFirst(d, ['Channel'], 'WhatsApp'),
           kategori: pickFirst(d, ['Kategori'], 'Informasi Produk'),
@@ -6350,9 +6414,9 @@
         }));
       }
       if (Array.isArray(crmSheets['Redeeman'])) {
-        window.crmWorkbook.redeeman = crmSheets['Redeeman'].map((r, idx) => ({
+        wbTarget.redeeman = normalizeTabRows(crmSheets['Redeeman']).map((r, idx) => ({
           id: 'crm_r_' + idx,
-          tanggal: pickFirst(r, ['Tanggal'], ''),
+          tanggal: normalizeDateValue(pickFirst(r, ['Tanggal'], '')),
           cabang: pickFirst(r, ['Cabang'], ''),
           customer: pickFirst(r, ['Nama Customer', 'Customer'], ''),
           idMember: pickFirst(r, ['Id Member', 'ID Member'], ''),
@@ -6361,16 +6425,16 @@
         }));
       }
       if (Array.isArray(crmSheets['Produk Redeem'])) {
-        window.crmWorkbook.produkRedeem = crmSheets['Produk Redeem'].map((p, idx) => ({
+        wbTarget.produkRedeem = normalizeTabRows(crmSheets['Produk Redeem']).map((p, idx) => ({
           id: 'crm_p_' + idx,
           namaBarang: pickFirst(p, ['Nama Barang', 'Produk'], ''),
           jumlah: pickNum(p, ['Jumlah'], 0)
         }));
       }
       if (Array.isArray(crmSheets['Broadcast'])) {
-        window.crmWorkbook.broadcast = crmSheets['Broadcast'].map((b, idx) => ({
+        wbTarget.broadcast = normalizeTabRows(crmSheets['Broadcast']).map((b, idx) => ({
           id: 'crm_b_' + idx,
-          tanggal: pickFirst(b, ['Tanggal'], ''),
+          tanggal: normalizeDateValue(pickFirst(b, ['Tanggal'], '')),
           namaAkun: pickFirst(b, ['Nama Akun', 'Akun'], ''),
           kampus: pickFirst(b, ['Kampus'], ''),
           waktuChat: pickFirst(b, ['Waktu Chat'], ''),
@@ -6380,13 +6444,13 @@
       }
       if (Array.isArray(crmSheets['Laporan Bulanan'])) {
         const lap = {};
-        crmSheets['Laporan Bulanan'].forEach(row => {
+        normalizeTabRows(crmSheets['Laporan Bulanan']).forEach(row => {
           const item = String(pickFirst(row, ['Item'], '')).trim();
           const val = pickFirst(row, ['Nilai'], '');
           if (item === 'Bulan') lap.bulan = val;
           if (item === 'Tahun') lap.tahun = val;
         });
-        window.crmWorkbook.laporanBulanan = { ...(window.crmWorkbook.laporanBulanan || {}), ...lap };
+        wbTarget.laporanBulanan = { ...(wbTarget.laporanBulanan || {}), ...lap };
       }
       if (typeof saveCrmWorkbook === 'function') saveCrmWorkbook();
     }
@@ -6398,9 +6462,9 @@
     }
 
     if (failedRoles.length === 0) {
-      setGsyncStatus(`Tersinkron (${successCount}/${activeEntries.length} sheets • ${new Date().toLocaleTimeString('id-ID')})`, '#34d399');
+      setGsyncStatus(`Tersinkron (${successCount}/${activeEntries.length} sheets • ${finalRecords.length} konten • ${new Date().toLocaleTimeString('id-ID')})`, '#34d399');
     } else {
-      setGsyncStatus(`Sync ${successCount}/${activeEntries.length} berhasil | Gagal → ${failedRoles.join(' | ')}`, '#fbbf24');
+      setGsyncStatus(`Sync ${successCount}/${activeEntries.length} berhasil (${finalRecords.length} konten) | Gagal → ${failedRoles.join(' | ')}`, '#fbbf24');
     }
   };
 
