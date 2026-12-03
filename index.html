@@ -5716,7 +5716,7 @@
       <button type="button" onclick="closeGsyncModal()" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">✕</button>
     </div>
     <p style="font-size:13px;color:#94a3b8;margin-top:0;line-height:1.5;">
-      Klik <b>⬆ Inisialisasi / Push ke Sheets</b> untuk mengirim format kolom &amp; tab yang disamakan ke ke-4 Google Sheets, lalu gunakan <b>⬇ Pull &amp; Gabung Data Tim</b> untuk menarik data terbaru.
+      Klik <b>⬆ Inisialisasi / Push ke Sheets</b> untuk mengirim format tab &amp; kolom yang disamakan ke ke-4 Google Sheets, lalu gunakan <b>⬇ Pull &amp; Gabung Data Tim</b> untuk menarik data terbaru.
     </p>
 
     <div style="display:grid;gap:12px;margin:14px 0;">
@@ -5758,7 +5758,7 @@
 
 <script>
 (function() {
-  const GSYNC_STORAGE_KEY = 'azuraya_sadu_gsync_urls_v7';
+  const GSYNC_STORAGE_KEY = 'azuraya_sadu_gsync_urls_v8';
   const DEFAULT_GSYNC_URLS = {
     csvp: 'https://script.google.com/macros/s/AKfycbzm62cUzhTWoZcExumRGJA3mbuJwVDTkGMTpuqm8MwxTViL7cpUA2q8fXR-jvjiIXw_/exec',
     bcs: 'https://script.google.com/macros/s/AKfycbyZ9nYiCcetalZV0WhEzG02cyUn2hZ3qSatbiEs8ZFiGqRL_f75jD0YTKvj1NLt_e0/exec',
@@ -6118,9 +6118,13 @@
         label: 'Brand & Creative Strategist',
         url: urls.bcs,
         tables: {
-          'Brand_Creative_Strategist': safeRecords.map(r =>
-            buildUnifiedContentRow(r, 'PIC Brand & Creative Strategist', r.picBcs)
-          )
+          'Brand_Creative_Strategist': safeRecords.map(r => {
+            const row = buildUnifiedContentRow(r, 'PIC Brand & Creative Strategist', r.picBcs);
+            return {
+              ...row,
+              'Durasi Produksi': r.prodDuration || ''
+            };
+          })
         }
       });
     }
