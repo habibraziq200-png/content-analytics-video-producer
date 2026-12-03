@@ -5716,7 +5716,7 @@
       <button type="button" onclick="closeGsyncModal()" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">✕</button>
     </div>
     <p style="font-size:13px;color:#94a3b8;margin-top:0;line-height:1.5;">
-      Klik <b>⬆ Inisialisasi / Push ke Sheets</b> untuk mengirim format tab &amp; kolom yang disamakan ke ke-4 Google Sheets, lalu gunakan <b>⬇ Pull &amp; Gabung Data Tim</b> untuk menarik data terbaru.
+      Klik <b>⬆ Inisialisasi / Push ke Sheets</b> untuk mengirim format tab &amp; kolom ke ke-4 Google Sheets, lalu gunakan <b>⬇ Pull &amp; Gabung Data Tim</b> untuk menarik data terbaru.
     </p>
 
     <div style="display:grid;gap:12px;margin:14px 0;">
@@ -5764,6 +5764,13 @@
     bcs: 'https://script.google.com/macros/s/AKfycbyZ9nYiCcetalZV0WhEzG02cyUn2hZ3qSatbiEs8ZFiGqRL_f75jD0YTKvj1NLt_e0/exec',
     crm: 'https://script.google.com/macros/s/AKfycby5m3_uVN2_u60uebIfsl4OOIwcmdfLdPfUB3UEvGagI4gNasuamwO0-QPUsuwGV_xsEA/exec',
     sms: 'https://script.google.com/macros/s/AKfycbxx42Kurz7vT_j2E9kAkrljuNjTi5wl6Ya9yUl8AYrd8MfA4GErhFJ6bnTeAL6f343L/exec'
+  };
+
+  const ROLE_LABELS = {
+    csvp: 'Content Strategist & Video Producer',
+    bcs: 'Brand & Creative Strategist',
+    crm: 'CRM & Customer Experience Specialist',
+    sms: 'Social Media Specialist'
   };
 
   const CRM_CABANG_LIST = [
@@ -5853,7 +5860,6 @@
     const hookRate = pickNum(r, ['hookRate', 'hook_rate', '3s Hook Rate (%)', '3s Hook Rate'], 30);
     const revisions = pickNum(r, ['revisions', 'revisionCount', 'Jumlah Revisi (Kali)', 'Jumlah Revisi'], 0);
     const revisionReason = pickFirst(r, ['revisionReason', 'revisiReason', 'revisionNote', 'Penyebab Revisi'], '');
-    const totalEng = likes + saves + shares + comments;
 
     return {
       'Tanggal': r.date || '',
@@ -5887,7 +5893,6 @@
       'Non-Follower (%)': nonFollowerPct,
       'Gender Man (%)': manPct,
       'Gender Women (%)': womenPct,
-      'ER (%)': reach > 0 ? Number(((totalEng / reach) * 100).toFixed(2)) : 0,
       [picLabel]: picValue || ''
     };
   }
@@ -6103,7 +6108,7 @@
 
     if (urls.csvp) {
       queue.push({
-        label: 'Content Strategist & Video Producer',
+        label: ROLE_LABELS.csvp,
         url: urls.csvp,
         tables: {
           'Content_Strategist_Producer': safeRecords.map(r =>
@@ -6115,7 +6120,7 @@
 
     if (urls.bcs) {
       queue.push({
-        label: 'Brand & Creative Strategist',
+        label: ROLE_LABELS.bcs,
         url: urls.bcs,
         tables: {
           'Brand_Creative_Strategist': safeRecords.map(r => {
@@ -6150,7 +6155,7 @@
       }];
 
       queue.push({
-        label: 'CRM & Customer Experience Specialist',
+        label: ROLE_LABELS.crm,
         url: urls.crm,
         tables: {
           'Laporan Bulanan': laporanRows,
@@ -6177,7 +6182,7 @@
 
     if (urls.sms) {
       queue.push({
-        label: 'Social Media Specialist',
+        label: ROLE_LABELS.sms,
         url: urls.sms,
         tables: {
           'Social_Media_Specialist': safeRecords.map(r =>
@@ -6202,7 +6207,7 @@
         await postToSheet(item.url, item.tables);
         successCount++;
       } catch (err) {
-        failedLabels.push(item.label);
+        failedLabels.push(`${item.label} (${err.message})`);
       }
       await new Promise(resolve => setTimeout(resolve, 350));
     }
@@ -6210,7 +6215,7 @@
     if (failedLabels.length === 0) {
       setGsyncStatus(`Berhasil Push ke ${successCount}/${queue.length} Google Sheets (${new Date().toLocaleTimeString('id-ID')})`, '#34d399');
     } else {
-      setGsyncStatus(`Push ${successCount}/${queue.length} berhasil. Cek akses/script: ${failedLabels.join(', ')}`, '#f87171');
+      setGsyncStatus(`Push ${successCount}/${queue.length} berhasil. Gagal: ${failedLabels.join(', ')}`, '#f87171');
     }
   };
 
@@ -6241,130 +6246,161 @@
       return;
     }
 
-    setGsyncStatus(`Menarik data dari ${activeEntries.length} Google Sheets...`, '#fbbf24');
+    const responses = {};
+    const failedRoles = [];
 
-    try {
-      const responses = {};
-      await Promise.all(activeEntries.map(async ([roleKey, url]) => {
-        const res = await fetch(url);
-        const json = await res.json();
-        if (json.status === 'ok') responses[roleKey] = json.sheets || {};
-      }));
+    for (let i = 0; i < activeEntries.length; i++) {
+      const [roleKey, url] = activeEntries[i];
+      const roleName = ROLE_LABELS[roleKey] || roleKey;
+      setGsyncStatus(`Sync (${i + 1}/${activeEntries.length}): ${roleName}...`, '#fbbf24');
 
-      const mergedMap = new Map();
-      (Array.isArray(window.records) ? window.records : []).forEach(rec => {
-        const k = makeContentKey(rec.date, rec.brand, rec.title);
-        if (k !== '||||') mergedMap.set(k, { ...rec });
-      });
-
-      const getOrCreateRec = (row) => {
-        const date = String(pickFirst(row, ['Tanggal', 'Date'], new Date().toISOString().slice(0, 10))).trim();
-        const brand = String(pickFirst(row, ['Brand'], 'Azuraya')).trim();
-        const title = String(pickFirst(row, ['Judul Konten', 'Judul', 'Title'], '')).trim();
-        const key = makeContentKey(date, brand, title);
-        if (!mergedMap.has(key)) {
-          mergedMap.set(key, {
-            id: 'gs_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-            date, brand, title,
-            project: '',
-            views: 0, reach: 0, likes: 0, saves: 0, shares: 0, comments: 0, engagement: 0,
-            hookRate: 30, revisions: 0, revisionReason: '',
-            followerPct: 40, nonFollowerPct: 60, manPct: 50, womenPct: 50
-          });
-        }
-        return mergedMap.get(key);
-      };
-
-      const contentSources = [
-        { key: 'csvp', tab: 'Content_Strategist_Producer' },
-        { key: 'bcs', tab: 'Brand_Creative_Strategist' },
-        { key: 'sms', tab: 'Social_Media_Specialist' }
-      ];
-
-      contentSources.forEach(({ key, tab }) => {
-        if (!responses[key]) return;
-        const rows = extractSheetRows(responses[key], tab);
-        rows.forEach(r => {
-          const title = pickFirst(r, ['Judul Konten', 'Judul', 'Title'], '');
-          if (!title) return;
-          const rec = getOrCreateRec(r);
-          applyUnifiedContentFromRow(rec, r);
+      try {
+        const res = await fetch(url, {
+          method: 'GET',
+          redirect: 'follow',
+          cache: 'no-store'
         });
+        if (!res.ok) {
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const rawText = await res.text();
+        let json;
+        try {
+          json = JSON.parse(rawText);
+        } catch {
+          throw new Error('Izin akses bukan "Siapa saja" / doGet error');
+        }
+        if (json.status === 'ok') {
+          responses[roleKey] = json.sheets || {};
+        } else {
+          throw new Error(json.message || 'Status Apps Script bukan ok');
+        }
+      } catch (err) {
+        failedRoles.push(`${roleName}: ${err.message}`);
+      }
+    }
+
+    const successCount = Object.keys(responses).length;
+    if (successCount === 0) {
+      setGsyncStatus(`Error Sync: ${failedRoles.join(' | ')}`, '#f87171');
+      return;
+    }
+
+    const mergedMap = new Map();
+    (Array.isArray(window.records) ? window.records : []).forEach(rec => {
+      const k = makeContentKey(rec.date, rec.brand, rec.title);
+      if (k !== '||||') mergedMap.set(k, { ...rec });
+    });
+
+    const getOrCreateRec = (row) => {
+      const date = String(pickFirst(row, ['Tanggal', 'Date'], new Date().toISOString().slice(0, 10))).trim();
+      const brand = String(pickFirst(row, ['Brand'], 'Azuraya')).trim();
+      const title = String(pickFirst(row, ['Judul Konten', 'Judul', 'Title'], '')).trim();
+      const key = makeContentKey(date, brand, title);
+      if (!mergedMap.has(key)) {
+        mergedMap.set(key, {
+          id: 'gs_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+          date, brand, title,
+          project: '',
+          views: 0, reach: 0, likes: 0, saves: 0, shares: 0, comments: 0, engagement: 0,
+          hookRate: 30, revisions: 0, revisionReason: '',
+          followerPct: 40, nonFollowerPct: 60, manPct: 50, womenPct: 50
+        });
+      }
+      return mergedMap.get(key);
+    };
+
+    const contentSources = [
+      { key: 'csvp', tab: 'Content_Strategist_Producer' },
+      { key: 'bcs', tab: 'Brand_Creative_Strategist' },
+      { key: 'sms', tab: 'Social_Media_Specialist' }
+    ];
+
+    contentSources.forEach(({ key, tab }) => {
+      if (!responses[key]) return;
+      const rows = extractSheetRows(responses[key], tab);
+      rows.forEach(r => {
+        const title = pickFirst(r, ['Judul Konten', 'Judul', 'Title'], '');
+        if (!title) return;
+        const rec = getOrCreateRec(r);
+        applyUnifiedContentFromRow(rec, r);
       });
+    });
 
-      if (responses.csvp || responses.bcs || responses.sms) {
-        window.records = Array.from(mergedMap.values());
-        if (typeof saveToStorage === 'function') saveToStorage();
+    if (responses.csvp || responses.bcs || responses.sms) {
+      window.records = Array.from(mergedMap.values());
+      if (typeof saveToStorage === 'function') saveToStorage();
+    }
+
+    if (responses.crm && window.crmWorkbook) {
+      const crmSheets = responses.crm;
+      if (Array.isArray(crmSheets['Data'])) {
+        window.crmWorkbook.data = crmSheets['Data'].map((d, idx) => ({
+          id: 'crm_d_' + idx,
+          tanggal: pickFirst(d, ['Tanggal'], ''),
+          pelanggan: pickFirst(d, ['Nama/No Pelanggan', 'Pelanggan'], ''),
+          channel: pickFirst(d, ['Channel'], 'WhatsApp'),
+          kategori: pickFirst(d, ['Kategori'], 'Informasi Produk'),
+          produk: pickFirst(d, ['Produk'], ''),
+          keluhan: pickFirst(d, ['Detail Pertanyaan/Keluhan', 'Keluhan'], ''),
+          solusi: pickFirst(d, ['Tindakan/Solusi', 'Solusi'], ''),
+          status: pickFirst(d, ['Status'], 'Menunggu Pelanggan'),
+          rating: pickFirst(d, ['Rating (1-5)', 'Rating'], ''),
+          catatan: pickFirst(d, ['Catatan'], '')
+        }));
       }
-
-      if (responses.crm && window.crmWorkbook) {
-        const crmSheets = responses.crm;
-        if (Array.isArray(crmSheets['Data'])) {
-          window.crmWorkbook.data = crmSheets['Data'].map((d, idx) => ({
-            id: 'crm_d_' + idx,
-            tanggal: pickFirst(d, ['Tanggal'], ''),
-            pelanggan: pickFirst(d, ['Nama/No Pelanggan', 'Pelanggan'], ''),
-            channel: pickFirst(d, ['Channel'], 'WhatsApp'),
-            kategori: pickFirst(d, ['Kategori'], 'Informasi Produk'),
-            produk: pickFirst(d, ['Produk'], ''),
-            keluhan: pickFirst(d, ['Detail Pertanyaan/Keluhan', 'Keluhan'], ''),
-            solusi: pickFirst(d, ['Tindakan/Solusi', 'Solusi'], ''),
-            status: pickFirst(d, ['Status'], 'Menunggu Pelanggan'),
-            rating: pickFirst(d, ['Rating (1-5)', 'Rating'], ''),
-            catatan: pickFirst(d, ['Catatan'], '')
-          }));
-        }
-        if (Array.isArray(crmSheets['Redeeman'])) {
-          window.crmWorkbook.redeeman = crmSheets['Redeeman'].map((r, idx) => ({
-            id: 'crm_r_' + idx,
-            tanggal: pickFirst(r, ['Tanggal'], ''),
-            cabang: pickFirst(r, ['Cabang'], ''),
-            customer: pickFirst(r, ['Nama Customer', 'Customer'], ''),
-            idMember: pickFirst(r, ['Id Member', 'ID Member'], ''),
-            produkRedeem: pickFirst(r, ['Produk Redeem', 'Produk'], ''),
-            keterangan: pickFirst(r, ['Keterangan'], '')
-          }));
-        }
-        if (Array.isArray(crmSheets['Produk Redeem'])) {
-          window.crmWorkbook.produkRedeem = crmSheets['Produk Redeem'].map((p, idx) => ({
-            id: 'crm_p_' + idx,
-            namaBarang: pickFirst(p, ['Nama Barang', 'Produk'], ''),
-            jumlah: pickNum(p, ['Jumlah'], 0)
-          }));
-        }
-        if (Array.isArray(crmSheets['Broadcast'])) {
-          window.crmWorkbook.broadcast = crmSheets['Broadcast'].map((b, idx) => ({
-            id: 'crm_b_' + idx,
-            tanggal: pickFirst(b, ['Tanggal'], ''),
-            namaAkun: pickFirst(b, ['Nama Akun', 'Akun'], ''),
-            kampus: pickFirst(b, ['Kampus'], ''),
-            waktuChat: pickFirst(b, ['Waktu Chat'], ''),
-            waktuRespon: pickFirst(b, ['Waktu Respon'], ''),
-            keterangan: pickFirst(b, ['Keterangan'], '')
-          }));
-        }
-        if (Array.isArray(crmSheets['Laporan Bulanan'])) {
-          const lap = {};
-          crmSheets['Laporan Bulanan'].forEach(row => {
-            const item = String(pickFirst(row, ['Item'], '')).trim();
-            const val = pickFirst(row, ['Nilai'], '');
-            if (item === 'Bulan') lap.bulan = val;
-            if (item === 'Tahun') lap.tahun = val;
-          });
-          window.crmWorkbook.laporanBulanan = { ...(window.crmWorkbook.laporanBulanan || {}), ...lap };
-        }
-        if (typeof saveCrmWorkbook === 'function') saveCrmWorkbook();
+      if (Array.isArray(crmSheets['Redeeman'])) {
+        window.crmWorkbook.redeeman = crmSheets['Redeeman'].map((r, idx) => ({
+          id: 'crm_r_' + idx,
+          tanggal: pickFirst(r, ['Tanggal'], ''),
+          cabang: pickFirst(r, ['Cabang'], ''),
+          customer: pickFirst(r, ['Nama Customer', 'Customer'], ''),
+          idMember: pickFirst(r, ['Id Member', 'ID Member'], ''),
+          produkRedeem: pickFirst(r, ['Produk Redeem', 'Produk'], ''),
+          keterangan: pickFirst(r, ['Keterangan'], '')
+        }));
       }
-
-      if (typeof renderAll === 'function') renderAll();
-      else {
-        if (typeof applyFilters === 'function') applyFilters();
-        if (typeof renderCrmModule === 'function') renderCrmModule();
+      if (Array.isArray(crmSheets['Produk Redeem'])) {
+        window.crmWorkbook.produkRedeem = crmSheets['Produk Redeem'].map((p, idx) => ({
+          id: 'crm_p_' + idx,
+          namaBarang: pickFirst(p, ['Nama Barang', 'Produk'], ''),
+          jumlah: pickNum(p, ['Jumlah'], 0)
+        }));
       }
+      if (Array.isArray(crmSheets['Broadcast'])) {
+        window.crmWorkbook.broadcast = crmSheets['Broadcast'].map((b, idx) => ({
+          id: 'crm_b_' + idx,
+          tanggal: pickFirst(b, ['Tanggal'], ''),
+          namaAkun: pickFirst(b, ['Nama Akun', 'Akun'], ''),
+          kampus: pickFirst(b, ['Kampus'], ''),
+          waktuChat: pickFirst(b, ['Waktu Chat'], ''),
+          waktuRespon: pickFirst(b, ['Waktu Respon'], ''),
+          keterangan: pickFirst(b, ['Keterangan'], '')
+        }));
+      }
+      if (Array.isArray(crmSheets['Laporan Bulanan'])) {
+        const lap = {};
+        crmSheets['Laporan Bulanan'].forEach(row => {
+          const item = String(pickFirst(row, ['Item'], '')).trim();
+          const val = pickFirst(row, ['Nilai'], '');
+          if (item === 'Bulan') lap.bulan = val;
+          if (item === 'Tahun') lap.tahun = val;
+        });
+        window.crmWorkbook.laporanBulanan = { ...(window.crmWorkbook.laporanBulanan || {}), ...lap };
+      }
+      if (typeof saveCrmWorkbook === 'function') saveCrmWorkbook();
+    }
 
-      setGsyncStatus(`Tersinkron (${activeEntries.length}/4 sheets • ${new Date().toLocaleTimeString('id-ID')})`, '#34d399');
-    } catch (err) {
-      setGsyncStatus('Error Sync: ' + err.message, '#f87171');
+    if (typeof renderAll === 'function') renderAll();
+    else {
+      if (typeof applyFilters === 'function') applyFilters();
+      if (typeof renderCrmModule === 'function') renderCrmModule();
+    }
+
+    if (failedRoles.length === 0) {
+      setGsyncStatus(`Tersinkron (${successCount}/${activeEntries.length} sheets • ${new Date().toLocaleTimeString('id-ID')})`, '#34d399');
+    } else {
+      setGsyncStatus(`Sync ${successCount}/${activeEntries.length} berhasil | Gagal → ${failedRoles.join(' | ')}`, '#fbbf24');
     }
   };
 
