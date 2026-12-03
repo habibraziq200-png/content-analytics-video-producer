@@ -5716,7 +5716,7 @@
       <button type="button" onclick="closeGsyncModal()" style="background:none;border:none;color:#94a3b8;font-size:20px;cursor:pointer;">✕</button>
     </div>
     <p style="font-size:13px;color:#94a3b8;margin-top:0;line-height:1.5;">
-      Klik <b>⬆ Inisialisasi / Push ke Sheets</b> untuk mengirim format tab &amp; kolom lengkap ke ke-4 Google Sheets secara berurutan, lalu gunakan <b>⬇ Pull &amp; Gabung Data Tim</b> untuk menarik data terbaru.
+      Klik <b>⬆ Inisialisasi / Push ke Sheets</b> untuk mengirim format kolom &amp; tab yang disamakan ke ke-4 Google Sheets, lalu gunakan <b>⬇ Pull &amp; Gabung Data Tim</b> untuk menarik data terbaru.
     </p>
 
     <div style="display:grid;gap:12px;margin:14px 0;">
@@ -5758,7 +5758,7 @@
 
 <script>
 (function() {
-  const GSYNC_STORAGE_KEY = 'azuraya_sadu_gsync_urls_v6';
+  const GSYNC_STORAGE_KEY = 'azuraya_sadu_gsync_urls_v7';
   const DEFAULT_GSYNC_URLS = {
     csvp: 'https://script.google.com/macros/s/AKfycbzm62cUzhTWoZcExumRGJA3mbuJwVDTkGMTpuqm8MwxTViL7cpUA2q8fXR-jvjiIXw_/exec',
     bcs: 'https://script.google.com/macros/s/AKfycbyZ9nYiCcetalZV0WhEzG02cyUn2hZ3qSatbiEs8ZFiGqRL_f75jD0YTKvj1NLt_e0/exec',
@@ -5839,7 +5839,7 @@
     return Number.isNaN(num) ? fallback : num;
   }
 
-  function getPerformanceMetrics(r) {
+  function buildUnifiedContentRow(r, picLabel, picValue) {
     const likes = pickNum(r, ['likes', 'like', 'Like', 'Likes'], 0);
     const saves = pickNum(r, ['saves', 'save', 'Save', 'Saves'], 0);
     const shares = pickNum(r, ['shares', 'share', 'Share', 'Shares'], 0);
@@ -5851,8 +5851,32 @@
     const manPct = pickNum(r, ['manPct', 'genderManPct', 'Gender Man (%)', 'Man (%)'], 50);
     const womenPct = pickNum(r, ['womenPct', 'genderWomenPct', 'Gender Women (%)', 'Women (%)'], 50);
     const hookRate = pickNum(r, ['hookRate', 'hook_rate', '3s Hook Rate (%)', '3s Hook Rate'], 30);
+    const revisions = pickNum(r, ['revisions', 'revisionCount', 'Jumlah Revisi (Kali)', 'Jumlah Revisi'], 0);
+    const revisionReason = pickFirst(r, ['revisionReason', 'revisiReason', 'revisionNote', 'Penyebab Revisi'], '');
+    const totalEng = likes + saves + shares + comments;
 
     return {
+      'Tanggal': r.date || '',
+      'Brand': r.brand || '',
+      'Proyek': r.project || '',
+      'Goals Proyek': r.projectGoal || '',
+      'Target Views': pickNum(r, ['targetViews', 'target_views', 'Target Views'], 0),
+      'Judul Konten': r.title || '',
+      'Status Produksi': r.status || 'Planning',
+      'Hasil Plan': r.planResult || '',
+      'Keterangan Pending/Delayed': r.statusNote || '',
+      'Durasi Video': r.videoDuration || '',
+      'Durasi Produksi': r.prodDuration || '',
+      'Jumlah Revisi (Kali)': revisions,
+      'Penyebab Revisi': revisionReason,
+      'Content Pillar': r.pillar || '',
+      'Funnel Stage': r.funnel || '',
+      'Category (BCS)': r.categoryBcs || r.category || '',
+      'Objective': r.objective || '',
+      'Jenis Hook': r.hookType || '',
+      '3s Hook Rate (%)': hookRate,
+      'Platform': r.platform || '',
+      'Type Konten': r.format || r.type || '',
       'Views': views,
       'Reach (Jangkauan)': reach,
       'Like': likes,
@@ -5863,11 +5887,58 @@
       'Non-Follower (%)': nonFollowerPct,
       'Gender Man (%)': manPct,
       'Gender Women (%)': womenPct,
-      '3s Hook Rate (%)': hookRate
+      'ER (%)': reach > 0 ? Number(((totalEng / reach) * 100).toFixed(2)) : 0,
+      [picLabel]: picValue || ''
     };
   }
 
-  function applyPerformanceMetricsFromRow(rec, r) {
+  function applyUnifiedContentFromRow(rec, r) {
+    const proj = pickFirst(r, ['Proyek', 'Project'], '');
+    if (proj) rec.project = proj;
+    const goal = pickFirst(r, ['Goals Proyek', 'Goal Proyek', 'Goals'], '');
+    if (goal !== '') rec.projectGoal = goal;
+    if (pickFirst(r, ['Target Views', 'Target'], null) !== null) {
+      rec.targetViews = pickNum(r, ['Target Views', 'Target'], rec.targetViews || 0);
+    }
+    const st = pickFirst(r, ['Status Produksi', 'Status'], '');
+    if (st) rec.status = st;
+    const planRes = pickFirst(r, ['Hasil Plan'], '');
+    if (planRes !== '') rec.planResult = planRes;
+    const note = pickFirst(r, ['Keterangan Pending/Delayed', 'Keterangan'], '');
+    if (note !== '') rec.statusNote = note;
+    const vidDur = pickFirst(r, ['Durasi Video'], '');
+    if (vidDur !== '') rec.videoDuration = vidDur;
+    const prodDur = pickFirst(r, ['Durasi Produksi'], '');
+    if (prodDur !== '') rec.prodDuration = prodDur;
+
+    if (pickFirst(r, ['Jumlah Revisi (Kali)', 'Jumlah Revisi', 'Revisi'], null) !== null) {
+      rec.revisions = pickNum(r, ['Jumlah Revisi (Kali)', 'Jumlah Revisi', 'Revisi'], rec.revisions || 0);
+    }
+    const revReason = pickFirst(r, ['Penyebab Revisi', 'Alasan Revisi'], '');
+    if (revReason !== '') {
+      rec.revisionReason = revReason;
+      rec.revisiReason = revReason;
+    }
+
+    const pillar = pickFirst(r, ['Content Pillar', 'Pillar'], '');
+    if (pillar) rec.pillar = pillar;
+    const funnel = pickFirst(r, ['Funnel Stage', 'Funnel'], '');
+    if (funnel) rec.funnel = funnel;
+    const catBcs = pickFirst(r, ['Category (BCS)', 'Kategori BCS', 'Category'], '');
+    if (catBcs) { rec.categoryBcs = catBcs; rec.category = catBcs; }
+    const obj = pickFirst(r, ['Objective'], '');
+    if (obj) rec.objective = obj;
+    const hookType = pickFirst(r, ['Jenis Hook', 'Hook Type'], '');
+    if (hookType) rec.hookType = hookType;
+    if (pickFirst(r, ['3s Hook Rate (%)', '3s Hook Rate', 'Hook Rate (%)', 'Hook Rate'], null) !== null) {
+      rec.hookRate = pickNum(r, ['3s Hook Rate (%)', '3s Hook Rate', 'Hook Rate (%)', 'Hook Rate'], rec.hookRate ?? 30);
+    }
+
+    const plat = pickFirst(r, ['Platform'], '');
+    if (plat) rec.platform = plat;
+    const fmt = pickFirst(r, ['Type Konten', 'Tipe Konten', 'Format'], '');
+    if (fmt) { rec.format = fmt; rec.type = fmt; }
+
     if (pickFirst(r, ['Views', 'views'], null) !== null) {
       rec.views = pickNum(r, ['Views', 'views'], rec.views || 0);
     }
@@ -5900,9 +5971,13 @@
     if (pickFirst(r, ['Gender Women (%)', 'Women (%)', 'womenPct', 'genderWomenPct'], null) !== null) {
       rec.womenPct = pickNum(r, ['Gender Women (%)', 'Women (%)', 'womenPct', 'genderWomenPct'], rec.womenPct ?? 50);
     }
-    if (pickFirst(r, ['3s Hook Rate (%)', '3s Hook Rate', 'hookRate', 'hook_rate'], null) !== null) {
-      rec.hookRate = pickNum(r, ['3s Hook Rate (%)', '3s Hook Rate', 'hookRate', 'hook_rate'], rec.hookRate ?? 30);
-    }
+
+    const picCsvp = pickFirst(r, ['PIC Content Strategist & Video Producer', 'PIC CSVP'], '');
+    if (picCsvp) rec.picCsvp = picCsvp;
+    const picBcs = pickFirst(r, ['PIC Brand & Creative Strategist', 'PIC BCS'], '');
+    if (picBcs) rec.picBcs = picBcs;
+    const picSms = pickFirst(r, ['PIC Social Media Specialist', 'PIC SMS'], '');
+    if (picSms) rec.picSms = picSms;
   }
 
   function buildLaporanBulananRows(wb) {
@@ -6031,36 +6106,9 @@
         label: 'Content Strategist & Video Producer',
         url: urls.csvp,
         tables: {
-          'Content_Strategist_Producer': safeRecords.map(r => {
-            const perf = getPerformanceMetrics(r);
-            return {
-              'Tanggal': r.date || '',
-              'Brand': r.brand || '',
-              'Proyek': r.project || '',
-              'Goals Proyek': r.projectGoal || '',
-              'Target Views': pickNum(r, ['targetViews', 'target_views'], 0),
-              'Judul Konten': r.title || '',
-              'Status Produksi': r.status || 'Planning',
-              'Hasil Plan': r.planResult || '',
-              'Keterangan Pending/Delayed': r.statusNote || '',
-              'Durasi Video': r.videoDuration || '',
-              'Durasi Produksi': r.prodDuration || '',
-              'Jumlah Revisi (Kali)': perf['Jumlah Revisi (Kali)'],
-              'Penyebab Revisi': perf['Penyebab Revisi'],
-              'Views': perf['Views'],
-              'Reach (Jangkauan)': perf['Reach (Jangkauan)'],
-              'Like': perf['Like'],
-              'Save': perf['Save'],
-              'Share': perf['Share'],
-              'Repost / Comment': perf['Repost / Comment'],
-              'Follower Activity (%)': perf['Follower Activity (%)'],
-              'Non-Follower (%)': perf['Non-Follower (%)'],
-              'Gender Man (%)': perf['Gender Man (%)'],
-              'Gender Women (%)': perf['Gender Women (%)'],
-              '3s Hook Rate (%)': perf['3s Hook Rate (%)'],
-              'PIC Content Strategist & Video Producer': r.picCsvp || ''
-            };
-          })
+          'Content_Strategist_Producer': safeRecords.map(r =>
+            buildUnifiedContentRow(r, 'PIC Content Strategist & Video Producer', r.picCsvp)
+          )
         }
       });
     }
@@ -6070,34 +6118,9 @@
         label: 'Brand & Creative Strategist',
         url: urls.bcs,
         tables: {
-          'Brand_Creative_Strategist': safeRecords.map(r => {
-            const perf = getPerformanceMetrics(r);
-            return {
-              'Tanggal': r.date || '',
-              'Brand': r.brand || '',
-              'Proyek': r.project || '',
-              'Judul Konten': r.title || '',
-              'Content Pillar': r.pillar || '',
-              'Funnel Stage': r.funnel || '',
-              'Category (BCS)': r.categoryBcs || r.category || '',
-              'Objective': r.objective || '',
-              'Jenis Hook': r.hookType || '',
-              '3s Hook Rate (%)': perf['3s Hook Rate (%)'],
-              'Views': perf['Views'],
-              'Reach (Jangkauan)': perf['Reach (Jangkauan)'],
-              'Like': perf['Like'],
-              'Save': perf['Save'],
-              'Share': perf['Share'],
-              'Repost / Comment': perf['Repost / Comment'],
-              'Follower Activity (%)': perf['Follower Activity (%)'],
-              'Non-Follower (%)': perf['Non-Follower (%)'],
-              'Gender Man (%)': perf['Gender Man (%)'],
-              'Gender Women (%)': perf['Gender Women (%)'],
-              'Jumlah Revisi (Kali)': perf['Jumlah Revisi (Kali)'],
-              'Penyebab Revisi': perf['Penyebab Revisi'],
-              'PIC Brand & Creative Strategist': r.picBcs || ''
-            };
-          })
+          'Brand_Creative_Strategist': safeRecords.map(r =>
+            buildUnifiedContentRow(r, 'PIC Brand & Creative Strategist', r.picBcs)
+          )
         }
       });
     }
@@ -6153,33 +6176,9 @@
         label: 'Social Media Specialist',
         url: urls.sms,
         tables: {
-          'Social_Media_Specialist': safeRecords.map(r => {
-            const perf = getPerformanceMetrics(r);
-            const totalEng = perf['Like'] + perf['Save'] + perf['Share'] + perf['Repost / Comment'];
-            return {
-              'Tanggal': r.date || '',
-              'Brand': r.brand || '',
-              'Proyek': r.project || '',
-              'Judul Konten': r.title || '',
-              'Platform': r.platform || '',
-              'Type Konten': r.format || r.type || '',
-              'Views': perf['Views'],
-              'Reach (Jangkauan)': perf['Reach (Jangkauan)'],
-              'Like': perf['Like'],
-              'Save': perf['Save'],
-              'Share': perf['Share'],
-              'Repost / Comment': perf['Repost / Comment'],
-              'Follower Activity (%)': perf['Follower Activity (%)'],
-              'Non-Follower (%)': perf['Non-Follower (%)'],
-              'Gender Man (%)': perf['Gender Man (%)'],
-              'Gender Women (%)': perf['Gender Women (%)'],
-              '3s Hook Rate (%)': perf['3s Hook Rate (%)'],
-              'Jumlah Revisi (Kali)': perf['Jumlah Revisi (Kali)'],
-              'Penyebab Revisi': perf['Penyebab Revisi'],
-              'ER (%)': perf['Reach (Jangkauan)'] > 0 ? Number(((totalEng / perf['Reach (Jangkauan)']) * 100).toFixed(2)) : 0,
-              'PIC Social Media Specialist': r.picSms || ''
-            };
-          })
+          'Social_Media_Specialist': safeRecords.map(r =>
+            buildUnifiedContentRow(r, 'PIC Social Media Specialist', r.picSms)
+          )
         }
       });
     }
@@ -6272,92 +6271,22 @@
         return mergedMap.get(key);
       };
 
-      if (responses.csvp) {
-        const rows = extractSheetRows(responses.csvp, 'Content_Strategist_Producer');
-        rows.forEach(r => {
-          const title = pickFirst(r, ['Judul Konten', 'Judul', 'Title'], '');
-          if (!title) return;
-          const rec = getOrCreateRec(r);
-          const proj = pickFirst(r, ['Proyek', 'Project'], '');
-          if (proj) rec.project = proj;
-          const goal = pickFirst(r, ['Goals Proyek', 'Goal Proyek', 'Goals'], '');
-          if (goal !== '') rec.projectGoal = goal;
-          rec.targetViews = pickNum(r, ['Target Views', 'Target'], rec.targetViews || 0);
-          const st = pickFirst(r, ['Status Produksi', 'Status'], '');
-          if (st) rec.status = st;
-          const planRes = pickFirst(r, ['Hasil Plan'], '');
-          if (planRes !== '') rec.planResult = planRes;
-          const note = pickFirst(r, ['Keterangan Pending/Delayed', 'Keterangan'], '');
-          if (note !== '') rec.statusNote = note;
-          const vidDur = pickFirst(r, ['Durasi Video'], '');
-          if (vidDur !== '') rec.videoDuration = vidDur;
-          const prodDur = pickFirst(r, ['Durasi Produksi'], '');
-          if (prodDur !== '') rec.prodDuration = prodDur;
-          rec.revisions = pickNum(r, ['Jumlah Revisi (Kali)', 'Jumlah Revisi', 'Revisi'], rec.revisions || 0);
-          const revReason = pickFirst(r, ['Penyebab Revisi', 'Alasan Revisi'], '');
-          if (revReason !== '') {
-            rec.revisionReason = revReason;
-            rec.revisiReason = revReason;
-          }
-          applyPerformanceMetricsFromRow(rec, r);
-          const pic = pickFirst(r, ['PIC Content Strategist & Video Producer', 'PIC CSVP'], '');
-          if (pic) rec.picCsvp = pic;
-        });
-      }
+      const contentSources = [
+        { key: 'csvp', tab: 'Content_Strategist_Producer' },
+        { key: 'bcs', tab: 'Brand_Creative_Strategist' },
+        { key: 'sms', tab: 'Social_Media_Specialist' }
+      ];
 
-      if (responses.bcs) {
-        const rows = extractSheetRows(responses.bcs, 'Brand_Creative_Strategist');
+      contentSources.forEach(({ key, tab }) => {
+        if (!responses[key]) return;
+        const rows = extractSheetRows(responses[key], tab);
         rows.forEach(r => {
           const title = pickFirst(r, ['Judul Konten', 'Judul', 'Title'], '');
           if (!title) return;
           const rec = getOrCreateRec(r);
-          const proj = pickFirst(r, ['Proyek', 'Project'], '');
-          if (proj && !rec.project) rec.project = proj;
-          const pillar = pickFirst(r, ['Content Pillar', 'Pillar'], '');
-          if (pillar) rec.pillar = pillar;
-          const funnel = pickFirst(r, ['Funnel Stage', 'Funnel'], '');
-          if (funnel) rec.funnel = funnel;
-          const catBcs = pickFirst(r, ['Category (BCS)', 'Kategori BCS', 'Category'], '');
-          if (catBcs) { rec.categoryBcs = catBcs; rec.category = catBcs; }
-          const obj = pickFirst(r, ['Objective'], '');
-          if (obj) rec.objective = obj;
-          const hookType = pickFirst(r, ['Jenis Hook', 'Hook Type'], '');
-          if (hookType) rec.hookType = hookType;
-          rec.revisions = pickNum(r, ['Jumlah Revisi (Kali)', 'Jumlah Revisi', 'Revisi'], rec.revisions || 0);
-          const revReason = pickFirst(r, ['Penyebab Revisi', 'Alasan Revisi'], '');
-          if (revReason !== '') {
-            rec.revisionReason = revReason;
-            rec.revisiReason = revReason;
-          }
-          applyPerformanceMetricsFromRow(rec, r);
-          const pic = pickFirst(r, ['PIC Brand & Creative Strategist', 'PIC BCS'], '');
-          if (pic) rec.picBcs = pic;
+          applyUnifiedContentFromRow(rec, r);
         });
-      }
-
-      if (responses.sms) {
-        const rows = extractSheetRows(responses.sms, 'Social_Media_Specialist');
-        rows.forEach(r => {
-          const title = pickFirst(r, ['Judul Konten', 'Judul', 'Title'], '');
-          if (!title) return;
-          const rec = getOrCreateRec(r);
-          const proj = pickFirst(r, ['Proyek', 'Project'], '');
-          if (proj && !rec.project) rec.project = proj;
-          const plat = pickFirst(r, ['Platform'], '');
-          if (plat) rec.platform = plat;
-          const fmt = pickFirst(r, ['Type Konten', 'Tipe Konten', 'Format'], '');
-          if (fmt) { rec.format = fmt; rec.type = fmt; }
-          rec.revisions = pickNum(r, ['Jumlah Revisi (Kali)', 'Jumlah Revisi', 'Revisi'], rec.revisions || 0);
-          const revReason = pickFirst(r, ['Penyebab Revisi', 'Alasan Revisi'], '');
-          if (revReason !== '') {
-            rec.revisionReason = revReason;
-            rec.revisiReason = revReason;
-          }
-          applyPerformanceMetricsFromRow(rec, r);
-          const pic = pickFirst(r, ['PIC Social Media Specialist', 'PIC SMS'], '');
-          if (pic) rec.picSms = pic;
-        });
-      }
+      });
 
       if (responses.csvp || responses.bcs || responses.sms) {
         window.records = Array.from(mergedMap.values());
