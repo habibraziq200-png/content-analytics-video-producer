@@ -5,7 +5,7 @@
     <link rel="apple-touch-icon" href="BXSL3729.PNG">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Content Analytics &amp; Producer Tracker — Azuraya &amp; SADU</title>
+    <title>Analytics Team — Azuraya &amp; SADU</title>
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -225,27 +225,19 @@
     <header class="sticky top-0 z-30 bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-800/90">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4">
             <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-                    <div class="text-left p-3.5 rounded-xl bg-[#0b0f19] hover:bg-slate-900 border border-sky-500/35 hover:border-sky-400 transition flex flex-col justify-between gap-2 cursor-pointer group" onclick="exportToPDF('brandStrategist')">
-                        <div class="flex items-start justify-between gap-2">
-                            <span class="text-xs font-bold text-sky-300 group-hover:text-sky-200">Brand &amp; Creative Strategist (Design)</span>
-                            <span id="pdfCount-brandStrategist" class="px-2 py-0.5 rounded-md bg-sky-500/20 text-sky-200 text-[11px] font-bold shrink-0">0</span>
-                        </div>
-                        <p class="text-[11px] text-slate-400 leading-relaxed">Database aset design, Goals Proyek/Divisi, Produksi Design, Analytics Pillar/Brand, Best/Low Content &amp; Evaluasi Design.</p>
-                    </div>
-                    <div class="min-w-0">
-                        <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">
-                            Content Analytics &amp; Producer Tracker
-                        </h1>
-                        <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
-                            SOP Content Strategist &amp; Video Producer (Daily &bull; Weekly &bull; Monthly)
-                        </p>
-                        <div class="flex flex-wrap items-center gap-2.5 mt-1.5 text-xs">
-                            <span class="px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold">Azuraya &amp; SADU</span>
-                            <span id="saveStatusIndicator" class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
-                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-                                Tersimpan otomatis
-                            </span>
-                        </div>
+                <div class="min-w-0">
+                    <h1 class="text-lg sm:text-xl font-extrabold text-white tracking-tight leading-snug">
+                        Analytics Team
+                    </h1>
+                    <p class="text-xs text-slate-400 mt-0.5 leading-relaxed">
+                        SOP Marketing (Daily &bull; Weekly &bull; Monthly)
+                    </p>
+                    <div class="flex flex-wrap items-center gap-2.5 mt-1.5 text-xs">
+                        <span class="px-2.5 py-0.5 rounded-md bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 font-semibold">Azuraya &amp; SADU</span>
+                        <span id="saveStatusIndicator" class="inline-flex items-center gap-1.5 text-emerald-400 font-medium">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+                            Tersimpan otomatis
+                        </span>
                     </div>
                 </div>
 
@@ -510,7 +502,19 @@
                     <table id="databaseTable" class="w-full text-left border-collapse">
                         <thead>
                             <tr class="bg-[#0f1624] border-b border-slate-800 text-[11px] font-bold uppercase tracking-wider text-slate-400 whitespace-nowrap">
-                                <th class="py-3.5 px-4">Tgl Tayang</th>
+                                <th class="py-3 px-4 min-w-[165px]">
+                                    <div class="flex flex-col gap-1">
+                                        <div class="flex items-center gap-1.5 text-slate-300">
+                                            <span>Tgl Tayang</span>
+                                            <span id="dateSortDirectionIcon" class="text-indigo-400 text-[11px]" title="Status Urutan Tanggal">⇅</span>
+                                        </div>
+                                        <select id="dateSortOrder" aria-label="Sortir Tgl Tayang" onchange="applyFilters()" class="px-2 py-1 bg-[#151c2c] border border-indigo-500/40 rounded-lg text-[10px] font-semibold normal-case tracking-normal text-indigo-200 focus:outline-none focus:border-indigo-400 cursor-pointer">
+                                            <option value="default">Urutan Input</option>
+                                            <option value="asc">Paling Awal (Terlama)</option>
+                                            <option value="desc">Paling Akhir (Terbaru)</option>
+                                        </select>
+                                    </div>
+                                </th>
                                 <th class="py-3.5 px-4">Brand</th>
                                 <th class="py-3.5 px-4 min-w-[160px]">Proyek</th>
                                 <th class="py-3.5 px-4 min-w-[240px]">Goals &amp; Target Proyek</th>
@@ -1130,18 +1134,6 @@
                                 <label for="crmMonthlyAvgRating" class="block text-xs font-semibold text-sky-300 mb-1">Rata-rata Rating</label>
                                 <input type="number" id="crmMonthlyAvgRating" min="0" max="5" step="0.1" placeholder="4.8" class="w-full px-3 py-2 bg-[#0b0f19] border border-sky-500/40 rounded-xl text-xs sm:text-sm text-sky-200 placeholder-slate-500 focus:outline-none focus:border-sky-400">
                             </div>
-                            <div>
-                                <label for="crmMonthlyTiketSelesai" class="block text-xs font-semibold text-emerald-300 mb-1">Tiket Selesai</label>
-                                <input type="number" id="crmMonthlyTiketSelesai" min="0" value="0" class="w-full px-3 py-2 bg-[#0b0f19] border border-emerald-500/40 rounded-xl text-xs sm:text-sm font-bold text-emerald-300 focus:outline-none focus:border-emerald-400">
-                            </div>
-                            <div>
-                                <label for="crmMonthlyBelumSelesai" class="block text-xs font-semibold text-amber-300 mb-1">Belum Selesai</label>
-                                <input type="number" id="crmMonthlyBelumSelesai" min="0" value="0" class="w-full px-3 py-2 bg-[#0b0f19] border border-amber-500/40 rounded-xl text-xs sm:text-sm font-bold text-amber-300 focus:outline-none focus:border-amber-400">
-                            </div>
-                            <div>
-                                <label for="crmMonthlyAvgRating" class="block text-xs font-semibold text-sky-300 mb-1">Rata-rata Rating</label>
-                                <input type="number" id="crmMonthlyAvgRating" min="0" max="5" step="0.1" placeholder="Isi rata-rata rating..." class="w-full px-3 py-2 bg-[#0b0f19] border border-sky-500/40 rounded-xl text-xs sm:text-sm text-sky-200 placeholder-slate-500 focus:outline-none focus:border-sky-400">
-                            </div>
                         </div>
 
                         <!-- Grid 3 Kolom: Rekap Status, Rekap Kategori, Rekap Channel -->
@@ -1332,7 +1324,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
                             <div class="sm:col-span-2">
                                 <label for="crmProdukBarangName" class="block text-xs font-semibold text-slate-300 mb-1">Nama Barang *</label>
-                                <input type="text" id="crmProdukBarangName" required placeholder="Contoh: Tumbler HN136, Voucher Indomaret 50K..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400">
+                                <input type="text" id="crmProdukBarangName" oninput="syncProdukRedeemManualInput()" required placeholder="Contoh: Tumbler HN136, Voucher Indomaret 50K..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-white placeholder-slate-500 focus:outline-none focus:border-indigo-400">
                             </div>
                             <div>
                                 <label for="crmProdukBarangManualCount" class="block text-xs font-semibold text-slate-300 mb-1">Jumlah Tambahan / Manual</label>
@@ -1593,19 +1585,19 @@
                         <div class="space-y-3 pt-2 border-t border-slate-800">
                             <h4 class="text-xs font-bold uppercase tracking-wider text-sky-400">Bagian 2 — Pembagian Crew &amp; PIC per Role</h4>
                             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                                <div>
+                                <div id="crewBox-producer" class="p-2 rounded-xl border border-transparent transition">
                                     <label for="fieldCrewProducer" class="block text-xs font-semibold text-indigo-300 mb-1">Content Strategist &amp; Video Producer</label>
                                     <input type="text" id="fieldCrewProducer" placeholder="Nama PIC &amp; peran..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500">
                                 </div>
-                                <div>
+                                <div id="crewBox-brandStrategist" class="p-2 rounded-xl border border-transparent transition">
                                     <label for="fieldCrewBrandStrategist" class="block text-xs font-semibold text-sky-300 mb-1">Brand &amp; Creative Strategist</label>
                                     <input type="text" id="fieldCrewBrandStrategist" placeholder="Nama PIC &amp; peran..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500">
                                 </div>
-                                <div>
+                                <div id="crewBox-crm" class="p-2 rounded-xl border border-transparent transition">
                                     <label for="fieldCrewCrm" class="block text-xs font-semibold text-amber-300 mb-1">CRM &amp; Customer Experience Specialist</label>
                                     <input type="text" id="fieldCrewCrm" placeholder="Nama PIC &amp; peran..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-amber-500">
                                 </div>
-                                <div>
+                                <div id="crewBox-socialMedia" class="p-2 rounded-xl border border-transparent transition">
                                     <label for="fieldCrewSocialMedia" class="block text-xs font-semibold text-emerald-300 mb-1">Social Media Specialist</label>
                                     <input type="text" id="fieldCrewSocialMedia" placeholder="Nama PIC &amp; peran..." class="w-full px-3 py-2 bg-[#0b0f19] border border-slate-700 rounded-xl text-xs sm:text-sm text-slate-200 placeholder-slate-500 focus:outline-none focus:border-emerald-500">
                                 </div>
@@ -2817,6 +2809,8 @@
             document.getElementById('filterPillarTag').value = '';
             document.getElementById('filterFunnelStage').value = 'ALL';
             document.getElementById('filterFunnel').value = 'ALL';
+            const sortSel = document.getElementById('dateSortOrder');
+            if (sortSel) sortSel.value = 'default';
             selectCrewRole('ALL');
         }
 
@@ -2831,30 +2825,59 @@
             const pillarTag = (document.getElementById('filterPillarTag')?.value || '').trim().toLowerCase();
             const funnelStage = document.getElementById('filterFunnelStage')?.value || 'ALL';
             const status = document.getElementById('filterFunnel')?.value || 'ALL';
+            const dateSortOrder = document.getElementById('dateSortOrder')?.value || 'default';
 
-            filteredRecords = records.filter((r) => {
-                if (proj !== 'ALL' && (r.project || '') !== proj) return false;
-                if (brand && !(r.brand || '').toLowerCase().includes(brand)) return false;
-                if (platform && !(r.platform || '').toLowerCase().includes(platform)) return false;
-                if (pillarTag && !(r.pillarTag || '').toLowerCase().includes(pillarTag)) return false;
-                if (funnelStage !== 'ALL' && !(r.funnelStage || '').toUpperCase().includes(funnelStage)) return false;
-                if (status !== 'ALL' && (r.funnel || '').toLowerCase() !== status.toLowerCase()) return false;
+            const sortIcon = document.getElementById('dateSortDirectionIcon');
+            if (sortIcon) {
+                sortIcon.textContent = dateSortOrder === 'asc' ? '↑' : (dateSortOrder === 'desc' ? '↓' : '⇅');
+            }
 
-                if (activeCrewRole !== 'ALL' && CREW_ROLE_META[activeCrewRole]) {
-                    const fieldName = CREW_ROLE_META[activeCrewRole].field;
-                    if (!(r[fieldName] || '').trim()) return false;
-                }
+            // Simpan indeks asli input agar saat tanggal sama urutannya tetap konsisten
+            const indexedMatches = records
+                .map((item, idx) => ({ item, idx }))
+                .filter(({ item: r }) => {
+                    if (proj !== 'ALL' && (r.project || '') !== proj) return false;
+                    if (brand && !(r.brand || '').toLowerCase().includes(brand)) return false;
+                    if (platform && !(r.platform || '').toLowerCase().includes(platform)) return false;
+                    if (pillarTag && !(r.pillarTag || '').toLowerCase().includes(pillarTag)) return false;
+                    if (funnelStage !== 'ALL' && !(r.funnelStage || '').toUpperCase().includes(funnelStage)) return false;
+                    if (status !== 'ALL' && (r.funnel || '').toLowerCase() !== status.toLowerCase()) return false;
 
-                if (q) {
-                    const hay = [
-                        r.title, r.project, r.projectGoal, r.brand, r.hookType,
-                        r.pillar, r.pillarTag, r.platform, r.planningNote,
-                        r.crewProducer, r.crewBrandStrategist, r.crewCrm, r.crewSocialMedia
-                    ].join(' ').toLowerCase();
-                    if (!hay.includes(q)) return false;
-                }
-                return true;
-            });
+                    if (activeCrewRole !== 'ALL' && CREW_ROLE_META[activeCrewRole]) {
+                        const fieldName = CREW_ROLE_META[activeCrewRole].field;
+                        if (!(r[fieldName] || '').trim()) return false;
+                    }
+
+                    if (q) {
+                        const hay = [
+                            r.title, r.project, r.projectGoal, r.brand, r.hookType,
+                            r.pillar, r.pillarTag, r.platform, r.planningNote,
+                            r.crewProducer, r.crewBrandStrategist, r.crewCrm, r.crewSocialMedia
+                        ].join(' ').toLowerCase();
+                        if (!hay.includes(q)) return false;
+                    }
+                    return true;
+                });
+
+            // Sortir seluruh baris (Tgl Tayang sampai ER%) mengikuti tanggal paling awal/akhir
+            if (dateSortOrder === 'asc' || dateSortOrder === 'desc') {
+                indexedMatches.sort((a, b) => {
+                    const dateA = (a.item.date || '').trim();
+                    const dateB = (b.item.date || '').trim();
+                    if (!dateA && !dateB) return a.idx - b.idx;
+                    if (!dateA) return 1;
+                    if (!dateB) return -1;
+
+                    const cmp = dateA.localeCompare(dateB);
+                    if (cmp !== 0) {
+                        return dateSortOrder === 'asc' ? cmp : -cmp;
+                    }
+                    // Jika tanggal sama: 'asc' dahulukan input paling awal, 'desc' dahulukan input paling akhir
+                    return dateSortOrder === 'asc' ? (b.idx - a.idx) : (a.idx - b.idx);
+                });
+            }
+
+            filteredRecords = indexedMatches.map((entry) => entry.item);
 
             document.getElementById('badgeTotalRows').textContent = records.length;
             document.getElementById('filteredCountLabel').textContent = filteredRecords.length;
@@ -3270,6 +3293,7 @@
                                 <th class="py-2.5 px-3 text-right">Dari Sheet Redeeman</th>
                                 <th class="py-2.5 px-3 text-right">Penyesuaian Manual</th>
                                 <th class="py-2.5 px-3 text-right">Total Jumlah</th>
+                                <th class="editor-only py-2.5 px-3 text-center">Aksi</th>
                             </tr>
                         </thead>
                         <tbody class="divide-y divide-slate-800/80">
@@ -3279,6 +3303,10 @@
                                     <td class="py-2.5 px-3 text-right text-teal-300">${p.redeemCount}</td>
                                     <td class="py-2.5 px-3 text-right text-slate-300">${p.manualAdd}</td>
                                     <td class="py-2.5 px-3 text-right font-bold text-amber-300">${p.totalCount}</td>
+                                    <td class="editor-only py-2.5 px-3 text-center whitespace-nowrap">
+                                        <button type="button" onclick="editCrmProdukRow('${escapeHtml(p.name)}', ${p.manualAdd})" class="px-2 py-1 rounded bg-indigo-600/20 text-indigo-200 font-semibold mr-1 cursor-pointer">Edit</button>
+                                        <button type="button" onclick="deleteCrmProdukRow('${escapeHtml(p.name)}')" class="px-2 py-1 rounded bg-rose-600/20 text-rose-200 font-semibold cursor-pointer">Hapus</button>
+                                    </td>
                                 </tr>
                             `).join('')}
                         </tbody>
@@ -4444,9 +4472,44 @@
         // =========================================================
         // MODAL FORM INPUT / EDIT KONTEN & CRM
         // =========================================================
+        function resetCrmSubFormStates() {
+            const idsToClear = ['editCrmDataId', 'editCrmRedeemId', 'editCrmBroadcastId'];
+            idsToClear.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+
+            ['crmSectionForm-data', 'crmSectionForm-redeeman', 'crmSectionForm-produk', 'crmSectionForm-broadcast'].forEach((fid) => {
+                const f = document.getElementById(fid);
+                if (f) f.reset();
+            });
+
+            const dataTitle = document.getElementById('crmDataFormTitle');
+            if (dataTitle) dataTitle.textContent = 'Bagian 2 — Input Data Harian Customer Service';
+            const redeemTitle = document.getElementById('crmRedeemFormTitle');
+            if (redeemTitle) redeemTitle.textContent = 'Bagian 3 — Input Data Redeeman Member';
+            const bcTitle = document.getElementById('crmBroadcastFormTitle');
+            if (bcTitle) bcTitle.textContent = 'Bagian 5 — Input Data Broadcast';
+        }
+
+        function highlightActiveCrewField(roleVal) {
+            ['producer', 'brandStrategist', 'crm', 'socialMedia'].forEach((rk) => {
+                const box = document.getElementById(`crewBox-${rk}`);
+                if (!box) return;
+                if (rk === roleVal) {
+                    box.className = 'p-2 rounded-xl border border-indigo-400/60 bg-indigo-950/25 transition';
+                } else {
+                    box.className = 'p-2 rounded-xl border border-transparent transition';
+                }
+            });
+        }
+
         function openFormModal(recordId = '') {
             if (isSharedLinkLocked || isViewOnlyMode) return;
             ensureStructures();
+            populateProjectDropdowns();
+            resetCrmSubFormStates();
+
             const modal = document.getElementById('formModal');
             const roleSel = document.getElementById('inputRoleSelector');
             if (!modal || !roleSel) return;
@@ -4507,7 +4570,7 @@
                 document.getElementById('formModalTitle').textContent = 'Input Data Konten & Produksi (SOP Lengkap)';
                 document.getElementById('contentForm').reset();
                 document.getElementById('fieldDate').value = new Date().toISOString().slice(0, 10);
-                roleSel.value = '';
+                roleSel.value = activeCrewRole && activeCrewRole !== 'ALL' ? activeCrewRole : '';
                 handleInputRoleSelect(false);
                 handleProductionStatusChange(false);
             }
@@ -4516,6 +4579,8 @@
         }
 
         function closeFormModal() {
+            resetCrmSubFormStates();
+            document.getElementById('editRecordId').value = '';
             document.getElementById('formModal')?.classList.add('hidden');
         }
 
@@ -4526,6 +4591,8 @@
             const contentForm = document.getElementById('contentForm');
             const hint = document.getElementById('inputRoleHintText');
             const badge = document.getElementById('selectedInputRoleBadge');
+
+            highlightActiveCrewField(roleVal);
 
             if (!roleVal) {
                 if (preCancel) preCancel.classList.remove('hidden');
@@ -4576,8 +4643,11 @@
             const status = (document.getElementById('fieldFunnel')?.value || '').trim().toLowerCase();
             const planBadge = document.getElementById('planningActiveBadge');
             const noteWrap = document.getElementById('statusNoteWrapper');
+            const noteInput = document.getElementById('fieldStatusNote');
+            const needsNote = status === 'pending' || status === 'delayed';
             if (planBadge) planBadge.classList.toggle('hidden', status !== 'planning');
-            if (noteWrap) noteWrap.classList.toggle('hidden', status !== 'pending' && status !== 'delayed');
+            if (noteWrap) noteWrap.classList.toggle('hidden', !needsNote);
+            if (noteInput) noteInput.required = needsNote;
         }
 
         function syncAudienceSplit(changedId) {
@@ -4602,6 +4672,20 @@
             ensureStructures();
             const editId = document.getElementById('editRecordId').value;
             const projName = document.getElementById('fieldProject').value.trim();
+            const selectedRole = document.getElementById('inputRoleSelector')?.value || 'ALL';
+
+            let crewProducer = document.getElementById('fieldCrewProducer').value.trim();
+            let crewBrandStrategist = document.getElementById('fieldCrewBrandStrategist').value.trim();
+            let crewCrm = document.getElementById('fieldCrewCrm').value.trim();
+            let crewSocialMedia = document.getElementById('fieldCrewSocialMedia').value.trim();
+
+            if (selectedRole === 'producer' && !crewProducer) {
+                crewProducer = CREW_ROLE_META.producer.shortLabel;
+            } else if (selectedRole === 'brandStrategist' && !crewBrandStrategist) {
+                crewBrandStrategist = CREW_ROLE_META.brandStrategist.shortLabel;
+            } else if (selectedRole === 'socialMedia' && !crewSocialMedia) {
+                crewSocialMedia = CREW_ROLE_META.socialMedia.shortLabel;
+            }
 
             const payload = {
                 id: editId || `rec-${Date.now()}`,
@@ -4628,10 +4712,10 @@
                 prodDuration: Number(document.getElementById('fieldProdDuration').value) || 0,
                 objective: document.getElementById('fieldObjective').value.trim(),
                 hookType: document.getElementById('fieldHookType').value.trim(),
-                crewProducer: document.getElementById('fieldCrewProducer').value.trim(),
-                crewBrandStrategist: document.getElementById('fieldCrewBrandStrategist').value.trim(),
-                crewCrm: document.getElementById('fieldCrewCrm').value.trim(),
-                crewSocialMedia: document.getElementById('fieldCrewSocialMedia').value.trim(),
+                crewProducer,
+                crewBrandStrategist,
+                crewCrm,
+                crewSocialMedia,
                 views: Number(document.getElementById('fieldViews').value) || 0,
                 reach: Number(document.getElementById('fieldReach').value) || 0,
                 likes: Number(document.getElementById('fieldLikes').value) || 0,
@@ -4721,18 +4805,30 @@
             }
         }
 
-        function openCrmFormModal(secKey = 'laporan') {
+        function openCrmFormModal(secKey = 'laporan', preserveEditState = false) {
             if (isSharedLinkLocked || isViewOnlyMode) return;
             const modal = document.getElementById('formModal');
             const roleSel = document.getElementById('inputRoleSelector');
             if (!modal || !roleSel) return;
 
+            if (!preserveEditState) {
+                resetCrmSubFormStates();
+            }
             document.getElementById('editRecordId').value = '';
             document.getElementById('formModalTitle').textContent = 'Input Data CRM & Customer Experience';
             roleSel.value = 'crm';
             handleInputRoleSelect(false);
             switchCrmFormSection(secKey || activeCrmSheetTab || 'laporan');
             modal.classList.remove('hidden');
+        }
+
+        function updateMonthlyBranchTotalPreview() {
+            let total = 0;
+            document.querySelectorAll('[data-m-branch]').forEach((el) => {
+                total += Number(el.value) || 0;
+            });
+            const totPrev = document.getElementById('crmMonthlyBranchTotalPreview');
+            if (totPrev) totPrev.textContent = `Total: ${total}`;
         }
 
         function loadMonthlyReportFormValues() {
@@ -4793,7 +4889,7 @@
                     return `
                         <div class="bg-[#151c2c] border border-slate-800 rounded-lg p-1.5 text-xs">
                             <span class="block text-[10px] text-slate-400 truncate">${escapeHtml(b)}</span>
-                            <input type="number" data-m-branch="${escapeHtml(b)}" min="0" value="${v > 0 ? v : ''}" placeholder="0" class="w-full mt-0.5 px-1.5 py-0.5 bg-[#0b0f19] border border-slate-700 rounded text-white font-bold placeholder-slate-500">
+                            <input type="number" data-m-branch="${escapeHtml(b)}" min="0" value="${v > 0 ? v : ''}" placeholder="0" oninput="updateMonthlyBranchTotalPreview()" class="w-full mt-0.5 px-1.5 py-0.5 bg-[#0b0f19] border border-slate-700 rounded text-white font-bold placeholder-slate-500">
                         </div>
                     `;
                 }).join('');
@@ -4817,6 +4913,8 @@
             event.preventDefault();
             const m = Number(document.getElementById('crmMonthlyMonth').value) || 12;
             const y = Number(document.getElementById('crmMonthlyYear').value) || 2026;
+            activeCrmReportMonth = m;
+            activeCrmReportYear = y;
             const key = `${y}-${String(m).padStart(2, '0')}`;
 
             const statusCounts = {};
@@ -4893,7 +4991,9 @@
         function editCrmDataRow(id) {
             const row = crmWorkbook.dailyData.find((d) => d.id === id);
             if (!row) return;
-            openCrmFormModal('data');
+            openCrmFormModal('data', true);
+            const titleEl = document.getElementById('crmDataFormTitle');
+            if (titleEl) titleEl.textContent = 'Bagian 2 — Edit Data Harian Customer Service';
             document.getElementById('editCrmDataId').value = row.id;
             document.getElementById('crmDataDate').value = row.date || '';
             document.getElementById('crmDataCustomer').value = row.customer || '';
@@ -4947,7 +5047,9 @@
         function editCrmRedeemRow(id) {
             const row = crmWorkbook.redeeman.find((r) => r.id === id);
             if (!row) return;
-            openCrmFormModal('redeeman');
+            openCrmFormModal('redeeman', true);
+            const titleEl = document.getElementById('crmRedeemFormTitle');
+            if (titleEl) titleEl.textContent = 'Bagian 3 — Edit Data Redeeman Member';
             document.getElementById('editCrmRedeemId').value = row.id;
             document.getElementById('crmRedeemDate').value = row.date || '';
             document.getElementById('crmRedeemCabang').value = row.cabang || '';
@@ -4963,6 +5065,32 @@
             renderCrmActiveSheet();
             renderDivisionGoalCard();
             showToast('Data Redeeman dihapus.');
+        }
+
+        function syncProdukRedeemManualInput() {
+            const name = (document.getElementById('crmProdukBarangName')?.value || '').trim().toLowerCase();
+            const manualEl = document.getElementById('crmProdukBarangManualCount');
+            if (!name || !manualEl) return;
+            const found = crmWorkbook.produkRedeemCatalog.find((p) => (p.name || '').trim().toLowerCase() === name);
+            if (found) {
+                manualEl.value = Number(found.manualAdd) > 0 ? found.manualAdd : '';
+            }
+        }
+
+        function editCrmProdukRow(name, manualAdd) {
+            openCrmFormModal('produk', true);
+            document.getElementById('crmProdukBarangName').value = name || '';
+            document.getElementById('crmProdukBarangManualCount').value = Number(manualAdd) > 0 ? manualAdd : '';
+        }
+
+        function deleteCrmProdukRow(name) {
+            crmWorkbook.produkRedeemCatalog = crmWorkbook.produkRedeemCatalog.filter(
+                (p) => (p.name || '').trim().toLowerCase() !== String(name || '').trim().toLowerCase()
+            );
+            saveToStorage();
+            renderCrmActiveSheet();
+            renderDivisionGoalCard();
+            showToast('Item katalog Produk Redeem dihapus.');
         }
 
         function renderCrmProdukFormPreview() {
@@ -5030,7 +5158,9 @@
         function editCrmBroadcastRow(id) {
             const row = crmWorkbook.broadcast.find((b) => b.id === id);
             if (!row) return;
-            openCrmFormModal('broadcast');
+            openCrmFormModal('broadcast', true);
+            const titleEl = document.getElementById('crmBroadcastFormTitle');
+            if (titleEl) titleEl.textContent = 'Bagian 5 — Edit Data Broadcast';
             document.getElementById('editCrmBroadcastId').value = row.id;
             document.getElementById('crmBroadcastDate').value = row.date || '';
             document.getElementById('crmBroadcastAkun').value = row.namaAkun || '';
@@ -5167,13 +5297,22 @@
                 };
 
                 let imported = 0;
+                const normalizeCsvDate = (raw) => {
+                    const str = String(raw || '').trim();
+                    const dmy = str.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
+                    if (dmy) {
+                        return `${dmy[3]}-${dmy[2].padStart(2, '0')}-${dmy[1].padStart(2, '0')}`;
+                    }
+                    return str || new Date().toISOString().slice(0, 10);
+                };
+
                 for (let i = 1; i < lines.length; i++) {
                     const cols = parseLine(lines[i]);
                     if (cols.length < 5) continue;
                     const isNewFormat = cols.length >= 30;
                     records.unshift({
                         id: `rec-imp-${Date.now()}-${i}`,
-                        date: cols[0] || new Date().toISOString().slice(0, 10),
+                        date: normalizeCsvDate(cols[0]),
                         brand: cols[1] || 'Azuraya',
                         project: cols[2] || '',
                         projectGoal: cols[3] || '',
@@ -5261,6 +5400,193 @@
             });
         }
 
+        function buildPdfAnalyticsChartsHtml(scoped) {
+            const printPlatformColors = {
+                'Instagram Reels': '#db2777',
+                'TikTok': '#0284c7',
+                'YouTube Shorts': '#dc2626',
+                'Instagram Carousel': '#7c3aed'
+            };
+            const fallbackColors = ['#4f46e5', '#0d9488', '#d97706', '#059669'];
+
+            const platforms = Array.from(new Set(scoped.map((r) => r.platform).filter(Boolean)));
+            const dates = Array.from(new Set(scoped.map((r) => r.date).filter(Boolean))).sort();
+
+            const getPlatformColor = (pl, idx) => printPlatformColors[pl] || fallbackColors[idx % fallbackColors.length];
+
+            // 1. Grafik Line Chart SVG: Trend Engagement Rate (%) Harian per Platform
+            let trendErSvgHtml = '';
+            if (dates.length === 0 || platforms.length === 0) {
+                trendErSvgHtml = `<div style="padding:18px; text-align:center; color:#64748b; font-size:7.5pt;">Belum ada data grafik trend untuk cakupan ini.</div>`;
+            } else {
+                const W = 540;
+                const H = 205;
+                const padL = 42;
+                const padR = 24;
+                const padT = 22;
+                const padB = 30;
+
+                let maxEr = 1;
+                const erSeries = platforms.map((pl, idx) => {
+                    const pts = dates.map((d, dIdx) => {
+                        const items = scoped.filter((r) => r.platform === pl && r.date === d);
+                        if (items.length === 0) return null;
+                        const avgVal = items.reduce((s, r) => s + calcER(r), 0) / items.length;
+                        if (avgVal > maxEr) maxEr = avgVal;
+                        return { dIdx, date: d, val: avgVal };
+                    }).filter(Boolean);
+                    return { platform: pl, color: getPlatformColor(pl, idx), pts };
+                });
+                maxEr = Math.ceil(maxEr * 1.15 * 10) / 10 || 1;
+
+                const xPos = (dIdx) => dates.length === 1
+                    ? (W - padL - padR) / 2 + padL
+                    : padL + (dIdx / (dates.length - 1)) * (W - padL - padR);
+                const yPos = (v) => padT + (1 - v / maxEr) * (H - padT - padB);
+
+                let inner = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"></rect>`;
+                for (let i = 0; i <= 4; i++) {
+                    const y = padT + (i / 4) * (H - padT - padB);
+                    const lbl = ((1 - i / 4) * maxEr).toFixed(1) + '%';
+                    inner += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="#e2e8f0" stroke-dasharray="3,3"></line>`;
+                    inner += `<text x="${padL - 5}" y="${y + 3}" text-anchor="end" fill="#475569" font-size="8.5">${lbl}</text>`;
+                }
+                dates.forEach((d, dIdx) => {
+                    inner += `<text x="${xPos(dIdx)}" y="${H - 8}" text-anchor="middle" fill="#334155" font-size="8.5" font-weight="600">${escapeHtml(d.slice(5))}</text>`;
+                });
+                erSeries.forEach((s) => {
+                    if (s.pts.length > 1) {
+                        const poly = s.pts.map((p) => `${xPos(p.dIdx)},${yPos(p.val)}`).join(' ');
+                        inner += `<polyline fill="none" stroke="${s.color}" stroke-width="2.4" points="${poly}"></polyline>`;
+                    }
+                    s.pts.forEach((p) => {
+                        const cx = xPos(p.dIdx);
+                        const cy = yPos(p.val);
+                        inner += `<circle cx="${cx}" cy="${cy}" r="4" fill="${s.color}" stroke="#ffffff" stroke-width="1.5"></circle>`;
+                        inner += `<text x="${cx}" y="${Math.max(11, cy - 7)}" text-anchor="middle" fill="${s.color}" font-size="8" font-weight="700">${p.val.toFixed(1)}%</text>`;
+                    });
+                });
+
+                const legendHtml = erSeries.map((s) => `
+                    <span style="display:inline-flex; align-items:center; gap:4px; margin-right:10px; font-size:7pt; font-weight:700; color:#1e293b;">
+                        <span style="display:inline-block; width:8px; height:8px; border-radius:999px; background:${s.color};"></span>
+                        ${escapeHtml(s.platform)}
+                    </span>
+                `).join('');
+
+                trendErSvgHtml = `
+                    <div style="margin-bottom:5px;">${legendHtml}</div>
+                    <svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">${inner}</svg>
+                `;
+            }
+
+            // 2. Grafik Bar Chart SVG: Total Views per Platform
+            let platformViewsSvgHtml = '';
+            if (platforms.length === 0) {
+                platformViewsSvgHtml = `<div style="padding:18px; text-align:center; color:#64748b; font-size:7.5pt;">Belum ada data platform.</div>`;
+            } else {
+                const plStats = platforms.map((pl, idx) => {
+                    const items = scoped.filter((r) => r.platform === pl);
+                    const views = items.reduce((s, r) => s + (Number(r.views) || 0), 0);
+                    const cta = items.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
+                    return { platform: pl, color: getPlatformColor(pl, idx), count: items.length, views, cta };
+                }).sort((a, b) => b.views - a.views);
+
+                const maxViews = Math.max(...plStats.map((p) => p.views), 1);
+                const W = 400;
+                const rowH = 34;
+                const H = Math.max(110, plStats.length * rowH + 22);
+                const labelW = 115;
+                const barMaxW = 195;
+
+                let inner = `<rect x="0" y="0" width="${W}" height="${H}" fill="#ffffff"></rect>`;
+                plStats.forEach((p, idx) => {
+                    const y = 12 + idx * rowH;
+                    const barW = Math.max(4, Math.round((p.views / maxViews) * barMaxW));
+                    inner += `<text x="4" y="${y + 13}" fill="#0f172a" font-size="8.5" font-weight="700">${escapeHtml(p.platform)}</text>`;
+                    inner += `<text x="4" y="${y + 23}" fill="#64748b" font-size="7">${p.count} konten • CTA ${formatNumber(p.cta)}</text>`;
+                    inner += `<rect x="${labelW}" y="${y + 4}" width="${barMaxW}" height="14" rx="4" fill="#f1f5f9"></rect>`;
+                    inner += `<rect x="${labelW}" y="${y + 4}" width="${barW}" height="14" rx="4" fill="${p.color}"></rect>`;
+                    inner += `<text x="${labelW + barMaxW + 6}" y="${y + 14}" fill="#0f172a" font-size="8.5" font-weight="800">${formatNumber(p.views)}</text>`;
+                });
+
+                platformViewsSvgHtml = `<svg viewBox="0 0 ${W} ${H}" style="width:100%; height:auto; display:block;">${inner}</svg>`;
+            }
+
+            // 3. Grafik Perbandingan Brand (Azuraya vs SADU) & Ranking Content Pillar Terbaik
+            const brands = Array.from(new Set(scoped.map((r) => r.brand).filter(Boolean)));
+            const totalViewsAll = scoped.reduce((s, r) => s + (Number(r.views) || 0), 0) || 1;
+            const brandBarsHtml = brands.length === 0
+                ? '<div style="color:#64748b; font-size:7.5pt;">Belum ada data brand.</div>'
+                : brands.map((b) => {
+                    const bItems = scoped.filter((r) => r.brand === b);
+                    const v = bItems.reduce((s, r) => s + (Number(r.views) || 0), 0);
+                    const eng = bItems.reduce((s, r) => s + calcEngagementTotal(r), 0);
+                    const cta = bItems.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
+                    const pct = Math.round((v / totalViewsAll) * 100);
+                    const fill = b === 'Azuraya' ? '#4f46e5' : '#d97706';
+                    return `
+                        <div style="margin-bottom:8px;">
+                            <div style="display:flex; justify-content:space-between; font-size:7.5pt; margin-bottom:2px;">
+                                <span><strong>${escapeHtml(b)}</strong> (${bItems.length} Konten)</span>
+                                <span><strong>${formatNumber(v)} Views (${pct}%)</strong> &bull; Eng: ${formatNumber(eng)} &bull; CTA: ${formatNumber(cta)}</span>
+                            </div>
+                            <div style="width:100%; height:9px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
+                                <div style="width:${pct}%; height:100%; background:${fill};"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            const pillars = Array.from(new Set(scoped.map((r) => r.pillarTag || r.pillar).filter(Boolean)));
+            const rankedPillars = pillars.map((p) => {
+                const items = scoped.filter((r) => (r.pillarTag || r.pillar) === p);
+                const avgV = Math.round(items.reduce((s, r) => s + (Number(r.views) || 0), 0) / (items.length || 1));
+                return { name: p, count: items.length, avgViews: avgV };
+            }).sort((a, b) => b.avgViews - a.avgViews);
+            const maxPillarViews = Math.max(...rankedPillars.map((p) => p.avgViews), 1);
+
+            const pillarBarsHtml = rankedPillars.length === 0
+                ? '<div style="color:#64748b; font-size:7.5pt;">Belum ada data pillar.</div>'
+                : rankedPillars.map((p, idx) => {
+                    const pct = Math.max(5, Math.round((p.avgViews / maxPillarViews) * 100));
+                    return `
+                        <div style="margin-bottom:6px;">
+                            <div style="display:flex; justify-content:space-between; font-size:7.3pt; margin-bottom:2px;">
+                                <span><strong>#${idx + 1} ${escapeHtml(p.name)}</strong> (${p.count} konten)</span>
+                                <span><strong>Avg. ${formatNumber(p.avgViews)} Views</strong></span>
+                            </div>
+                            <div style="width:100%; height:7px; background:#e2e8f0; border-radius:999px; overflow:hidden;">
+                                <div style="width:${pct}%; height:100%; background:#059669;"></div>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+
+            return `
+                <div class="print-chart-grid print-avoid-break">
+                    <div class="print-box">
+                        <div style="font-weight:800; font-size:8pt; margin-bottom:5px; color:#0f172a;">Grafik Trend Engagement Rate (%) Harian per Platform</div>
+                        ${trendErSvgHtml}
+                    </div>
+                    <div class="print-box">
+                        <div style="font-weight:800; font-size:8pt; margin-bottom:5px; color:#0f172a;">Grafik Total Views &amp; CTA Toko per Platform</div>
+                        ${platformViewsSvgHtml}
+                    </div>
+                </div>
+                <div class="print-two-col print-avoid-break">
+                    <div class="print-box">
+                        <div style="font-weight:800; font-size:8pt; margin-bottom:6px; color:#0f172a;">Grafik Perbandingan Brand (Azuraya vs SADU)</div>
+                        ${brandBarsHtml}
+                    </div>
+                    <div class="print-box">
+                        <div style="font-weight:800; font-size:8pt; margin-bottom:6px; color:#0f172a;">Grafik Ranking Content Pillar &amp; Category (Avg. Views)</div>
+                        ${pillarBarsHtml}
+                    </div>
+                </div>
+            `;
+        }
+
         function exportToPDF(roleKey = 'ALL') {
             ensureStructures();
             const scoped = getPdfFilteredRecords(roleKey);
@@ -5276,7 +5602,6 @@
             const totalCta = scoped.reduce((s, r) => s + (Number(r.ctaClicks) || 0), 0);
             const avgER = totalViews > 0 ? ((totalEng / totalViews) * 100).toFixed(2) : '0.00';
 
-            // Bagian 2: Goals Proyek & Divisi + SOP Produksi
             const activeProjects = Array.from(new Set(scoped.map((r) => r.project).filter(Boolean)));
             const divKeys = roleKey === 'ALL' ? ['producer', 'brandStrategist', 'crm', 'socialMedia'] : [roleKey];
 
@@ -5300,35 +5625,6 @@
                     </tr>
                 `;
             }).join('');
-
-            // CRM Sheet Block jika roleKey === 'crm' atau 'ALL'
-            let crmBlockHtml = '';
-            if (roleKey === 'crm' || roleKey === 'ALL') {
-                const mSt = computeMonthlyStats(activeCrmReportMonth, activeCrmReportYear);
-                crmBlockHtml = `
-                    <div class="print-section-title">Data Operasional CRM &amp; Customer Experience (Tiket CS, Redeeman &amp; Broadcast)</div>
-                    <table class="print-table">
-                        <thead>
-                            <tr>
-                                <th>Total Tiket CS</th>
-                                <th>Tiket Selesai</th>
-                                <th>Belum Selesai</th>
-                                <th>Total Redeeman Cabang</th>
-                                <th>Total Broadcast</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            <tr>
-                                <td><strong>${mSt.totalTiket}</strong></td>
-                                <td><strong>${mSt.tiketSelesai}</strong></td>
-                                <td><strong>${mSt.belumSelesai}</strong></td>
-                                <td><strong>${mSt.branchTotal}</strong></td>
-                                <td><strong>${crmWorkbook.broadcast.length}</strong></td>
-                            </tr>
-                        </tbody>
-                    </table>
-                `;
-            }
 
             // Bagian 3: Best & Low Performing Content
             const sorted = [...scoped].sort((a, b) => (Number(b.views) || 0) - (Number(a.views) || 0));
@@ -5359,152 +5655,463 @@
             const reportText = generateManagerReport();
 
             const printContainer = document.getElementById('printExecutiveReport');
-            if (printContainer) {
+            const isFullCreativeRole = ['producer', 'brandStrategist', 'socialMedia'].includes(roleKey);
+
+            if (printContainer && isFullCreativeRole) {
+                const metaRole = CREW_ROLE_META[roleKey] || {};
+                const avgHook = scoped.length > 0
+                    ? (scoped.reduce((s, r) => s + (Number(r.hookRate) || 0), 0) / scoped.length).toFixed(1)
+                    : '0.0';
+                const avgVideoLen = scoped.length > 0
+                    ? Math.round(scoped.reduce((s, r) => s + (Number(r.videoLength) || 0), 0) / scoped.length)
+                    : 0;
+
+                // Tabel 1A: Semua Kolom Identitas, Perencanaan, Produksi, Crew & Catatan
+                const table1ARows = scoped.length === 0
+                    ? '<tr><td colspan="12" style="text-align:center;">Tidak ada data konten pada cakupan ini.</td></tr>'
+                    : scoped.map((r, idx) => `
+                        <tr>
+                            <td>${idx + 1}</td>
+                            <td>${escapeHtml(r.date || '-')}</td>
+                            <td><strong>${escapeHtml(r.brand || '-')}</strong><br><span style="color:#0f766e; font-weight:600;">${escapeHtml(r.project || '-')}</span></td>
+                            <td><strong>${escapeHtml(r.title || '-')}</strong></td>
+                            <td>${escapeHtml(r.planningNote || '-')}</td>
+                            <td>${escapeHtml(r.pillarTag || '-')}<br><span class="print-pill">${escapeHtml(r.funnelStage || '-')}</span></td>
+                            <td><strong>${escapeHtml(r.funnel || '-')}</strong>${r.statusNote ? `<br><span style="color:#b45309;">Ket: ${escapeHtml(r.statusNote)}</span>` : ''}<br>Dur. Prod: ${Number(r.prodDuration) || 0} Hari</td>
+                            <td><strong>${escapeHtml(r.platform || '-')}</strong><br>${escapeHtml(r.format || '-')}<br>Video: ${Number(r.videoLength) > 0 ? `${r.videoLength} dtk` : '-'}</td>
+                            <td><strong>${escapeHtml(r.pillar || '-')}</strong><br>${escapeHtml(r.objective || '-')}</td>
+                            <td>${escapeHtml(r.hookType || '-')}</td>
+                            <td>
+                                <div><strong>Prod:</strong> ${escapeHtml(r.crewProducer || '-')}</div>
+                                <div><strong>BCS:</strong> ${escapeHtml(r.crewBrandStrategist || '-')}</div>
+                                <div><strong>CRM:</strong> ${escapeHtml(r.crewCrm || '-')}</div>
+                                <div><strong>SMS:</strong> ${escapeHtml(r.crewSocialMedia || '-')}</div>
+                            </td>
+                            <td>${escapeHtml(r.benchmark || '-')}</td>
+                        </tr>
+                    `).join('');
+
+                // Tabel 1B: Semua Metrik Performa, Audience Split, Hook, CTA & Revisi
+                const table1BRows = scoped.length === 0
+                    ? '<tr><td colspan="16" style="text-align:center;">Tidak ada data metrik performa pada cakupan ini.</td></tr>'
+                    : scoped.map((r, idx) => `
+                        <tr>
+                            <td>${idx + 1}</td>
+                            <td><strong>${escapeHtml(r.title || '-')}</strong></td>
+                            <td><strong>${formatNumber(r.views)}</strong></td>
+                            <td>${formatNumber(r.reach)}</td>
+                            <td>${formatNumber(r.likes)}</td>
+                            <td>${formatNumber(r.comments)}</td>
+                            <td>${formatNumber(r.reposts)}</td>
+                            <td>${formatNumber(r.shares)}</td>
+                            <td>${formatNumber(r.saves)}</td>
+                            <td><strong>${formatNumber(calcEngagementTotal(r))}</strong></td>
+                            <td><strong>${calcER(r).toFixed(2)}%</strong></td>
+                            <td>F: ${r.followerPct ?? 0}%<br>NF: ${r.nonFollowerPct ?? 0}%</td>
+                            <td>M: ${r.genderManPct ?? 0}%<br>W: ${r.genderWomenPct ?? 0}%</td>
+                            <td><strong>${Number(r.hookRate || 0).toFixed(1)}%</strong></td>
+                            <td><strong>${formatNumber(r.ctaClicks)}</strong></td>
+                            <td><strong>${Number(r.revisionCount) || 0}x</strong>${r.revisionReason ? `<br>${escapeHtml(r.revisionReason)}` : ''}</td>
+                        </tr>
+                    `).join('');
+
+                // Bagian 2A: Goals & Target Semua Proyek Aktif
+                const projectGoalsRows = activeProjects.length === 0
+                    ? '<tr><td colspan="8" style="text-align:center;">Belum ada proyek aktif pada cakupan konten ini.</td></tr>'
+                    : activeProjects.map((projName) => {
+                        const g = sopMeta.projectGoals[projName] || {};
+                        const pRecs = scoped.filter((r) => (r.project || '').trim() === projName);
+                        const actV = pRecs.reduce((s, r) => s + (Number(r.views) || 0), 0);
+                        const actL = pRecs.reduce((s, r) => s + (Number(r.likes) || 0), 0);
+                        const actC = pRecs.reduce((s, r) => s + (Number(r.comments) || 0), 0);
+                        const actRp = pRecs.reduce((s, r) => s + (Number(r.reposts) || 0), 0);
+                        const actSh = pRecs.reduce((s, r) => s + (Number(r.shares) || 0), 0);
+                        const actSv = pRecs.reduce((s, r) => s + (Number(r.saves) || 0), 0);
+                        return `
+                            <tr>
+                                <td><strong>${escapeHtml(projName)}</strong><br><span style="color:#64748b;">(${pRecs.length} konten)</span></td>
+                                <td>${escapeHtml(g.goalText || '-')}</td>
+                                <td><strong>${formatNumber(actV)}</strong> / ${formatNumber(g.targetViews || 0)}</td>
+                                <td><strong>${formatNumber(actL)}</strong> / ${formatNumber(g.targetLikes || 0)}</td>
+                                <td><strong>${formatNumber(actC)}</strong> / ${formatNumber(g.targetComments || 0)}</td>
+                                <td><strong>${formatNumber(actRp)}</strong> / ${formatNumber(g.targetReposts || 0)}</td>
+                                <td><strong>${formatNumber(actSh)}</strong> / ${formatNumber(g.targetShares || 0)}</td>
+                                <td><strong>${formatNumber(actSv)}</strong> / ${formatNumber(g.targetSaves || 0)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+
+                // Bagian 2C: Content Production (Monthly) & Production Progress Scorecard (Daily)
+                const monthlyTarget = Number(sopMeta.monthlyTarget) || 24;
+                const finalScopedCount = scoped.filter((r) => r.funnel === 'Final').length;
+                const prodCompletionPct = monthlyTarget > 0 ? Math.min(100, Math.round((finalScopedCount / monthlyTarget) * 100)) : 0;
+                const avgProdDuration = scoped.length > 0
+                    ? (scoped.reduce((s, r) => s + (Number(r.prodDuration) || 0), 0) / scoped.length).toFixed(1)
+                    : '0';
+                const prodStatuses = ['Planning', 'Shooting', 'Editing', 'Revisi', 'Final', 'Pending', 'Delayed'];
+                const prodStatusSummary = prodStatuses.map((st) => {
+                    const cnt = scoped.filter((r) => r.funnel === st).length;
+                    return `<span class="print-pill">${st}: <strong>${cnt}</strong></span>`;
+                }).join(' ');
+
+                // Bagian 2D: Revision Records & Delay/Pending Reasons
+                const revScoped = scoped.filter((r) =>
+                    (Number(r.revisionCount) || 0) > 0 ||
+                    r.funnel === 'Revisi' ||
+                    r.funnel === 'Pending' ||
+                    r.funnel === 'Delayed'
+                );
+                const revScopedRows = revScoped.length === 0
+                    ? '<tr><td colspan="7" style="text-align:center;">Tidak ada catatan revisi atau delay pada cakupan ini.</td></tr>'
+                    : revScoped.map((r) => `
+                        <tr>
+                            <td>${escapeHtml(r.date || '-')}</td>
+                            <td><strong>${escapeHtml(r.brand || '-')}</strong></td>
+                            <td><strong>${escapeHtml(r.title || '-')}</strong></td>
+                            <td>${escapeHtml(r.funnel || '-')}</td>
+                            <td><strong>${Number(r.revisionCount) || 0}x</strong></td>
+                            <td>${escapeHtml(r.revisionReason || r.statusNote || '-')}</td>
+                            <td>${Number(r.prodDuration) || 0} Hari</td>
+                        </tr>
+                    `).join('');
+
+                const chartsHtml = buildPdfAnalyticsChartsHtml(scoped);
+
                 printContainer.innerHTML = `
                     <div class="print-header print-avoid-break">
                         <div>
-                            <div style="font-size:13pt; font-weight:800;">Content Analytics &amp; Producer Tracker — Azuraya &amp; SADU</div>
-                            <div style="font-size:8.5pt; color:#475569;">Divisi / Cakupan: <strong>${escapeHtml(roleLabel)}</strong> &bull; Brand: <strong>${escapeHtml(bFilter)}</strong> &bull; Proyek: <strong>${escapeHtml(pFilter)}</strong></div>
+                            <div style="font-size:13pt; font-weight:800;">Analytics Team — Azuraya &amp; SADU</div>
+                            <div style="font-size:8.5pt; color:#475569;">Divisi / Role: <strong>${escapeHtml(roleLabel)}</strong> &bull; Brand: <strong>${escapeHtml(bFilter)}</strong> &bull; Proyek: <strong>${escapeHtml(pFilter)}</strong></div>
+                            <div style="font-size:7.5pt; color:#64748b; margin-top:2px;">Fokus Peran: ${escapeHtml(metaRole.roleDesc || '-')}</div>
                         </div>
                         <div style="text-align:right; font-size:8pt; color:#475569;">
-                            Dicetak pada:<br><strong>${new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })}</strong>
+                            <div><strong>SOP Marketing Report (Lengkap)</strong></div>
+                            <div>Dicetak: ${new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })}</div>
                         </div>
                     </div>
 
                     <div class="print-kpi-grid print-avoid-break">
-                        <div class="print-kpi-card"><div>Total Konten</div><div style="font-size:12pt; font-weight:800;">${scoped.length} Konten</div></div>
-                        <div class="print-kpi-card"><div>Views &amp; Reach</div><div style="font-size:12pt; font-weight:800;">${formatNumber(totalViews)} / ${formatNumber(totalReach)}</div></div>
-                        <div class="print-kpi-card"><div>Engagement (ER)</div><div style="font-size:12pt; font-weight:800;">${formatNumber(totalEng)} (${avgER}%)</div></div>
-                        <div class="print-kpi-card"><div>Total CTA ke Toko</div><div style="font-size:12pt; font-weight:800;">${formatNumber(totalCta)}</div></div>
+                        <div class="print-kpi-card">
+                            <div style="font-size:7pt; text-transform:uppercase; color:#64748b; font-weight:700;">Views &amp; Reach</div>
+                            <div style="font-size:13pt; font-weight:800; margin-top:2px;">${formatNumber(totalViews)}</div>
+                            <div style="font-size:7pt; color:#475569;">Total Reach: ${formatNumber(totalReach)} akun (${scoped.length} konten)</div>
+                        </div>
+                        <div class="print-kpi-card">
+                            <div style="font-size:7pt; text-transform:uppercase; color:#64748b; font-weight:700;">Avg. 3s Hook Rate</div>
+                            <div style="font-size:13pt; font-weight:800; margin-top:2px;">${avgHook}%</div>
+                            <div style="font-size:7pt; color:#475569;">Avg. Durasi Video: ${avgVideoLen} dtk</div>
+                        </div>
+                        <div class="print-kpi-card">
+                            <div style="font-size:7pt; text-transform:uppercase; color:#64748b; font-weight:700;">Engagement Rate &amp; Total</div>
+                            <div style="font-size:13pt; font-weight:800; margin-top:2px;">${avgER}% (${formatNumber(totalEng)})</div>
+                            <div style="font-size:7pt; color:#475569;">Like, Comment, Repost, Share, Save</div>
+                        </div>
+                        <div class="print-kpi-card">
+                            <div style="font-size:7pt; text-transform:uppercase; color:#64748b; font-weight:700;">Total CTA ke Toko</div>
+                            <div style="font-size:13pt; font-weight:800; margin-top:2px;">${formatNumber(totalCta)}</div>
+                            <div style="font-size:7pt; color:#475569;">CTR ke Toko: ${totalViews > 0 ? ((totalCta / totalViews) * 100).toFixed(2) : '0.00'}%</div>
+                        </div>
                     </div>
 
-                    <div class="print-section-title">1. Database Konten &amp; Performa</div>
+                    <div class="print-section-title">1A. Database Konten — Perencanaan, Status Produksi, Spesifikasi, Crew PIC &amp; Catatan (${scoped.length} Konten)</div>
                     <table class="print-table">
                         <thead>
                             <tr>
-                                <th style="width:8%;">Tgl</th>
-                                <th style="width:7%;">Brand</th>
-                                <th style="width:11%;">Proyek</th>
-                                <th style="width:18%;">Judul Konten</th>
-                                <th style="width:10%;">Platform</th>
-                                <th style="width:7%;">Status</th>
-                                <th style="width:7%;">Views</th>
+                                <th style="width:2.5%;">No</th>
+                                <th style="width:6.5%;">Tgl Tayang</th>
+                                <th style="width:8.5%;">Brand &amp; Proyek</th>
+                                <th style="width:12%;">Judul Konten</th>
+                                <th style="width:10%;">Hasil Plan</th>
+                                <th style="width:7%;">Pillar &amp; Funnel</th>
+                                <th style="width:8.5%;">Status &amp; Durasi Prod.</th>
+                                <th style="width:9%;">Platform, Format &amp; Durasi</th>
+                                <th style="width:8%;">Category &amp; Objective</th>
+                                <th style="width:8%;">Jenis Hook</th>
+                                <th style="width:11%;">Pembagian Crew (4 Role)</th>
+                                <th style="width:9%;">Catatan / Custom</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${table1ARows}
+                        </tbody>
+                    </table>
+
+                    <div class="print-section-title">1B. Database Performa Lengkap — Metrik Interaksi, Audience Split, Hook, CTA &amp; Revisi (${scoped.length} Konten)</div>
+                    <table class="print-table">
+                        <thead>
+                            <tr>
+                                <th style="width:2.5%;">No</th>
+                                <th style="width:14.5%;">Judul Konten</th>
+                                <th style="width:5.5%;">Views</th>
+                                <th style="width:5.5%;">Reach</th>
                                 <th style="width:5%;">Like</th>
                                 <th style="width:5%;">Comment</th>
                                 <th style="width:5%;">Repost</th>
                                 <th style="width:5%;">Share</th>
                                 <th style="width:5%;">Save</th>
-                                <th style="width:4%;">ER</th>
-                                <th style="width:3%;">CTA</th>
+                                <th style="width:6.5%;">Total Eng.</th>
+                                <th style="width:5%;">ER (%)</th>
+                                <th style="width:7.5%;">Follower / Non-F</th>
+                                <th style="width:6.5%;">Gender M/W</th>
+                                <th style="width:5.5%;">3s Hook</th>
+                                <th style="width:5.5%;">CTA Toko</th>
+                                <th style="width:10.5%;">Revisi &amp; Penyebab</th>
                             </tr>
                         </thead>
                         <tbody>
-                            ${scoped.length === 0 ? '<tr><td colspan="14">Tidak ada data konten untuk cakupan ini.</td></tr>' : scoped.map((r) => `
+                            ${table1BRows}
+                        </tbody>
+                    </table>
+
+                    <div class="print-section-title">2A. Goals &amp; Target per Proyek (Realisasi vs Target)</div>
+                    <table class="print-table">
+                        <thead>
+                            <tr>
+                                <th style="width:15%;">Nama Proyek</th>
+                                <th style="width:25%;">Deskripsi Goals Proyek</th>
+                                <th style="width:10%;">Views</th>
+                                <th style="width:10%;">Like</th>
+                                <th style="width:10%;">Comment</th>
+                                <th style="width:10%;">Repost</th>
+                                <th style="width:10%;">Share</th>
+                                <th style="width:10%;">Save</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${projectGoalsRows}
+                        </tbody>
+                    </table>
+
+                    <div class="print-section-title">2B. Goals &amp; Target Divisi &amp; Progress Produksi SOP</div>
+                    <table class="print-table">
+                        <thead>
+                            <tr>
+                                <th style="width:24%;">Divisi / Role</th>
+                                <th style="width:31%;">Deskripsi Goals Divisi</th>
+                                <th style="width:45%;">Realisasi vs Target KPI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${divisionGoalsHtml}
+                        </tbody>
+                    </table>
+
+                    <div class="print-box print-avoid-break" style="margin-bottom:10px;">
+                        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px; margin-bottom:5px;">
+                            <div><strong>1. Content Production (Monthly):</strong> Actual Final <strong>${finalScopedCount}</strong> / Target <strong>${monthlyTarget}</strong> Konten (Completion: <strong>${prodCompletionPct}%</strong>)</div>
+                            <div><strong>Avg. Production Duration:</strong> ${avgProdDuration} Hari</div>
+                        </div>
+                        <div><strong>2. Production Progress (Daily Status):</strong> ${prodStatusSummary}</div>
+                    </div>
+
+                    <div class="print-section-title">2C. Revision Records &amp; Delay/Pending Reasons (SOP Daily)</div>
+                    <table class="print-table">
+                        <thead>
+                            <tr>
+                                <th style="width:9%;">Tanggal</th>
+                                <th style="width:9%;">Brand</th>
+                                <th style="width:24%;">Judul Konten</th>
+                                <th style="width:10%;">Status Saat Ini</th>
+                                <th style="width:8%;">Revisi</th>
+                                <th style="width:30%;">Penyebab Revisi / Alasan Delay</th>
+                                <th style="width:10%;">Durasi Prod.</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${revScopedRows}
+                        </tbody>
+                    </table>
+
+                    <div class="print-section-title">3. Analytics, Grafik Performa, Best &amp; Low Performing Content</div>
+                    ${chartsHtml}
+
+                    <div class="print-two-col print-avoid-break">
+                        <div class="print-box">
+                            <div style="font-weight:800; margin-bottom:5px;">Top 3 Best Performing Content (Weekly)</div>
+                            ${best3.length === 0
+                                ? '<div>Belum ada data.</div>'
+                                : best3.map((r, idx) => `<div style="margin-bottom:4px;"><strong>#${idx + 1} [${escapeHtml(r.brand)} &bull; ${escapeHtml(r.platform)}]</strong> ${escapeHtml(r.title)} — <strong>${formatNumber(r.views)} Views</strong> (Hook ${Number(r.hookRate || 0).toFixed(1)}% &bull; ER ${calcER(r).toFixed(2)}% &bull; CTA ${formatNumber(r.ctaClicks)})</div>`).join('')}
+                        </div>
+                        <div class="print-box">
+                            <div style="font-weight:800; margin-bottom:5px;">Top 3 Low Performing Content (Evaluasi Weekly)</div>
+                            ${low3.length === 0
+                                ? '<div>Belum ada data.</div>'
+                                : low3.map((r, idx) => `<div style="margin-bottom:4px;"><strong>#${idx + 1} [${escapeHtml(r.brand)} &bull; ${escapeHtml(r.platform)}]</strong> ${escapeHtml(r.title)} — <strong>${formatNumber(r.views)} Views</strong> (Hook ${Number(r.hookRate || 0).toFixed(1)}% &bull; ER ${calcER(r).toFixed(2)}% &bull; CTA ${formatNumber(r.ctaClicks)})</div>`).join('')}
+                        </div>
+                    </div>
+
+                    <div class="print-section-title">4. Creative Evaluation &amp; Ringkasan Laporan Lengkap</div>
+                    ${evalHtml}
+                    <div class="print-box print-avoid-break" style="white-space:pre-wrap; font-family:monospace; font-size:7.2pt; background:#f8fafc !important;">${escapeHtml(reportText)}</div>
+                `;
+            } else if (printContainer) {
+                // Bagian CRM & Customer Experience Specialist (dan ALL) tetap dibiarkan seperti semula
+                let crmBlockHtml = '';
+                if (roleKey === 'crm' || roleKey === 'ALL') {
+                    const mSt = computeMonthlyStats(activeCrmReportMonth, activeCrmReportYear);
+                    crmBlockHtml = `
+                        <div class="print-section-title">Data Operasional CRM &amp; Customer Experience (Tiket CS, Redeeman &amp; Broadcast)</div>
+                        <table class="print-table">
+                            <thead>
                                 <tr>
-                                    <td>${escapeHtml(r.date)}</td>
-                                    <td>${escapeHtml(r.brand)}</td>
-                                    <td>${escapeHtml(r.project || '-')}</td>
-                                    <td><strong>${escapeHtml(r.title)}</strong></td>
-                                    <td>${escapeHtml(r.platform)}</td>
-                                    <td>${escapeHtml(r.funnel)}</td>
-                                    <td>${formatNumber(r.views)}</td>
-                                    <td>${formatNumber(r.likes)}</td>
-                                    <td>${formatNumber(r.comments)}</td>
-                                    <td>${formatNumber(r.reposts)}</td>
-                                    <td>${formatNumber(r.shares)}</td>
-                                    <td>${formatNumber(r.saves)}</td>
-                                    <td>${calcER(r).toFixed(2)}%</td>
-                                    <td>${formatNumber(r.ctaClicks)}</td>
+                                    <th>Total Tiket CS</th>
+                                    <th>Tiket Selesai</th>
+                                    <th>Belum Selesai</th>
+                                    <th>Total Redeeman Cabang</th>
+                                    <th>Total Broadcast</th>
                                 </tr>
-                            `).join('')}
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>${mSt.totalTiket}</strong></td>
+                                    <td><strong>${mSt.tiketSelesai}</strong></td>
+                                    <td><strong>${mSt.belumSelesai}</strong></td>
+                                    <td><strong>${mSt.branchTotal}</strong></td>
+                                    <td><strong>${crmWorkbook.broadcast.length}</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    `;
+                }
+
+                printContainer.innerHTML = `
+                    <div class="print-header print-avoid-break">
+                        <div>
+                            <div style="font-size:13pt; font-weight:800;">Analytics Team — Azuraya &amp; SADU</div>
+                            <div style="font-size:8.5pt; color:#475569;">Divisi / Cakupan: <strong>${escapeHtml(roleLabel)}</strong> &bull; Brand: <strong>${escapeHtml(bFilter)}</strong> &bull; Proyek: <strong>${escapeHtml(pFilter)}</strong></div>
+                        </div>
+                        <div style="text-align:right; font-size:8pt; color:#475569;">
+                            <div><strong>SOP Marketing Report</strong></div>
+                            <div>Dicetak: ${new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' })}</div>
+                        </div>
+                    </div>
+
+                    <div class="print-kpi-grid print-avoid-break">
+                        <div class="print-kpi-card">
+                            <div style="font-size:7pt; text-transform:uppercase; color:#64748b; font-weight:700;">Total Konten</div>
+                            <div style="font-size:13pt; font-weight:800; margin-top:2px;">${scoped.length} Konten</div>
+                            <div style="font-size:7pt; color:#475569;">Proyek Aktif: ${activeProjects.length}</div>
+                        </div>
+                        <div class="print-kpi-card">
+                            <div style="font-size:7pt; text-transform:uppercase; color:#64748b; font-weight:700;">Total Views &amp; Reach</div>
+                            <div style="font-size:13pt; font-weight:800; margin-top:2px;">${formatNumber(totalViews)}</div>
+                            <div style="font-size:7pt; color:#475569;">Reach: ${formatNumber(totalReach)}</div>
+                        </div>
+                        <div class="print-kpi-card">
+                            <div style="font-size:7pt; text-transform:uppercase; color:#64748b; font-weight:700;">Engagement &amp; Avg ER</div>
+                            <div style="font-size:13pt; font-weight:800; margin-top:2px;">${formatNumber(totalEng)} (${avgER}%)</div>
+                            <div style="font-size:7pt; color:#475569;">Like, Comment, Repost, Share, Save</div>
+                        </div>
+                        <div class="print-kpi-card">
+                            <div style="font-size:7pt; text-transform:uppercase; color:#64748b; font-weight:700;">Total CTA ke Toko</div>
+                            <div style="font-size:13pt; font-weight:800; margin-top:2px;">${formatNumber(totalCta)}</div>
+                            <div style="font-size:7pt; color:#475569;">CTR: ${totalViews > 0 ? ((totalCta / totalViews) * 100).toFixed(2) : '0.00'}%</div>
+                        </div>
+                    </div>
+
+                    <div class="print-section-title">1. Database Konten &amp; Performa (${scoped.length} Konten)</div>
+                    <table class="print-table">
+                        <thead>
+                            <tr>
+                                <th style="width:9%;">Tanggal</th>
+                                <th style="width:9%;">Brand</th>
+                                <th style="width:14%;">Proyek</th>
+                                <th style="width:22%;">Judul Konten</th>
+                                <th style="width:12%;">Platform</th>
+                                <th style="width:8%;">Status</th>
+                                <th style="width:9%;">Views</th>
+                                <th style="width:9%;">Engagement</th>
+                                <th style="width:8%;">ER / CTA</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${scoped.length === 0
+                                ? '<tr><td colspan="9" style="text-align:center;">Tidak ada data konten pada cakupan ini.</td></tr>'
+                                : scoped.map((r) => `
+                                    <tr>
+                                        <td>${escapeHtml(r.date || '-')}</td>
+                                        <td><strong>${escapeHtml(r.brand || '-')}</strong></td>
+                                        <td>${escapeHtml(r.project || '-')}</td>
+                                        <td><strong>${escapeHtml(r.title || '-')}</strong></td>
+                                        <td>${escapeHtml(r.platform || '-')}</td>
+                                        <td>${escapeHtml(r.funnel || '-')}</td>
+                                        <td><strong>${formatNumber(r.views)}</strong></td>
+                                        <td>${formatNumber(calcEngagementTotal(r))}</td>
+                                        <td>${calcER(r).toFixed(2)}% / ${formatNumber(r.ctaClicks)}</td>
+                                    </tr>
+                                `).join('')}
+                        </tbody>
+                    </table>
+
+                    <div class="print-section-title">2. Goals &amp; Target Divisi (SOP Monitoring)</div>
+                    <table class="print-table">
+                        <thead>
+                            <tr>
+                                <th style="width:24%;">Divisi / Role</th>
+                                <th style="width:31%;">Deskripsi Goals</th>
+                                <th style="width:45%;">Realisasi vs Target KPI</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${divisionGoalsHtml}
                         </tbody>
                     </table>
 
                     ${crmBlockHtml}
 
-                    <div class="print-section-title">2. Produksi, Goals Proyek &amp; Divisi, serta Revisi (SOP)</div>
-                    <table class="print-table">
-                        <thead>
-                            <tr>
-                                <th style="width:24%;">Divisi / Role</th>
-                                <th style="width:32%;">Deskripsi Goals Divisi</th>
-                                <th style="width:44%;">Target vs Realisasi Otomatis</th>
-                            </tr>
-                        </thead>
-                        <tbody>${divisionGoalsHtml}</tbody>
-                    </table>
-
-                    ${activeProjects.length > 0 ? `
-                        <table class="print-table">
-                            <thead>
-                                <tr>
-                                    <th style="width:24%;">Nama Proyek</th>
-                                    <th style="width:32%;">Goals Proyek</th>
-                                    <th style="width:44%;">Target Metrik Proyek</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                ${activeProjects.map((pn) => {
-                                    const pg = sopMeta.projectGoals[pn] || {};
-                                    return `
-                                        <tr>
-                                            <td><strong>${escapeHtml(pn)}</strong></td>
-                                            <td>${escapeHtml(pg.goalText || '-')}</td>
-                                            <td>Views: ${formatNumber(pg.targetViews || 0)} | Like: ${formatNumber(pg.targetLikes || 0)} | Comment: ${formatNumber(pg.targetComments || 0)} | Repost: ${formatNumber(pg.targetReposts || 0)} | Share: ${formatNumber(pg.targetShares || 0)} | Save: ${formatNumber(pg.targetSaves || 0)}</td>
-                                        </tr>
-                                    `;
-                                }).join('')}
-                            </tbody>
-                        </table>
-                    ` : ''}
-
-                    <div class="print-section-title">3. Analytics — Best &amp; Low Performing Content</div>
+                    <div class="print-section-title">3. Best &amp; Low Performing Content</div>
                     <div class="print-two-col print-avoid-break">
                         <div class="print-box">
                             <div style="font-weight:800; margin-bottom:5px;">Top 3 Best Performing Content</div>
-                            ${best3.length === 0 ? '<div>-</div>' : best3.map((r, i) => `<div>${i + 1}. <strong>[${escapeHtml(r.brand)}] ${escapeHtml(r.title)}</strong> — ${formatNumber(r.views)} Views (ER ${calcER(r).toFixed(2)}%)</div>`).join('')}
+                            ${best3.length === 0
+                                ? '<div>Belum ada data.</div>'
+                                : best3.map((r, idx) => `<div style="margin-bottom:3px;"><strong>#${idx + 1} [${escapeHtml(r.brand)}]</strong> ${escapeHtml(r.title)} — <strong>${formatNumber(r.views)} Views</strong> (ER ${calcER(r).toFixed(2)}%)</div>`).join('')}
                         </div>
                         <div class="print-box">
-                            <div style="font-weight:800; margin-bottom:5px;">Top 3 Low Performing Content</div>
-                            ${low3.length === 0 ? '<div>-</div>' : low3.map((r, i) => `<div>${i + 1}. <strong>[${escapeHtml(r.brand)}] ${escapeHtml(r.title)}</strong> — ${formatNumber(r.views)} Views (Hook ${Number(r.hookRate || 0).toFixed(1)}%)</div>`).join('')}
+                            <div style="font-weight:800; margin-bottom:5px;">Top 3 Low Performing Content (Evaluasi)</div>
+                            ${low3.length === 0
+                                ? '<div>Belum ada data.</div>'
+                                : low3.map((r, idx) => `<div style="margin-bottom:3px;"><strong>#${idx + 1} [${escapeHtml(r.brand)}]</strong> ${escapeHtml(r.title)} — <strong>${formatNumber(r.views)} Views</strong> (Hook ${Number(r.hookRate || 0).toFixed(1)}%)</div>`).join('')}
                         </div>
                     </div>
 
-                    <div class="print-section-title">4. Creative Evaluation &amp; Generator Laporan per Role</div>
+                    <div class="print-section-title">4. Creative Evaluation &amp; Ringkasan Laporan</div>
                     ${evalHtml}
-                    <div class="print-box print-avoid-break" style="font-family:monospace; font-size:7.2pt; white-space:pre-wrap;">${escapeHtml(reportText)}</div>
+                    <div class="print-box print-avoid-break" style="white-space:pre-wrap; font-family:monospace; font-size:7.2pt; background:#f8fafc !important;">${escapeHtml(reportText)}</div>
                 `;
             }
 
             closeExportPdfModal();
             setTimeout(() => {
                 window.print();
-            }, 150);
+            }, 180);
         }
 
         // =========================================================
-        // INISIALISASI APLIKASI
+        // REFRESH GLOBAL & INISIALISASI APLIKASI
         // =========================================================
         function refreshAllViews() {
-            const sampleBanner = document.getElementById('sampleBanner');
-            if (sampleBanner) {
-                sampleBanner.classList.toggle('hidden', records.length === 0);
-            }
+            ensureStructures();
             applyFilters();
-            if (activeMainTab === 'production') renderProductionTab();
-            if (activeMainTab === 'analytics') renderAnalyticsTab();
-            if (activeMainTab === 'report') renderReportTab();
+            renderProductionTab();
+            renderAnalyticsTab();
+            renderReportTab();
+            renderCrmActiveSheet();
         }
 
         function initApp() {
             try {
-                const savedWall = localStorage.getItem(WALLPAPER_STORAGE_KEY);
-                if (savedWall) applyWallpaperUrl(savedWall, false);
+                const savedWallpaper = localStorage.getItem(WALLPAPER_STORAGE_KEY);
+                if (savedWallpaper) {
+                    applyWallpaperUrl(savedWallpaper, false);
+                }
             } catch (e) {
-                console.warn(e);
+                console.warn('Gagal memuat wallpaper tersimpan:', e);
             }
+
             loadFromStorage();
             refreshAllViews();
+            switchTab('database');
         }
 
         if (document.readyState === 'loading') {
