@@ -515,6 +515,7 @@
                                         </select>
                                     </div>
                                 </th>
+                                <th class="py-3.5 px-4">Platform &amp; Format</th>
                                 <th class="py-3.5 px-4">Brand</th>
                                 <th class="py-3.5 px-4 min-w-[160px]">Proyek</th>
                                 <th class="py-3.5 px-4 min-w-[240px]">Goals &amp; Target Proyek</th>
@@ -523,7 +524,6 @@
                                 <th class="py-3.5 px-4">Pillar</th>
                                 <th class="py-3.5 px-4">Funnel</th>
                                 <th class="py-3.5 px-4">Status Produksi</th>
-                                <th class="py-3.5 px-4">Platform &amp; Format</th>
                                 <th class="py-3.5 px-4 text-right">Durasi Video</th>
                                 <th class="py-3.5 px-4">Category (BCS)</th>
                                 <th class="py-3.5 px-4">Objective</th>
@@ -2968,6 +2968,10 @@
                 return `
                     <tr class="hover:bg-slate-800/40 transition align-top">
                         <td class="py-3 px-4 font-mono text-xs text-slate-300 whitespace-nowrap">${escapeHtml(r.date || '-')}</td>
+                        <td class="py-3 px-4 text-xs whitespace-nowrap">
+                            <div class="font-semibold text-slate-200">${escapeHtml(r.platform || '-')}</div>
+                            <div class="text-[11px] text-slate-400">${escapeHtml(r.format || '-')}</div>
+                        </td>
                         <td class="py-3 px-4 whitespace-nowrap">
                             <span class="px-2 py-0.5 rounded-md text-xs font-bold ${r.brand === 'Azuraya' ? 'bg-indigo-500/20 text-indigo-300' : 'bg-amber-500/20 text-amber-300'}">${escapeHtml(r.brand || '-')}</span>
                         </td>
@@ -2985,10 +2989,6 @@
                         <td class="py-3 px-4 whitespace-nowrap">
                             <span class="px-2 py-0.5 rounded-md text-[11px] font-bold border ${getStatusBadgeClass(r.funnel)}">${escapeHtml(r.funnel || '-')}</span>
                             ${r.statusNote ? `<div class="text-[10px] text-amber-300 mt-1 max-w-[150px] whitespace-normal">${escapeHtml(r.statusNote)}</div>` : ''}
-                        </td>
-                        <td class="py-3 px-4 text-xs whitespace-nowrap">
-                            <div class="font-semibold text-slate-200">${escapeHtml(r.platform || '-')}</div>
-                            <div class="text-[11px] text-slate-400">${escapeHtml(r.format || '-')}</div>
                         </td>
                         <td class="py-3 px-4 text-right text-xs text-slate-300 whitespace-nowrap">${Number(r.videoLength) > 0 ? `${r.videoLength} dtk` : '-'}</td>
                         <td class="py-3 px-4 text-xs text-slate-300 whitespace-nowrap">${escapeHtml(r.pillar || '-')}</td>
